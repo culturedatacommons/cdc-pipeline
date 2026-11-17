@@ -1,0 +1,194 @@
+{
+  "approvals": [
+    {
+      "reviewedAt": 1577726401,
+      "reviewedAutomatically": true,
+      "state": "approved",
+      "submissionDetails": {
+        "permissionType": "READ"
+      },
+      "submissionId": 1681758,
+      "submissionObject": "public_audience_request",
+      "submissionOutcome": "change_audience",
+      "submissionOutcomeApplication": {
+        "endedAt": 1577726401,
+        "failureCount": 0,
+        "startedAt": 1577726401,
+        "status": "success"
+      },
+      "submittedAt": 1577726401,
+      "submitter": {
+        "displayName": "NYC Parks Open Data Team",
+        "id": "yrqv-pmyz"
+      },
+      "targetAudience": "public",
+      "workflowId": 2285
+    }
+  ],
+  "assetType": "map",
+  "attribution": "Department of Parks and Recreation (DPR)",
+  "averageRating": 0,
+  "category": "Recreation",
+  "clientContext": {
+    "clientContextVariables": [],
+    "inheritedVariables": {}
+  },
+  "columns": [],
+  "createdAt": 1577726389,
+  "description": "\u25cf One line of data represents a single geographic area for which an event permit can be requested in the Citywide Event Management System (CEMS).\r\n\u25cf Data was digitized in desktop GIS in consultation with borough permit offices.\r\n\u25cf Data is updated when changes are requested by the borough permit offices.\r\n\u25cf Along with this dataset, the Athetlic Facilities dataset are sent to CEMS\r\n\u25cf Spaces not outlined in this dataset are not available for permitting",
+  "diciBackend": false,
+  "displayFormat": {
+    "visualizationCanvasMetadata": {
+      "version": 1,
+      "vifs": [
+        {
+          "configuration": {
+            "basemapOptions": {
+              "basemapStyle": "mapbox://styles/mapbox/basic-v9",
+              "geoCoderControl": true,
+              "geoLocateControl": true,
+              "navigationControl": true,
+              "searchBoundaryLowerRightLatitude": 40.49612800263223,
+              "searchBoundaryLowerRightLongitude": -73.70913501160776,
+              "searchBoundaryUpperLeftLatitude": 40.911365028471174,
+              "searchBoundaryUpperLeftLongitude": -74.25536929754915
+            },
+            "datasetMetadata": false,
+            "locateUser": false,
+            "mapCenterAndZoom": {
+              "center": {
+                "lat": 40.70407013670962,
+                "lng": -73.98225217731897
+              },
+              "zoom": 9.233726646195027
+            },
+            "mapPitchAndBearing": {
+              "bearing": 0,
+              "pitch": 0
+            },
+            "panAndZoom": true,
+            "viewSourceDataLink": true
+          },
+          "description": "",
+          "format": {
+            "type": "visualization_interchange_format",
+            "version": 3
+          },
+          "id": "16517a7d-9214-4b7d-9283-63ed601dbb13",
+          "series": [
+            {
+              "color": {
+                "primary": "#eb6900"
+              },
+              "dataSource": {
+                "datasetUid": "c5vm-g2dk",
+                "dimension": {
+                  "columnName": "multipolygon"
+                },
+                "measure": {
+                  "aggregationFunction": "count"
+                },
+                "name": "Parks Permit Areas",
+                "type": "socrata.soql"
+              },
+              "mapOptions": {
+                "mapType": "boundaryMap",
+                "shapeFillColor": "#31a75a",
+                "shapeFillOpacity": 50,
+                "shapeOutlineColor": "#31a75a",
+                "shapeOutlineWidth": 1
+              },
+              "primary": true,
+              "showLegend": true,
+              "type": "map",
+              "unit": {
+                "one": "permit area",
+                "other": "permit areas"
+              },
+              "visible": true
+            }
+          ],
+          "title": ""
+        }
+      ]
+    }
+  },
+  "displayType": "visualization_canvas_map",
+  "downloadCount": 18,
+  "flags": [
+    "ownerMayBeContacted",
+    "restorable",
+    "restorePossibleForType"
+  ],
+  "grants": [
+    {
+      "flags": [
+        "public"
+      ],
+      "inherited": true,
+      "type": "viewer"
+    }
+  ],
+  "hideFromCatalog": false,
+  "hideFromDataJson": false,
+  "id": "fc69-ufed",
+  "locked": false,
+  "metadata": {
+    "availableDisplayTypes": [
+      "visualization"
+    ],
+    "custom_fields": {
+      "Dataset Information": {
+        "Agency": "Department of Parks and Recreation (DPR)"
+      },
+      "Update": {
+        "Automation": "Yes",
+        "Date Made Public": "12/30/2019",
+        "Update Frequency": "Monthly"
+      }
+    },
+    "rdfClass": "",
+    "rdfSubject": "0"
+  },
+  "name": "Parks Permit Areas Map",
+  "newBackend": true,
+  "numberOfComments": 0,
+  "oid": 33167385,
+  "owner": {
+    "displayName": "NYC Parks Open Data Team",
+    "flags": [
+      "acceptedEula",
+      "mayBeStoriesCoOwner"
+    ],
+    "id": "yrqv-pmyz",
+    "screenName": "NYC Parks Open Data Team",
+    "type": "interactive"
+  },
+  "provenance": "official",
+  "publicationAppendEnabled": false,
+  "publicationDate": 1577726401,
+  "publicationGroup": 16802943,
+  "publicationStage": "published",
+  "query": {},
+  "rights": [
+    "read"
+  ],
+  "rowClass": "",
+  "rowsUpdatedAt": 1794665006,
+  "rowsUpdatedBy": "yrqv-pmyz",
+  "tableAuthor": {
+    "displayName": "NYC Parks Open Data Team",
+    "flags": [
+      "acceptedEula",
+      "mayBeStoriesCoOwner"
+    ],
+    "id": "yrqv-pmyz",
+    "screenName": "NYC Parks Open Data Team",
+    "type": "interactive"
+  },
+  "tableId": 16802943,
+  "totalTimesRated": 0,
+  "viewCount": 17322,
+  "viewLastModified": 1577810354,
+  "viewType": "tabular"
+}

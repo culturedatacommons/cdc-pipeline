@@ -1,0 +1,137 @@
+{
+  "author": "Department of Parks and Recreation (DPR)",
+  "author_email": "",
+  "conforms_to": "",
+  "contact_point": "",
+  "coverage": "",
+  "creator_user_id": "d58141cd-c207-45e2-8013-5c9108ebd96e",
+  "extras": [
+    {
+      "key": "Category",
+      "value": "Recreation"
+    },
+    {
+      "key": "Last Harvested At",
+      "value": "2026-05-10T03:45:37.367Z"
+    },
+    {
+      "key": "Source URL",
+      "value": "https://data.cityofnewyork.us/d/c5vm-g2dk"
+    }
+  ],
+  "groups": [
+    {
+      "description": "Datasets automatically collected (harvested) from existing open data sources. The system updates and preserves a copy each month to ensure continued access and reliability.",
+      "display_name": "Harvesters",
+      "id": "8802c5f3-739c-4fe8-8472-afb25c9500db",
+      "image_display_url": "https://blob.datopian.com/storage/uploads/group/cdc-icon-harvester-01-tp4OwZ.png",
+      "name": "cultureapolicy-group--harvesters",
+      "title": "Harvesters"
+    }
+  ],
+  "has_version": "",
+  "id": "b7026433-3c1d-4e60-9e22-91c52d04d836",
+  "is_version_of": "",
+  "isopen": false,
+  "language": "EN",
+  "license_title": null,
+  "metadata_created": "2026-03-19T14:33:18.752308",
+  "metadata_modified": "2026-05-13T23:22:41.531564",
+  "name": "cultureapolicy--parks-permit-areas",
+  "notes": "One line of data represents a single geographic area for which an event permit can be requested in the Citywide Event Management System (CEMS). Data was digitized in desktop GIS in consultation with borough permit offices. Data is updated when changes are requested by the borough permit offices. Along with this dataset, the Athetlic Facilities dataset are sent to CEMS. Spaces not outlined in this dataset are not available for permitting",
+  "num_resources": 2,
+  "num_tags": 3,
+  "organization": {
+    "approval_status": "approved",
+    "created": "2025-07-16T21:19:09.197971",
+    "description": "The Culture and Arts Policy Institute is an organization that addresses critical systemic challenges in New York\u2019s Culture and Arts sector.",
+    "id": "a25781b9-c754-4503-a2b1-b6d36e0f5b85",
+    "image_url": "https://blob.datopian.com/storage/uploads/group/1-J9yWQU.png",
+    "is_organization": true,
+    "name": "cultureapolicy",
+    "state": "active",
+    "title": "Culture and Arts Policy Institute",
+    "type": "organization"
+  },
+  "owner_org": "a25781b9-c754-4503-a2b1-b6d36e0f5b85",
+  "private": false,
+  "relationships_as_object": [],
+  "relationships_as_subject": [],
+  "resources": [
+    {
+      "cache_last_updated": null,
+      "cache_url": null,
+      "created": "2026-05-10T03:45:38.251235",
+      "datastore_active": false,
+      "description": "Data Dictionary",
+      "format": "XLSX",
+      "hash": "",
+      "id": "3da0f180-53b4-4194-bbfb-138f21ddb6be",
+      "last_modified": null,
+      "metadata_modified": "2026-05-13T23:05:01.854563",
+      "mimetype": null,
+      "mimetype_inner": null,
+      "name": "PermitAReas_DataDictionary_20191226.xlsx",
+      "package_id": "b7026433-3c1d-4e60-9e22-91c52d04d836",
+      "position": 0,
+      "resource_type": null,
+      "size": null,
+      "state": "active",
+      "url": "https://data.cityofnewyork.us/api/views/c5vm-g2dk/files/f19d0344-4151-4ace-99f6-19465b564b48?filename=PermitAReas_DataDictionary_20191226.xlsx",
+      "url_type": null
+    },
+    {
+      "cache_last_updated": null,
+      "cache_url": null,
+      "created": "2026-05-10T03:45:38.251238",
+      "datastore_active": false,
+      "description": "Dataset",
+      "format": "CSV",
+      "hash": "",
+      "id": "6f6986ad-b2be-4d8d-a892-d53db248357d",
+      "last_modified": null,
+      "metadata_modified": "2026-05-13T23:05:01.854680",
+      "mimetype": null,
+      "mimetype_inner": null,
+      "name": "Parks Permit Areas",
+      "package_id": "b7026433-3c1d-4e60-9e22-91c52d04d836",
+      "position": 1,
+      "resource_type": null,
+      "size": null,
+      "state": "active",
+      "url": "https://data.cityofnewyork.us/api/views/c5vm-g2dk/rows.csv",
+      "url_type": null
+    }
+  ],
+  "rights": "",
+  "source": [
+    "https://data.cityofnewyork.us/Recreation/Parks-Permit-Areas/c5vm-g2dk/about_data"
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "display_name": "Administrative Data",
+      "id": "b829b3fa-a63a-4266-8559-9dba55e357a4",
+      "name": "Administrative Data",
+      "state": "active",
+      "vocabulary_id": "3a615fc3-2bc5-4314-9b31-930d878a4f91"
+    },
+    {
+      "display_name": "Infrastructure",
+      "id": "ecfde510-6c77-469a-91fa-267789780f8b",
+      "name": "Infrastructure",
+      "state": "active",
+      "vocabulary_id": "3a615fc3-2bc5-4314-9b31-930d878a4f91"
+    },
+    {
+      "display_name": "New York City",
+      "id": "23031111-3915-403f-86b3-8172f5203ce9",
+      "name": "New York City",
+      "state": "active",
+      "vocabulary_id": "3a615fc3-2bc5-4314-9b31-930d878a4f91"
+    }
+  ],
+  "title": "Parks Permit Areas",
+  "type": "dataset",
+  "url": null
+}

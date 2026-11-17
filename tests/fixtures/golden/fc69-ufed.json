@@ -1,0 +1,28 @@
+{
+  "owner_org": "cultureapolicy",
+  "name": "cultureapolicy--fc69-ufed",
+  "title": "Parks Permit Areas Map",
+  "notes": "● One line of data represents a single geographic area for which an event permit can be requested in the Citywide Event Management System (CEMS).\r\n● Data was digitized in desktop GIS in consultation with borough permit offices.\r\n● Data is updated when changes are requested by the borough permit offices.\r\n● Along with this dataset, the Athetlic Facilities dataset are sent to CEMS\r\n● Spaces not outlined in this dataset are not available for permitting",
+  "author": "NYC Parks Open Data Team",
+  "language": "EN",
+  "resources": [
+    {
+      "name": "Parks Permit Areas Map",
+      "url": "https://data.cityofnewyork.us/api/views/fc69-ufed/rows.csv"
+    }
+  ],
+  "extras": [
+    {
+      "key": "Source URL",
+      "value": "https://data.cityofnewyork.us/d/fc69-ufed"
+    },
+    {
+      "key": "Last Harvested At",
+      "value": "<timestamp>"
+    },
+    {
+      "key": "Category",
+      "value": "Recreation"
+    }
+  ]
+}

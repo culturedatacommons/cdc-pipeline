@@ -1,0 +1,455 @@
+{
+  "approvals": [
+    {
+      "reviewedAt": 1520634360,
+      "reviewedAutomatically": true,
+      "state": "approved",
+      "submissionDetails": {
+        "permissionType": "READ"
+      },
+      "submissionId": 5857637,
+      "submissionObject": "public_audience_request",
+      "submissionOutcome": "change_audience",
+      "submissionOutcomeApplication": {
+        "failureCount": 0,
+        "status": "success"
+      },
+      "submittedAt": 1520634360,
+      "submitter": {
+        "displayName": "NYC OpenData",
+        "id": "5fuc-pqz2"
+      },
+      "targetAudience": "public",
+      "workflowId": 2285
+    }
+  ],
+  "assetType": "dataset",
+  "attribution": "Department of Cultural Affairs (DCLA)",
+  "averageRating": 0,
+  "category": "Recreation",
+  "clientContext": {
+    "clientContextVariables": [],
+    "inheritedVariables": {}
+  },
+  "columns": [
+    {
+      "cachedContents": {
+        "cardinality": "14473",
+        "count": "14473",
+        "largest": "FY23-MY-050894",
+        "non_null": "14473",
+        "null": "0",
+        "smallest": "CDF-FY24-AN-000004",
+        "top": [
+          {
+            "count": "2",
+            "item": "FY18-AN-035397"
+          },
+          {
+            "count": "2",
+            "item": "FY18-RN-037996"
+          },
+          {
+            "count": "2",
+            "item": "FY18-RN-037642"
+          },
+          {
+            "count": "2",
+            "item": "FY18-AN-035517"
+          },
+          {
+            "count": "2",
+            "item": "FY18-AN-034071"
+          },
+          {
+            "count": "2",
+            "item": "FY18-AN-033517"
+          },
+          {
+            "count": "2",
+            "item": "FY18-AN-035406"
+          },
+          {
+            "count": "2",
+            "item": "FY18-RN-035998"
+          },
+          {
+            "count": "2",
+            "item": "FY18-AN-032880"
+          },
+          {
+            "count": "2",
+            "item": "FY18-RN-036042"
+          },
+          {
+            "count": "2",
+            "item": "FY18-MY-033422"
+          },
+          {
+            "count": "2",
+            "item": "FY18-MY-033420"
+          },
+          {
+            "count": "2",
+            "item": "FY18-RN-037258"
+          },
+          {
+            "count": "2",
+            "item": "FY18-AN-032756"
+          },
+          {
+            "count": "2",
+            "item": "FY18-MY-035541"
+          },
+          {
+            "count": "2",
+            "item": "FY18-AN-035182"
+          },
+          {
+            "count": "2",
+            "item": "FY18-MY-032896"
+          },
+          {
+            "count": "2",
+            "item": "FY18-AN-035187"
+          },
+          {
+            "count": "2",
+            "item": "FY18-MY-035345"
+          },
+          {
+            "count": "2",
+            "item": "FY18-AN-034078"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Application Number",
+      "fieldName": "application",
+      "format": {},
+      "id": 583230024,
+      "name": "Application #",
+      "position": 1,
+      "renderTypeName": "text",
+      "tableColumnId": 8272751,
+      "width": 146
+    },
+    {
+      "cachedContents": {
+        "cardinality": "14473",
+        "count": "14473",
+        "largest": "zz-phase2 test Organization",
+        "non_null": "14473",
+        "null": "0",
+        "smallest": "20/20 Vision for Schools",
+        "top": [
+          {
+            "count": "15",
+            "item": "American Symphony Orchestra, Inc."
+          },
+          {
+            "count": "15",
+            "item": "An Claidheamh Soluis, Inc."
+          },
+          {
+            "count": "15",
+            "item": "American Composers Orchestra"
+          },
+          {
+            "count": "15",
+            "item": "American Friends of the Ludwig Foundation of Cuba"
+          },
+          {
+            "count": "15",
+            "item": "Americas Society, Inc."
+          },
+          {
+            "count": "15",
+            "item": "Alliance of Resident Theatres / New York, Inc."
+          },
+          {
+            "count": "15",
+            "item": "Alley Pond Environmental Center, Inc."
+          },
+          {
+            "count": "15",
+            "item": "Alvin Ailey Dance Foundation, Inc."
+          },
+          {
+            "count": "15",
+            "item": "American Folk Art Museum"
+          },
+          {
+            "count": "15",
+            "item": "ABC No Rio"
+          },
+          {
+            "count": "15",
+            "item": "Alpha Workshops, Inc."
+          },
+          {
+            "count": "15",
+            "item": "Alpha Omega 1-7 Theatrical Dance Company, Inc."
+          },
+          {
+            "count": "15",
+            "item": "52nd Street Project, Inc."
+          },
+          {
+            "count": "15",
+            "item": "AHL Foundation, Inc."
+          },
+          {
+            "count": "15",
+            "item": "African Diaspora Film Festival"
+          },
+          {
+            "count": "15",
+            "item": "Academy of American Poets"
+          },
+          {
+            "count": "15",
+            "item": "African Voices Communications, Inc."
+          },
+          {
+            "count": "15",
+            "item": "All Out Arts, Inc."
+          },
+          {
+            "count": "15",
+            "item": "Alliance for Young Artists and Writers, Inc."
+          },
+          {
+            "count": "15",
+            "item": "Anne Frank Center USA, Inc."
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Organization Name",
+      "fieldName": "organization",
+      "format": {},
+      "id": 583230025,
+      "name": "Organization",
+      "position": 2,
+      "renderTypeName": "text",
+      "tableColumnId": 8272752,
+      "width": 305
+    },
+    {
+      "cachedContents": {
+        "cardinality": "14473",
+        "count": "14473",
+        "largest": "1481540",
+        "non_null": "14473",
+        "null": "0",
+        "smallest": "2955",
+        "top": [
+          {
+            "count": "319",
+            "item": "5000"
+          },
+          {
+            "count": "266",
+            "item": "17100"
+          },
+          {
+            "count": "253",
+            "item": "15000"
+          },
+          {
+            "count": "239",
+            "item": "10000"
+          },
+          {
+            "count": "222",
+            "item": "6600"
+          },
+          {
+            "count": "201",
+            "item": "15500"
+          },
+          {
+            "count": "200",
+            "item": "15975"
+          },
+          {
+            "count": "196",
+            "item": "6900"
+          },
+          {
+            "count": "193",
+            "item": "15760"
+          },
+          {
+            "count": "190",
+            "item": "15800"
+          },
+          {
+            "count": "181",
+            "item": "5325"
+          },
+          {
+            "count": "178",
+            "item": "5165"
+          },
+          {
+            "count": "159",
+            "item": "5255"
+          },
+          {
+            "count": "158",
+            "item": "7500"
+          },
+          {
+            "count": "149",
+            "item": "5800"
+          },
+          {
+            "count": "111",
+            "item": "9900"
+          },
+          {
+            "count": "98",
+            "item": "19650"
+          },
+          {
+            "count": "94",
+            "item": "28500"
+          },
+          {
+            "count": "92",
+            "item": "25000"
+          },
+          {
+            "count": "89",
+            "item": "16700"
+          }
+        ]
+      },
+      "dataTypeName": "number",
+      "description": "Total CDF Award Amount",
+      "fieldName": "total_final_award",
+      "format": {
+        "precision": "0",
+        "precisionStyle": "currency"
+      },
+      "id": 583230027,
+      "name": "Total Final Award",
+      "position": 3,
+      "renderTypeName": "number",
+      "tableColumnId": 149343291,
+      "width": 160
+    }
+  ],
+  "createdAt": 1362169047,
+  "description": "Dataset contains the annual DCLA Cultural Development Funding amount per fiscal year and funded organization.",
+  "diciBackend": false,
+  "displayType": "table",
+  "downloadCount": 8969,
+  "flags": [
+    "default",
+    "ownerMayBeContacted",
+    "restorable",
+    "restorePossibleForType"
+  ],
+  "grants": [
+    {
+      "flags": [
+        "public"
+      ],
+      "inherited": false,
+      "type": "viewer"
+    }
+  ],
+  "hideFromCatalog": false,
+  "hideFromDataJson": false,
+  "id": "y6fv-k6p7",
+  "locked": false,
+  "metadata": {
+    "attachments": [
+      {
+        "assetId": "5768529e-527a-4a55-a5fa-31b6e6b60499",
+        "filename": "Data-Dictionary-DCLA-Programs-Dataset.xls",
+        "name": "Data-Dictionary-DCLA-Programs-Dataset.xls"
+      }
+    ],
+    "availableDisplayTypes": [
+      "table",
+      "fatrow",
+      "page"
+    ],
+    "custom_fields": {
+      "Dataset Information": {
+        "Agency": "Department of Cultural Affairs (DCLA)"
+      },
+      "Update": {
+        "Automation": "Yes",
+        "Date Made Public": "3/7/2013",
+        "Update Frequency": "Annually"
+      }
+    },
+    "rdfSubject": "0",
+    "rowLabel": "DCLA Program Funding"
+  },
+  "name": "DCLA Programs Funding",
+  "newBackend": true,
+  "numberOfComments": 0,
+  "oid": 40084127,
+  "owner": {
+    "displayName": "NYC OpenData",
+    "flags": [
+      "acceptedEula",
+      "mayBeStoriesCoOwner"
+    ],
+    "id": "5fuc-pqz2",
+    "profileImageUrlLarge": "/api/users/5fuc-pqz2/profile_images/LARGE",
+    "profileImageUrlMedium": "/api/users/5fuc-pqz2/profile_images/THUMB",
+    "profileImageUrlSmall": "/api/users/5fuc-pqz2/profile_images/TINY",
+    "screenName": "NYC OpenData",
+    "type": "interactive"
+  },
+  "provenance": "official",
+  "publicationAppendEnabled": false,
+  "publicationDate": 1697640431,
+  "publicationGroup": 707863,
+  "publicationStage": "published",
+  "query": {},
+  "rights": [
+    "read"
+  ],
+  "rowsUpdatedAt": 1772136713,
+  "rowsUpdatedBy": "6ara-h3jt",
+  "tableAuthor": {
+    "displayName": "NYC OpenData",
+    "flags": [
+      "acceptedEula",
+      "mayBeStoriesCoOwner"
+    ],
+    "id": "5fuc-pqz2",
+    "profileImageUrlLarge": "/api/users/5fuc-pqz2/profile_images/LARGE",
+    "profileImageUrlMedium": "/api/users/5fuc-pqz2/profile_images/THUMB",
+    "profileImageUrlSmall": "/api/users/5fuc-pqz2/profile_images/TINY",
+    "screenName": "NYC OpenData",
+    "type": "interactive"
+  },
+  "tableId": 19331912,
+  "tags": [
+    "dcla",
+    "cultural",
+    "culture",
+    "program",
+    "fund",
+    "funding",
+    "project",
+    "art",
+    "percent",
+    "percent for art",
+    "artist",
+    "cultural affairs"
+  ],
+  "totalTimesRated": 0,
+  "viewCount": 15777,
+  "viewLastModified": 1772136876,
+  "viewType": "tabular"
+}

@@ -1,0 +1,83 @@
+{
+  "owner_org": "cultureapolicy",
+  "name": "cultureapolicy--gc4z-q69i",
+  "title": "Citywide Marketing Directory",
+  "notes": "Local Law 83 of 2021 establishes a goal for City agencies to spend at least 50% of their print, digital, radio and TV advertising budgets with Ethnic and Community Media (ECM) outlets. This is a directory of approved ethnic and community media outlets with which spend counts positively towards the 50% spend goal outlined in LL83 of 2021",
+  "author": "NYC OpenData",
+  "language": "EN",
+  "resources": [
+    {
+      "name": "CitywideMarketingDirectory_Data_Dictionary.xlsx",
+      "url": "https://data.cityofnewyork.us/api/views/gc4z-q69i/files/4ab5b671-1789-41fc-9d44-9859fb62e1f6?filename=2025-04-01 CitywideMarketingDirectory_Data_Dictionary.xlsx"
+    },
+    {
+      "name": "Archived_Community_and_Ethnic_Media_Print_and_Digital_Outlet_Directory_FY2020.csv",
+      "url": "https://data.cityofnewyork.us/api/views/gc4z-q69i/files/3bdee07f-504e-416c-9a0a-ae0ad71cf358?filename=Archived_Community_and_Ethnic_Media_Print_and_Digital_Outlet_Directory_FY2020.csv"
+    },
+    {
+      "name": "Archived_Community_and_Ethnic_Media_Print_and_Digital_Outlet_Directory_FY2021.csv",
+      "url": "https://data.cityofnewyork.us/api/views/gc4z-q69i/files/096fa1d7-a6da-4d77-a581-3e514fcfb3ea?filename=Archived_Community_and_Ethnic_Media_Print_and_Digital_Outlet_Directory_FY2021.csv"
+    },
+    {
+      "name": "Archived_Citywide_Marketing_Directory_2022.csv",
+      "url": "https://data.cityofnewyork.us/api/views/gc4z-q69i/files/bb11eb3c-1469-47b6-928d-e5a7ff28df78?filename=Archived_Citywide_Marketing_Directory_2022.csv"
+    },
+    {
+      "name": "Archived_Citywide_Marketing_Directory_2024.csv",
+      "url": "https://data.cityofnewyork.us/api/views/gc4z-q69i/files/8c52f7a2-5bac-48dc-a931-83f7fb523cc5?filename=Archived_Citywide_Marketing_Directory_2024.csv"
+    },
+    {
+      "name": "Citywide Marketing Directory",
+      "url": "https://data.cityofnewyork.us/api/views/gc4z-q69i/rows.csv"
+    }
+  ],
+  "tags": [
+    {
+      "name": "ethnic and community media"
+    },
+    {
+      "name": "moecm"
+    },
+    {
+      "name": "ecm"
+    },
+    {
+      "name": "community"
+    },
+    {
+      "name": "ethnic"
+    },
+    {
+      "name": "media"
+    },
+    {
+      "name": "publications"
+    },
+    {
+      "name": "print"
+    },
+    {
+      "name": "digital"
+    },
+    {
+      "name": "television"
+    },
+    {
+      "name": "radio"
+    }
+  ],
+  "extras": [
+    {
+      "key": "Source URL",
+      "value": "https://data.cityofnewyork.us/d/gc4z-q69i"
+    },
+    {
+      "key": "Last Harvested At",
+      "value": "<timestamp>"
+    },
+    {
+      "key": "Category",
+      "value": "City Government"
+    }
+  ]
+}

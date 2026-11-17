@@ -1,0 +1,3853 @@
+{
+  "approvals": [
+    {
+      "reviewedAt": 1625585317,
+      "reviewedAutomatically": true,
+      "state": "approved",
+      "submissionDetails": {
+        "permissionType": "READ"
+      },
+      "submissionId": 3791847,
+      "submissionObject": "public_audience_request",
+      "submissionOutcome": "change_audience",
+      "submissionOutcomeApplication": {
+        "endedAt": 1625585317,
+        "failureCount": 0,
+        "startedAt": 1625585317,
+        "status": "success"
+      },
+      "submittedAt": 1625585317,
+      "submitter": {
+        "displayName": "afinkel",
+        "id": "d5dp-fses"
+      },
+      "targetAudience": "public",
+      "workflowId": 2285
+    }
+  ],
+  "assetType": "dataset",
+  "attribution": "Public Design Commission (PDC)",
+  "averageRating": 0,
+  "category": "Housing & Development",
+  "clientContext": {
+    "clientContextVariables": [],
+    "inheritedVariables": {}
+  },
+  "columns": [
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Zion Park War Memorial",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "25 Bond Street",
+        "top": [
+          {
+            "count": "4",
+            "item": "Christopher Columbus"
+          },
+          {
+            "count": "3",
+            "item": "Abraham Lincoln"
+          },
+          {
+            "count": "3",
+            "item": "Sundial"
+          },
+          {
+            "count": "2",
+            "item": "Ludwig Van Beethoven"
+          },
+          {
+            "count": "2",
+            "item": "Captain George H. Tilly"
+          },
+          {
+            "count": "2",
+            "item": "Frederick Douglass Memorial"
+          },
+          {
+            "count": "2",
+            "item": "Bushwick-Ridgewood Memorial"
+          },
+          {
+            "count": "2",
+            "item": "Soldiers and Sailors Monument"
+          },
+          {
+            "count": "2",
+            "item": "Theodore Roosevelt"
+          },
+          {
+            "count": "2",
+            "item": "Fiorello H. La Guardia"
+          },
+          {
+            "count": "2",
+            "item": "Monsignor Joseph A. McCaffrey"
+          },
+          {
+            "count": "2",
+            "item": "Bronx Victory Memorial"
+          },
+          {
+            "count": "2",
+            "item": "Vietnam Memorial"
+          },
+          {
+            "count": "2",
+            "item": "Washington Irving Memorial"
+          },
+          {
+            "count": "2",
+            "item": "Horace Greeley"
+          },
+          {
+            "count": "2",
+            "item": "Edith G. Bowdoin ASPCA Horse Trough"
+          },
+          {
+            "count": "2",
+            "item": "Thomas Moore"
+          },
+          {
+            "count": "2",
+            "item": "Freedom Tree Marker"
+          },
+          {
+            "count": "2",
+            "item": "Firemen's Memorial"
+          },
+          {
+            "count": "2",
+            "item": "Dongan Oak Marker"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "title",
+      "format": {},
+      "id": 543792976,
+      "name": "Title",
+      "position": 1,
+      "renderTypeName": "text",
+      "tableColumnId": 138698456
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Williamsburg War Memorial",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Abingdon Square War Memorial; The Doughboy",
+        "top": [
+          {
+            "count": "703",
+            "item": "NULL"
+          },
+          {
+            "count": "1",
+            "item": "Brooklyn Remembers"
+          },
+          {
+            "count": "1",
+            "item": "Quilt"
+          },
+          {
+            "count": "1",
+            "item": "Prospect Park Honor Roll"
+          },
+          {
+            "count": "1",
+            "item": "The Bear, Baloo, Teaches Mowgli the Law of the Jungle"
+          },
+          {
+            "count": "1",
+            "item": "Triumph of Civic Administration"
+          },
+          {
+            "count": "1",
+            "item": "Lin Zexu"
+          },
+          {
+            "count": "1",
+            "item": "Vanities Flagstaff"
+          },
+          {
+            "count": "1",
+            "item": "Jewish Memorial Flagpole"
+          },
+          {
+            "count": "1",
+            "item": "Sandhog Memorial"
+          },
+          {
+            "count": "1",
+            "item": "Victorious America"
+          },
+          {
+            "count": "1",
+            "item": "Lowell Memorial Fountain"
+          },
+          {
+            "count": "1",
+            "item": "Alfred Lincoln Seligman Fountain; Children's Playground Fountain"
+          },
+          {
+            "count": "1",
+            "item": "Miss Manhattan and Miss Brooklyn"
+          },
+          {
+            "count": "1",
+            "item": "Civic Government"
+          },
+          {
+            "count": "1",
+            "item": "The Fountain"
+          },
+          {
+            "count": "1",
+            "item": "Asymmetric Inversion"
+          },
+          {
+            "count": "1",
+            "item": "Fountain of the Three Dancing Maidens"
+          },
+          {
+            "count": "1",
+            "item": "George T. Delacorte Memorial Plaque"
+          },
+          {
+            "count": "1",
+            "item": "Whispering Column of Jerash"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "alternate_title",
+      "format": {},
+      "id": 543792984,
+      "name": "Alternate Title",
+      "position": 2,
+      "renderTypeName": "text",
+      "tableColumnId": 138698464
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Zorilla de San Martin",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Abdell",
+        "top": [
+          {
+            "count": "289",
+            "item": "NULL"
+          },
+          {
+            "count": "41",
+            "item": "Roth"
+          },
+          {
+            "count": "12",
+            "item": "Ward"
+          },
+          {
+            "count": "9",
+            "item": "MacMonnies"
+          },
+          {
+            "count": "7",
+            "item": "Keck"
+          },
+          {
+            "count": "6",
+            "item": "Diederich"
+          },
+          {
+            "count": "6",
+            "item": "Saint-Gaudens"
+          },
+          {
+            "count": "6",
+            "item": "Weinman"
+          },
+          {
+            "count": "5",
+            "item": "Manship"
+          },
+          {
+            "count": "4",
+            "item": "Manca"
+          },
+          {
+            "count": "4",
+            "item": "Baerer"
+          },
+          {
+            "count": "4",
+            "item": "French"
+          },
+          {
+            "count": "4",
+            "item": "Siebern"
+          },
+          {
+            "count": "4",
+            "item": "Lober"
+          },
+          {
+            "count": "4",
+            "item": "Brown"
+          },
+          {
+            "count": "3",
+            "item": "MacDonald"
+          },
+          {
+            "count": "3",
+            "item": "Kiselewski"
+          },
+          {
+            "count": "3",
+            "item": "Hebald"
+          },
+          {
+            "count": "3",
+            "item": "Beretta"
+          },
+          {
+            "count": "3",
+            "item": "Haas"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "primary_artist_last",
+      "format": {},
+      "id": 543792981,
+      "name": "Primary Artist Last",
+      "position": 3,
+      "renderTypeName": "text",
+      "tableColumnId": 138698461
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Xu",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "A.",
+        "top": [
+          {
+            "count": "290",
+            "item": "NULL"
+          },
+          {
+            "count": "53",
+            "item": "Frederick"
+          },
+          {
+            "count": "16",
+            "item": "John"
+          },
+          {
+            "count": "13",
+            "item": "William"
+          },
+          {
+            "count": "11",
+            "item": "Charles"
+          },
+          {
+            "count": "10",
+            "item": "George"
+          },
+          {
+            "count": "10",
+            "item": "James"
+          },
+          {
+            "count": "9",
+            "item": "Augustus"
+          },
+          {
+            "count": "9",
+            "item": "Henry"
+          },
+          {
+            "count": "8",
+            "item": "Joseph"
+          },
+          {
+            "count": "8",
+            "item": "Paul"
+          },
+          {
+            "count": "7",
+            "item": "Carl"
+          },
+          {
+            "count": "7",
+            "item": "Albert"
+          },
+          {
+            "count": "7",
+            "item": "Karl"
+          },
+          {
+            "count": "6",
+            "item": "Adolph"
+          },
+          {
+            "count": "6",
+            "item": "Daniel"
+          },
+          {
+            "count": "6",
+            "item": "Robert"
+          },
+          {
+            "count": "5",
+            "item": "Anthony"
+          },
+          {
+            "count": "5",
+            "item": "Richard"
+          },
+          {
+            "count": "5",
+            "item": "Thomas"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "primary_artist_first",
+      "format": {},
+      "id": 543792973,
+      "name": "Primary Artist First",
+      "position": 4,
+      "renderTypeName": "text",
+      "tableColumnId": 138698453
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Ygnacio",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "A.",
+        "top": [
+          {
+            "count": "579",
+            "item": "NULL"
+          },
+          {
+            "count": "41",
+            "item": "George Richard"
+          },
+          {
+            "count": "12",
+            "item": "William"
+          },
+          {
+            "count": "9",
+            "item": "Quincy Adams"
+          },
+          {
+            "count": "6",
+            "item": "Alexander"
+          },
+          {
+            "count": "6",
+            "item": "Hunt"
+          },
+          {
+            "count": "6",
+            "item": "H."
+          },
+          {
+            "count": "5",
+            "item": "Howard"
+          },
+          {
+            "count": "4",
+            "item": "Chester"
+          },
+          {
+            "count": "4",
+            "item": "John"
+          },
+          {
+            "count": "4",
+            "item": "V."
+          },
+          {
+            "count": "4",
+            "item": "Kirke"
+          },
+          {
+            "count": "4",
+            "item": "W."
+          },
+          {
+            "count": "3",
+            "item": "Wilson Alexander"
+          },
+          {
+            "count": "3",
+            "item": "Pasquale"
+          },
+          {
+            "count": "3",
+            "item": "S.J."
+          },
+          {
+            "count": "3",
+            "item": "M."
+          },
+          {
+            "count": "3",
+            "item": "Walter"
+          },
+          {
+            "count": "3",
+            "item": "Wellington"
+          },
+          {
+            "count": "3",
+            "item": "A."
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "primary_artist_middle",
+      "format": {},
+      "id": 543792950,
+      "name": "Primary Artist Middle",
+      "position": 5,
+      "renderTypeName": "text",
+      "tableColumnId": 138698430
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Wormser",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Baerer",
+        "top": [
+          {
+            "count": "751",
+            "item": "NULL"
+          },
+          {
+            "count": "2",
+            "item": "Kraitz"
+          },
+          {
+            "count": "2",
+            "item": "Jaegers"
+          },
+          {
+            "count": "2",
+            "item": "Petrovics"
+          },
+          {
+            "count": "2",
+            "item": "O'Donovan"
+          },
+          {
+            "count": "2",
+            "item": "Howard"
+          },
+          {
+            "count": "1",
+            "item": "Roth"
+          },
+          {
+            "count": "1",
+            "item": "Smith"
+          },
+          {
+            "count": "1",
+            "item": "Ward"
+          },
+          {
+            "count": "1",
+            "item": "Tehve"
+          },
+          {
+            "count": "1",
+            "item": "De Nigris"
+          },
+          {
+            "count": "1",
+            "item": "Bitter"
+          },
+          {
+            "count": "1",
+            "item": "Martiny"
+          },
+          {
+            "count": "1",
+            "item": "Baerer"
+          },
+          {
+            "count": "1",
+            "item": "Mikhailov"
+          },
+          {
+            "count": "1",
+            "item": "Wormser"
+          },
+          {
+            "count": "1",
+            "item": "Hines"
+          },
+          {
+            "count": "1",
+            "item": "Scholz"
+          },
+          {
+            "count": "1",
+            "item": "Keck"
+          },
+          {
+            "count": "1",
+            "item": "McGowin"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "secondary_artist_last",
+      "format": {},
+      "id": 543792974,
+      "name": "Secondary Artist Last",
+      "position": 6,
+      "renderTypeName": "text",
+      "tableColumnId": 138698454
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "William",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "A.",
+        "top": [
+          {
+            "count": "751",
+            "item": "NULL"
+          },
+          {
+            "count": "2",
+            "item": "Ulla"
+          },
+          {
+            "count": "2",
+            "item": "William"
+          },
+          {
+            "count": "2",
+            "item": "Joseph"
+          },
+          {
+            "count": "2",
+            "item": "Karl"
+          },
+          {
+            "count": "2",
+            "item": "Albert"
+          },
+          {
+            "count": "1",
+            "item": "Corrado"
+          },
+          {
+            "count": "1",
+            "item": "Michael"
+          },
+          {
+            "count": "1",
+            "item": "Victor"
+          },
+          {
+            "count": "1",
+            "item": "A."
+          },
+          {
+            "count": "1",
+            "item": "Dominick"
+          },
+          {
+            "count": "1",
+            "item": "Thomas"
+          },
+          {
+            "count": "1",
+            "item": "Ed"
+          },
+          {
+            "count": "1",
+            "item": "Stuart"
+          },
+          {
+            "count": "1",
+            "item": "K.O.S."
+          },
+          {
+            "count": "1",
+            "item": "Anatoly"
+          },
+          {
+            "count": "1",
+            "item": "Henry"
+          },
+          {
+            "count": "1",
+            "item": "Diane and Glenn"
+          },
+          {
+            "count": "1",
+            "item": "Peter"
+          },
+          {
+            "count": "1",
+            "item": "Philip"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "secondary_artist_first",
+      "format": {},
+      "id": 543792971,
+      "name": "Secondary Artist First",
+      "position": 7,
+      "renderTypeName": "text",
+      "tableColumnId": 138698451
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Rudolph",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Adams",
+        "top": [
+          {
+            "count": "774",
+            "item": "NULL"
+          },
+          {
+            "count": "2",
+            "item": "Rudolph"
+          },
+          {
+            "count": "1",
+            "item": "George Richard"
+          },
+          {
+            "count": "1",
+            "item": "F."
+          },
+          {
+            "count": "1",
+            "item": "Middleton"
+          },
+          {
+            "count": "1",
+            "item": "Adams"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "secondary_artist_middle",
+      "format": {},
+      "id": 543792963,
+      "name": "Secondary Artist Middle",
+      "position": 8,
+      "renderTypeName": "text",
+      "tableColumnId": 138698443
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Woman, Swedish",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "African American, Black American",
+        "top": [
+          {
+            "count": "312",
+            "item": "NULL"
+          },
+          {
+            "count": "211",
+            "item": "American"
+          },
+          {
+            "count": "24",
+            "item": "Woman, American"
+          },
+          {
+            "count": "24",
+            "item": "Italian, American"
+          },
+          {
+            "count": "18",
+            "item": "German, American"
+          },
+          {
+            "count": "17",
+            "item": "American, Woman"
+          },
+          {
+            "count": "12",
+            "item": "Italian"
+          },
+          {
+            "count": "11",
+            "item": "African American, Black American"
+          },
+          {
+            "count": "10",
+            "item": "French"
+          },
+          {
+            "count": "8",
+            "item": "German"
+          },
+          {
+            "count": "6",
+            "item": "Hungarian, American"
+          },
+          {
+            "count": "6",
+            "item": "Irish, French, American"
+          },
+          {
+            "count": "6",
+            "item": "Japanese"
+          },
+          {
+            "count": "5",
+            "item": "British"
+          },
+          {
+            "count": "4",
+            "item": "Chinese"
+          },
+          {
+            "count": "4",
+            "item": "American, LGBTQ+"
+          },
+          {
+            "count": "4",
+            "item": "Greek"
+          },
+          {
+            "count": "4",
+            "item": "Austrian, American"
+          },
+          {
+            "count": "3",
+            "item": "Danish"
+          },
+          {
+            "count": "3",
+            "item": "French, American"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "artists_keyword",
+      "format": {},
+      "id": 543792961,
+      "name": "Artists Keyword",
+      "position": 9,
+      "renderTypeName": "text",
+      "tableColumnId": 138698441
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Wilson",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Almirall",
+        "top": [
+          {
+            "count": "559",
+            "item": "NULL"
+          },
+          {
+            "count": "74",
+            "item": "Embury II"
+          },
+          {
+            "count": "15",
+            "item": "White"
+          },
+          {
+            "count": "7",
+            "item": "Hastings"
+          },
+          {
+            "count": "5",
+            "item": "Hunt"
+          },
+          {
+            "count": "5",
+            "item": "Embury"
+          },
+          {
+            "count": "4",
+            "item": "Bacon"
+          },
+          {
+            "count": "3",
+            "item": "Mould"
+          },
+          {
+            "count": "3",
+            "item": "Magonigle"
+          },
+          {
+            "count": "3",
+            "item": "Lykos"
+          },
+          {
+            "count": "3",
+            "item": "Vellonakis"
+          },
+          {
+            "count": "3",
+            "item": "Platt"
+          },
+          {
+            "count": "2",
+            "item": "Butter"
+          },
+          {
+            "count": "2",
+            "item": "Pollard"
+          },
+          {
+            "count": "2",
+            "item": "Duncan"
+          },
+          {
+            "count": "2",
+            "item": "Lamb"
+          },
+          {
+            "count": "2",
+            "item": "Bosworth"
+          },
+          {
+            "count": "2",
+            "item": "van Alen"
+          },
+          {
+            "count": "2",
+            "item": "Waldreaon"
+          },
+          {
+            "count": "2",
+            "item": "Deacy"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "primary_architect_last",
+      "format": {},
+      "id": 543792983,
+      "name": "Primary Architect Last",
+      "position": 10,
+      "renderTypeName": "text",
+      "tableColumnId": 138698463
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "W.S.",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "A.F.",
+        "top": [
+          {
+            "count": "565",
+            "item": "NULL"
+          },
+          {
+            "count": "77",
+            "item": "Aymar"
+          },
+          {
+            "count": "13",
+            "item": "Stanford"
+          },
+          {
+            "count": "8",
+            "item": "William"
+          },
+          {
+            "count": "7",
+            "item": "John"
+          },
+          {
+            "count": "7",
+            "item": "Thomas"
+          },
+          {
+            "count": "6",
+            "item": "Charles"
+          },
+          {
+            "count": "6",
+            "item": "Henry"
+          },
+          {
+            "count": "5",
+            "item": "Richard"
+          },
+          {
+            "count": "5",
+            "item": "Harold"
+          },
+          {
+            "count": "5",
+            "item": "George"
+          },
+          {
+            "count": "3",
+            "item": "Frank"
+          },
+          {
+            "count": "3",
+            "item": "Stamatios"
+          },
+          {
+            "count": "3",
+            "item": "Jacob"
+          },
+          {
+            "count": "3",
+            "item": "Albert"
+          },
+          {
+            "count": "3",
+            "item": "Edward"
+          },
+          {
+            "count": "3",
+            "item": "Otto"
+          },
+          {
+            "count": "3",
+            "item": "Arthur"
+          },
+          {
+            "count": "2",
+            "item": "James"
+          },
+          {
+            "count": "2",
+            "item": "Giles"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "primary_architect_first",
+      "format": {},
+      "id": 543792989,
+      "name": "Primary Architect First",
+      "position": 11,
+      "renderTypeName": "text",
+      "tableColumnId": 138698469
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Wrey",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "A.",
+        "top": [
+          {
+            "count": "709",
+            "item": "NULL"
+          },
+          {
+            "count": "5",
+            "item": "E."
+          },
+          {
+            "count": "5",
+            "item": "Morris"
+          },
+          {
+            "count": "5",
+            "item": "P."
+          },
+          {
+            "count": "3",
+            "item": "Van Buren"
+          },
+          {
+            "count": "3",
+            "item": "A."
+          },
+          {
+            "count": "2",
+            "item": "Frederick"
+          },
+          {
+            "count": "2",
+            "item": "Coe"
+          },
+          {
+            "count": "2",
+            "item": "Greene"
+          },
+          {
+            "count": "2",
+            "item": "J."
+          },
+          {
+            "count": "2",
+            "item": "Wrey"
+          },
+          {
+            "count": "2",
+            "item": "M."
+          },
+          {
+            "count": "2",
+            "item": "Hemingway"
+          },
+          {
+            "count": "2",
+            "item": "F."
+          },
+          {
+            "count": "1",
+            "item": "L."
+          },
+          {
+            "count": "1",
+            "item": "Russell"
+          },
+          {
+            "count": "1",
+            "item": "Hird"
+          },
+          {
+            "count": "1",
+            "item": "McLaughlin"
+          },
+          {
+            "count": "1",
+            "item": "Richard"
+          },
+          {
+            "count": "1",
+            "item": "Coke"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "primary_architect_middle",
+      "format": {},
+      "id": 543792982,
+      "name": "Primary Architect Middle",
+      "position": 12,
+      "renderTypeName": "text",
+      "tableColumnId": 138698462
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Severance",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Barber",
+        "top": [
+          {
+            "count": "769",
+            "item": "NULL"
+          },
+          {
+            "count": "1",
+            "item": "Embury"
+          },
+          {
+            "count": "1",
+            "item": "Deacy"
+          },
+          {
+            "count": "1",
+            "item": "Menconi"
+          },
+          {
+            "count": "1",
+            "item": "Dudley"
+          },
+          {
+            "count": "1",
+            "item": "Meyer"
+          },
+          {
+            "count": "1",
+            "item": "Embury II"
+          },
+          {
+            "count": "1",
+            "item": "Brown"
+          },
+          {
+            "count": "1",
+            "item": "Bottomley"
+          },
+          {
+            "count": "1",
+            "item": "Clarke"
+          },
+          {
+            "count": "1",
+            "item": "Severance"
+          },
+          {
+            "count": "1",
+            "item": "Barber"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "secondary_architect_last",
+      "format": {},
+      "id": 543792967,
+      "name": "Secondary Architect Last",
+      "position": 13,
+      "renderTypeName": "text",
+      "tableColumnId": 138698447
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "William",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Aymar",
+        "top": [
+          {
+            "count": "769",
+            "item": "NULL"
+          },
+          {
+            "count": "1",
+            "item": "Donn"
+          },
+          {
+            "count": "1",
+            "item": "Will"
+          },
+          {
+            "count": "1",
+            "item": "Francesco"
+          },
+          {
+            "count": "1",
+            "item": "Claire"
+          },
+          {
+            "count": "1",
+            "item": "Mike"
+          },
+          {
+            "count": "1",
+            "item": "Edward"
+          },
+          {
+            "count": "1",
+            "item": "William"
+          },
+          {
+            "count": "1",
+            "item": "Aymar"
+          },
+          {
+            "count": "1",
+            "item": "H. Craig"
+          },
+          {
+            "count": "1",
+            "item": "Charles"
+          },
+          {
+            "count": "1",
+            "item": "Gilmore"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "secondary_architect_first",
+      "format": {},
+      "id": 543792969,
+      "name": "Secondary Architect First",
+      "position": 14,
+      "renderTypeName": "text",
+      "tableColumnId": 138698449
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "NULL",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "B.",
+        "top": [
+          {
+            "count": "775",
+            "item": "NULL"
+          },
+          {
+            "count": "1",
+            "item": "D."
+          },
+          {
+            "count": "1",
+            "item": "Henry"
+          },
+          {
+            "count": "1",
+            "item": "B."
+          },
+          {
+            "count": "1",
+            "item": "Coe"
+          },
+          {
+            "count": "1",
+            "item": "L."
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "secondary_architect_middle",
+      "format": {},
+      "id": 543792980,
+      "name": "Secondary Architect Middle",
+      "position": 15,
+      "renderTypeName": "text",
+      "tableColumnId": 138698460
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Zilianti",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Adams",
+        "top": [
+          {
+            "count": "770",
+            "item": "NULL"
+          },
+          {
+            "count": "1",
+            "item": "Bosworth"
+          },
+          {
+            "count": "1",
+            "item": "Adams"
+          },
+          {
+            "count": "1",
+            "item": "Sasaki"
+          },
+          {
+            "count": "1",
+            "item": "Smith"
+          },
+          {
+            "count": "1",
+            "item": "Clarke"
+          },
+          {
+            "count": "1",
+            "item": "Rothschild"
+          },
+          {
+            "count": "1",
+            "item": "Wittwer-Laird"
+          },
+          {
+            "count": "1",
+            "item": "Zilianti"
+          },
+          {
+            "count": "1",
+            "item": "Winslow"
+          },
+          {
+            "count": "1",
+            "item": "Clark"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "landscape_architect_last",
+      "format": {},
+      "id": 543792990,
+      "name": "Landscape Architect Last",
+      "position": 16,
+      "renderTypeName": "text",
+      "tableColumnId": 138698470
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "William",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Brandon",
+        "top": [
+          {
+            "count": "770",
+            "item": "NULL"
+          },
+          {
+            "count": "2",
+            "item": "Gilmore"
+          },
+          {
+            "count": "1",
+            "item": "Quennell"
+          },
+          {
+            "count": "1",
+            "item": "Eleanora"
+          },
+          {
+            "count": "1",
+            "item": "Philip"
+          },
+          {
+            "count": "1",
+            "item": "Brandon"
+          },
+          {
+            "count": "1",
+            "item": "Hideo"
+          },
+          {
+            "count": "1",
+            "item": "William"
+          },
+          {
+            "count": "1",
+            "item": "Ken"
+          },
+          {
+            "count": "1",
+            "item": "Gail"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "landscape_architect_first",
+      "format": {},
+      "id": 543792975,
+      "name": "Landscape Architect First",
+      "position": 17,
+      "renderTypeName": "text",
+      "tableColumnId": 138698455
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Welles",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "D.",
+        "top": [
+          {
+            "count": "774",
+            "item": "NULL"
+          },
+          {
+            "count": "2",
+            "item": "D."
+          },
+          {
+            "count": "1",
+            "item": "Welles"
+          },
+          {
+            "count": "1",
+            "item": "N."
+          },
+          {
+            "count": "1",
+            "item": "Department of Parks and Recreation"
+          },
+          {
+            "count": "1",
+            "item": "Presbrey-Leland Inc."
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "landscape_architect_middle",
+      "format": {},
+      "id": 543792948,
+      "name": "Landscape Architect Middle",
+      "position": 18,
+      "renderTypeName": "text",
+      "tableColumnId": 138698428
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Xu Bing Studio",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "1100 Architects",
+        "top": [
+          {
+            "count": "610",
+            "item": "NULL"
+          },
+          {
+            "count": "7",
+            "item": "General Bronze Corporation"
+          },
+          {
+            "count": "6",
+            "item": "Department of Parks and Recreation"
+          },
+          {
+            "count": "5",
+            "item": "Clarke and Rapuano"
+          },
+          {
+            "count": "4",
+            "item": "Miceli Kulik Williams"
+          },
+          {
+            "count": "3",
+            "item": "W. Architecture and Landscape Architecture"
+          },
+          {
+            "count": "3",
+            "item": "Urbahn Architects"
+          },
+          {
+            "count": "2",
+            "item": "Helmle and Corbett"
+          },
+          {
+            "count": "2",
+            "item": "Quennell Rothschild & Partners"
+          },
+          {
+            "count": "2",
+            "item": "Eggers & Higgins"
+          },
+          {
+            "count": "2",
+            "item": "Thomas Balsley Associates"
+          },
+          {
+            "count": "2",
+            "item": "Warren and Wetmore"
+          },
+          {
+            "count": "2",
+            "item": "Carrere & Hastings"
+          },
+          {
+            "count": "2",
+            "item": "Smith-Miller and Hawkinson Architects and Judith Heintz Landscape Architecture"
+          },
+          {
+            "count": "2",
+            "item": "McKim, Mead, and White"
+          },
+          {
+            "count": "2",
+            "item": "Levine & Blumberg"
+          },
+          {
+            "count": "2",
+            "item": "Dattner Architects"
+          },
+          {
+            "count": "2",
+            "item": "J.V. & R.V. Lamb"
+          },
+          {
+            "count": "2",
+            "item": "Bruce Kelly/David Varnell"
+          },
+          {
+            "count": "2",
+            "item": "Murray and Matheson"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "architecture_firm",
+      "format": {},
+      "id": 543792970,
+      "name": "Architecture Firm",
+      "position": 19,
+      "renderTypeName": "text",
+      "tableColumnId": 138698450
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Von Miller's Foundry, Munich, Germany",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Adolphe Gruet",
+        "top": [
+          {
+            "count": "593",
+            "item": "NULL"
+          },
+          {
+            "count": "9",
+            "item": "Modern Art Foundry"
+          },
+          {
+            "count": "5",
+            "item": "Roman Bronze Works"
+          },
+          {
+            "count": "4",
+            "item": "U.S. Bronze Sign Company, NY"
+          },
+          {
+            "count": "3",
+            "item": "LeBlanc Barbedienne"
+          },
+          {
+            "count": "3",
+            "item": "Soapstone Studios, Brooklyn, NY"
+          },
+          {
+            "count": "3",
+            "item": "Henry Bonnard Bronze Co."
+          },
+          {
+            "count": "2",
+            "item": "Paul E. Cabaret & Co."
+          },
+          {
+            "count": "2",
+            "item": "United States Bronze Sign Co."
+          },
+          {
+            "count": "2",
+            "item": "A. Ottavino Corp."
+          },
+          {
+            "count": "2",
+            "item": "Paul King Foundry"
+          },
+          {
+            "count": "2",
+            "item": "American Art Foundry, New York"
+          },
+          {
+            "count": "2",
+            "item": "E. Gruet"
+          },
+          {
+            "count": "2",
+            "item": "Bureau Brothers, Philadelphia"
+          },
+          {
+            "count": "2",
+            "item": "J & R Lamb Co."
+          },
+          {
+            "count": "2",
+            "item": "M.H. Mosman, Chicopee, MA"
+          },
+          {
+            "count": "2",
+            "item": "Henry-Bonnard Bronze Company, New York"
+          },
+          {
+            "count": "2",
+            "item": "Roman Bronze Works, New York"
+          },
+          {
+            "count": "2",
+            "item": "Bronze Arts Inc."
+          },
+          {
+            "count": "2",
+            "item": "Gorham Co."
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "foundry",
+      "format": {},
+      "id": 543792977,
+      "name": "Foundry",
+      "position": 20,
+      "renderTypeName": "text",
+      "tableColumnId": 138698457
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Victor Frisch (pedestal)",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Alexander Ettl (original ); Alex J. Ettl (first replacement )",
+        "top": [
+          {
+            "count": "680",
+            "item": "NULL"
+          },
+          {
+            "count": "11",
+            "item": "General Bronze Corporation"
+          },
+          {
+            "count": "9",
+            "item": "A. Ottavino Corp."
+          },
+          {
+            "count": "4",
+            "item": "U.S. Bronze Sign Company"
+          },
+          {
+            "count": "3",
+            "item": "Soapstone Studios, Brooklyn, NY"
+          },
+          {
+            "count": "2",
+            "item": "Roman Bronze Works, Brooklyn"
+          },
+          {
+            "count": "1",
+            "item": "Kenvil Newcrete Products"
+          },
+          {
+            "count": "1",
+            "item": "Lithos International (pedestal)"
+          },
+          {
+            "count": "1",
+            "item": "Presebrey-Leland Inc."
+          },
+          {
+            "count": "1",
+            "item": "Kenneth Lynch & Sons"
+          },
+          {
+            "count": "1",
+            "item": "Modern Art Foundry"
+          },
+          {
+            "count": "1",
+            "item": "Lippincott, Inc., North Haven, CT"
+          },
+          {
+            "count": "1",
+            "item": "Polymer Plastics Corp."
+          },
+          {
+            "count": "1",
+            "item": "Brooklyn Monument Co., Inc."
+          },
+          {
+            "count": "1",
+            "item": "Sheredow Bronze Co.; A. Ottavino Corp."
+          },
+          {
+            "count": "1",
+            "item": "Piccirilli Brothers"
+          },
+          {
+            "count": "1",
+            "item": "Casoni & Isola, N.Y."
+          },
+          {
+            "count": "1",
+            "item": "Henry M. Schrady"
+          },
+          {
+            "count": "1",
+            "item": "Lippincott, North Haven, Connecticut"
+          },
+          {
+            "count": "1",
+            "item": "Bronze Arts, Inc"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "fabricator",
+      "format": {},
+      "id": 543792962,
+      "name": "Fabricator",
+      "position": 21,
+      "renderTypeName": "text",
+      "tableColumnId": 138698442
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "NULL",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "120",
+        "top": [
+          {
+            "count": "41",
+            "item": "1935"
+          },
+          {
+            "count": "23",
+            "item": "1936"
+          },
+          {
+            "count": "16",
+            "item": "1926"
+          },
+          {
+            "count": "15",
+            "item": "1932"
+          },
+          {
+            "count": "15",
+            "item": "1920"
+          },
+          {
+            "count": "15",
+            "item": "1925"
+          },
+          {
+            "count": "12",
+            "item": "1921"
+          },
+          {
+            "count": "12",
+            "item": "1939"
+          },
+          {
+            "count": "11",
+            "item": "1996"
+          },
+          {
+            "count": "11",
+            "item": "1995"
+          },
+          {
+            "count": "11",
+            "item": "1964"
+          },
+          {
+            "count": "11",
+            "item": "NULL"
+          },
+          {
+            "count": "10",
+            "item": "1938"
+          },
+          {
+            "count": "10",
+            "item": "2000"
+          },
+          {
+            "count": "10",
+            "item": "1994"
+          },
+          {
+            "count": "9",
+            "item": "1937"
+          },
+          {
+            "count": "9",
+            "item": "1954"
+          },
+          {
+            "count": "9",
+            "item": "1973"
+          },
+          {
+            "count": "8",
+            "item": "1991"
+          },
+          {
+            "count": "8",
+            "item": "2007"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "date_created",
+      "format": {},
+      "id": 543792968,
+      "name": "Date Created",
+      "position": 22,
+      "renderTypeName": "text",
+      "tableColumnId": 138698448
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Y",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "N",
+        "top": [
+          {
+            "count": "669",
+            "item": "N"
+          },
+          {
+            "count": "100",
+            "item": "Y"
+          },
+          {
+            "count": "11",
+            "item": "NULL"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "date_created_approximation",
+      "format": {},
+      "id": 543792965,
+      "name": "Date Created_Approximation",
+      "position": 23,
+      "renderTypeName": "text",
+      "tableColumnId": 138698445
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "NULL",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "1818",
+        "top": [
+          {
+            "count": "40",
+            "item": "1935"
+          },
+          {
+            "count": "24",
+            "item": "1936"
+          },
+          {
+            "count": "17",
+            "item": "1921"
+          },
+          {
+            "count": "16",
+            "item": "1934"
+          },
+          {
+            "count": "15",
+            "item": "1925"
+          },
+          {
+            "count": "13",
+            "item": "1995"
+          },
+          {
+            "count": "12",
+            "item": "1964"
+          },
+          {
+            "count": "12",
+            "item": "1920"
+          },
+          {
+            "count": "12",
+            "item": "1939"
+          },
+          {
+            "count": "11",
+            "item": "1996"
+          },
+          {
+            "count": "11",
+            "item": "1926"
+          },
+          {
+            "count": "11",
+            "item": "1992"
+          },
+          {
+            "count": "11",
+            "item": "NULL"
+          },
+          {
+            "count": "10",
+            "item": "1938"
+          },
+          {
+            "count": "9",
+            "item": "1973"
+          },
+          {
+            "count": "9",
+            "item": "1994"
+          },
+          {
+            "count": "9",
+            "item": "2007"
+          },
+          {
+            "count": "8",
+            "item": "1932"
+          },
+          {
+            "count": "8",
+            "item": "1997"
+          },
+          {
+            "count": "8",
+            "item": "1954"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "date_dedicated",
+      "format": {},
+      "id": 543792956,
+      "name": "Date Dedicated",
+      "position": 24,
+      "renderTypeName": "text",
+      "tableColumnId": 138698436
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Y",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "N",
+        "top": [
+          {
+            "count": "759",
+            "item": "N"
+          },
+          {
+            "count": "11",
+            "item": "NULL"
+          },
+          {
+            "count": "10",
+            "item": "Y"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "date_dedicated_approximation",
+      "format": {},
+      "id": 543792986,
+      "name": "Date Dedicated_Approximation?",
+      "position": 25,
+      "renderTypeName": "text",
+      "tableColumnId": 138698466
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Urn, pedestal",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Arch",
+        "top": [
+          {
+            "count": "137",
+            "item": "Statue"
+          },
+          {
+            "count": "113",
+            "item": "Plaque"
+          },
+          {
+            "count": "84",
+            "item": "Sculpture"
+          },
+          {
+            "count": "41",
+            "item": "Bas-relief"
+          },
+          {
+            "count": "30",
+            "item": "Plaque, plinth"
+          },
+          {
+            "count": "29",
+            "item": "Fountain"
+          },
+          {
+            "count": "27",
+            "item": "Stele"
+          },
+          {
+            "count": "24",
+            "item": "Flagstaff base, plaque"
+          },
+          {
+            "count": "20",
+            "item": "Bust, pedestal"
+          },
+          {
+            "count": "14",
+            "item": "Installation"
+          },
+          {
+            "count": "14",
+            "item": "Bas-relief roundel"
+          },
+          {
+            "count": "13",
+            "item": "Flagstaff base"
+          },
+          {
+            "count": "9",
+            "item": "Plaque, stele"
+          },
+          {
+            "count": "8",
+            "item": "Obelisk"
+          },
+          {
+            "count": "8",
+            "item": "Ornamental gates"
+          },
+          {
+            "count": "8",
+            "item": "Stele, bas-relief"
+          },
+          {
+            "count": "7",
+            "item": "Stele, plaque"
+          },
+          {
+            "count": "7",
+            "item": "Mural"
+          },
+          {
+            "count": "7",
+            "item": "Flagstaff, plaque"
+          },
+          {
+            "count": "7",
+            "item": "Tablet"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "artwork_type1",
+      "format": {},
+      "id": 543792987,
+      "name": "Artwork Type1",
+      "position": 26,
+      "renderTypeName": "text",
+      "tableColumnId": 138698467
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Monument/Memorial",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Artwork",
+        "top": [
+          {
+            "count": "465",
+            "item": "Monument/Memorial"
+          },
+          {
+            "count": "219",
+            "item": "Artwork"
+          },
+          {
+            "count": "73",
+            "item": "Marker"
+          },
+          {
+            "count": "15",
+            "item": "Artwork/Monument"
+          },
+          {
+            "count": "7",
+            "item": "Artwork/Memorial"
+          },
+          {
+            "count": "1",
+            "item": "Artwork/Marker"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "artwork_type2",
+      "format": {},
+      "id": 543792960,
+      "name": "Artwork Type2",
+      "position": 27,
+      "renderTypeName": "text",
+      "tableColumnId": 138698440
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "White Vermont marble",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Acrylic resin, steel, motors, LED lights",
+        "top": [
+          {
+            "count": "159",
+            "item": "Bronze, granite"
+          },
+          {
+            "count": "95",
+            "item": "Bronze"
+          },
+          {
+            "count": "64",
+            "item": "Granite"
+          },
+          {
+            "count": "34",
+            "item": "Indiana limestone"
+          },
+          {
+            "count": "21",
+            "item": "Bronze, natural boulder"
+          },
+          {
+            "count": "21",
+            "item": "Marble"
+          },
+          {
+            "count": "19",
+            "item": "Granite, bronze"
+          },
+          {
+            "count": "17",
+            "item": "Stone"
+          },
+          {
+            "count": "10",
+            "item": "Bronze, marble"
+          },
+          {
+            "count": "8",
+            "item": "Bronze, boulder"
+          },
+          {
+            "count": "7",
+            "item": "Steel"
+          },
+          {
+            "count": "7",
+            "item": "Bronze, concrete"
+          },
+          {
+            "count": "6",
+            "item": "Granite, concrete"
+          },
+          {
+            "count": "6",
+            "item": "Bronze, cast stone"
+          },
+          {
+            "count": "6",
+            "item": "Bronze, Deer Isle granite"
+          },
+          {
+            "count": "5",
+            "item": "Bronze, Milford pink granite"
+          },
+          {
+            "count": "5",
+            "item": "Bronze, Barre granite"
+          },
+          {
+            "count": "5",
+            "item": "Stainless steel"
+          },
+          {
+            "count": "4",
+            "item": "Bronze, limestone"
+          },
+          {
+            "count": "4",
+            "item": "Bronze on granite"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "material",
+      "format": {},
+      "id": 543792957,
+      "name": "Material",
+      "position": 28,
+      "renderTypeName": "text",
+      "tableColumnId": 138698437
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Zion Park",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "110 Greene Street",
+        "top": [
+          {
+            "count": "81",
+            "item": "Central Park"
+          },
+          {
+            "count": "26",
+            "item": "Riverside Park"
+          },
+          {
+            "count": "25",
+            "item": "Central Park Zoo"
+          },
+          {
+            "count": "21",
+            "item": "Prospect Park"
+          },
+          {
+            "count": "20",
+            "item": "Battery Park"
+          },
+          {
+            "count": "15",
+            "item": "Crotona Pool Bath House"
+          },
+          {
+            "count": "15",
+            "item": "NULL"
+          },
+          {
+            "count": "15",
+            "item": "City Hall Park"
+          },
+          {
+            "count": "14",
+            "item": "Flushing Meadows Corona Park"
+          },
+          {
+            "count": "13",
+            "item": "Prospect Park Zoo"
+          },
+          {
+            "count": "10",
+            "item": "Van Cortlandt Park"
+          },
+          {
+            "count": "10",
+            "item": "Madison Square Park"
+          },
+          {
+            "count": "10",
+            "item": "Grand Army Plaza"
+          },
+          {
+            "count": "9",
+            "item": "Bronx County Courthouse"
+          },
+          {
+            "count": "8",
+            "item": "Columbus Park"
+          },
+          {
+            "count": "8",
+            "item": "Bryant Park"
+          },
+          {
+            "count": "7",
+            "item": "Union Square Park"
+          },
+          {
+            "count": "6",
+            "item": "Soldiers' and Sailors' Arch"
+          },
+          {
+            "count": "6",
+            "item": "Washington Square Park"
+          },
+          {
+            "count": "6",
+            "item": "Tompkins Square Park"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "location_name",
+      "format": {},
+      "id": 543792953,
+      "name": "Location Name",
+      "position": 29,
+      "renderTypeName": "text",
+      "tableColumnId": 138698433
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Zoo Path",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "101st Street and 4th Avenue",
+        "top": [
+          {
+            "count": "26",
+            "item": "Central Park Zoo"
+          },
+          {
+            "count": "15",
+            "item": "173rd Street and Fulton Avenue"
+          },
+          {
+            "count": "13",
+            "item": "The Mall"
+          },
+          {
+            "count": "12",
+            "item": "450 Flatbush Avenue"
+          },
+          {
+            "count": "9",
+            "item": "851 Grand Concourse"
+          },
+          {
+            "count": "6",
+            "item": "Grand Army Plaza between Eastern Parkway and Union Street"
+          },
+          {
+            "count": "4",
+            "item": "Broadway and Beaver Street"
+          },
+          {
+            "count": "4",
+            "item": "Flower Garden"
+          },
+          {
+            "count": "4",
+            "item": "Montague and Court Street"
+          },
+          {
+            "count": "4",
+            "item": "NULL"
+          },
+          {
+            "count": "4",
+            "item": "Howard Avenue and Louis Street"
+          },
+          {
+            "count": "4",
+            "item": "Forest Avenue and Goethals Road North"
+          },
+          {
+            "count": "3",
+            "item": "Highland Avenue and 165th Street"
+          },
+          {
+            "count": "3",
+            "item": "Grand Army Plaza"
+          },
+          {
+            "count": "3",
+            "item": "121st Street and Riverside Drive"
+          },
+          {
+            "count": "3",
+            "item": "State Street and Bridge Street"
+          },
+          {
+            "count": "3",
+            "item": "Hudson River between 132nd Street and 133rd Street"
+          },
+          {
+            "count": "3",
+            "item": "Fort Washington Avenue and 183rd Street"
+          },
+          {
+            "count": "3",
+            "item": "125 White Street"
+          },
+          {
+            "count": "3",
+            "item": "Unisphere"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "address",
+      "format": {},
+      "id": 543792954,
+      "name": "Address",
+      "position": 30,
+      "renderTypeName": "text",
+      "tableColumnId": 138698434
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Woodside",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Astoria",
+        "top": [
+          {
+            "count": "370",
+            "item": "New York"
+          },
+          {
+            "count": "151",
+            "item": "Brooklyn"
+          },
+          {
+            "count": "86",
+            "item": "Bronx"
+          },
+          {
+            "count": "64",
+            "item": "Staten Island"
+          },
+          {
+            "count": "18",
+            "item": "Flushing"
+          },
+          {
+            "count": "15",
+            "item": "Corona"
+          },
+          {
+            "count": "9",
+            "item": "Jamaica"
+          },
+          {
+            "count": "9",
+            "item": "Astoria"
+          },
+          {
+            "count": "6",
+            "item": "Far Rockaway"
+          },
+          {
+            "count": "6",
+            "item": "Richmond Hill"
+          },
+          {
+            "count": "5",
+            "item": "Long Island City"
+          },
+          {
+            "count": "5",
+            "item": "Woodside"
+          },
+          {
+            "count": "3",
+            "item": "Forest Hills"
+          },
+          {
+            "count": "3",
+            "item": "Rockaway Park"
+          },
+          {
+            "count": "3",
+            "item": "Maspeth"
+          },
+          {
+            "count": "3",
+            "item": "Fresh Meadows"
+          },
+          {
+            "count": "2",
+            "item": "Glendale"
+          },
+          {
+            "count": "2",
+            "item": "Bayside"
+          },
+          {
+            "count": "2",
+            "item": "Kew Gardens"
+          },
+          {
+            "count": "2",
+            "item": "South Ozone Park"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "city",
+      "format": {},
+      "id": 543792951,
+      "name": "City",
+      "position": 31,
+      "renderTypeName": "text",
+      "tableColumnId": 138698431
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "NY",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "NY",
+        "top": [
+          {
+            "count": "780",
+            "item": "NY"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "state",
+      "format": {},
+      "id": 543792952,
+      "name": "State",
+      "position": 32,
+      "renderTypeName": "text",
+      "tableColumnId": 138698432
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "12211",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "10001",
+        "top": [
+          {
+            "count": "61",
+            "item": "10019"
+          },
+          {
+            "count": "27",
+            "item": "10004"
+          },
+          {
+            "count": "27",
+            "item": "10301"
+          },
+          {
+            "count": "25",
+            "item": "11238"
+          },
+          {
+            "count": "21",
+            "item": "10024"
+          },
+          {
+            "count": "21",
+            "item": "11201"
+          },
+          {
+            "count": "19",
+            "item": "11368"
+          },
+          {
+            "count": "19",
+            "item": "10027"
+          },
+          {
+            "count": "15",
+            "item": "11225"
+          },
+          {
+            "count": "15",
+            "item": "10457"
+          },
+          {
+            "count": "14",
+            "item": "10451"
+          },
+          {
+            "count": "14",
+            "item": "10007"
+          },
+          {
+            "count": "13",
+            "item": "10021"
+          },
+          {
+            "count": "13",
+            "item": "10025"
+          },
+          {
+            "count": "13",
+            "item": "10023"
+          },
+          {
+            "count": "12",
+            "item": "10471"
+          },
+          {
+            "count": "12",
+            "item": "10003"
+          },
+          {
+            "count": "11",
+            "item": "10038"
+          },
+          {
+            "count": "11",
+            "item": "10010"
+          },
+          {
+            "count": "11",
+            "item": "10014"
+          }
+        ]
+      },
+      "dataTypeName": "number",
+      "description": "",
+      "fieldName": "zip_code",
+      "format": {
+        "noCommas": "true"
+      },
+      "id": 543792959,
+      "name": "Zip Code",
+      "position": 33,
+      "renderTypeName": "number",
+      "tableColumnId": 138698439
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Staten Island",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Bronx",
+        "top": [
+          {
+            "count": "369",
+            "item": "Manhattan"
+          },
+          {
+            "count": "152",
+            "item": "Brooklyn"
+          },
+          {
+            "count": "109",
+            "item": "Queens"
+          },
+          {
+            "count": "86",
+            "item": "Bronx"
+          },
+          {
+            "count": "64",
+            "item": "Staten Island"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "borough",
+      "format": {},
+      "id": 543792966,
+      "name": "Borough",
+      "position": 34,
+      "renderTypeName": "text",
+      "tableColumnId": 138698446
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Writer, Patriot, Jewish, Woman",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "1939-40 World's Fair",
+        "top": [
+          {
+            "count": "56",
+            "item": "World War I, War"
+          },
+          {
+            "count": "25",
+            "item": "Abstract"
+          },
+          {
+            "count": "24",
+            "item": "Animals, WPA"
+          },
+          {
+            "count": "22",
+            "item": "World War II, War"
+          },
+          {
+            "count": "15",
+            "item": "Animals"
+          },
+          {
+            "count": "14",
+            "item": "Animals, WPA, Bathhouse"
+          },
+          {
+            "count": "13",
+            "item": "American Revolutionary War, Colonial, War"
+          },
+          {
+            "count": "11",
+            "item": "Children, Literary Character, WPA"
+          },
+          {
+            "count": "10",
+            "item": "War, Veterans"
+          },
+          {
+            "count": "8",
+            "item": "Allegorical, History, Law, Government"
+          },
+          {
+            "count": "8",
+            "item": "Fountain"
+          },
+          {
+            "count": "7",
+            "item": "American Civil War, War"
+          },
+          {
+            "count": "7",
+            "item": "Spanish-American War, War"
+          },
+          {
+            "count": "7",
+            "item": "Philanthropist"
+          },
+          {
+            "count": "7",
+            "item": "1964-65 World's Fair"
+          },
+          {
+            "count": "6",
+            "item": "Explorer, Italian, Colonialism"
+          },
+          {
+            "count": "5",
+            "item": "American Revolutionary War, Colonial"
+          },
+          {
+            "count": "5",
+            "item": "NULL"
+          },
+          {
+            "count": "5",
+            "item": "Vietnam War, War"
+          },
+          {
+            "count": "5",
+            "item": "Allegorical, World War I, War"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "subject_keyword",
+      "format": {},
+      "id": 543792972,
+      "name": "Subject Keyword",
+      "position": 35,
+      "renderTypeName": "text",
+      "tableColumnId": 138698452
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "XU BING / WRITINGS AT HELIN TEMPLE, 2015 / BENCHES MADE WITH SALVAGED DEER ISLE GRANITE. / TEXT FROM A POEM BY LI SHE (C. 806, C.E.), / CARVED IN SQUARE WORD CALLIGRAPHY / COMMISSIONED BY THE CITY OF NEW YORK / DEPARTMENT OF CULTURAL AFFAIRS PERCENT FOR ART PROGRAM, / THE DEPARTMENT OF TRANSPORTATION / AND THE DEPARTMENT OF DESIGN AND CONSTRUCTION",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "11 MILES FROM / N. YORK / ON THE KINGSBRIDGE RD / IN 1769 AT 170TH STREET / IN 1819 AT 189TH STREET / THE CITY HISTORY CLUB / 1912",
+        "top": [
+          {
+            "count": "188",
+            "item": "NULL"
+          },
+          {
+            "count": "16",
+            "item": "Signed: F.G.R. ROTH"
+          },
+          {
+            "count": "2",
+            "item": "IN REMEMBERANCE OF / THEODORE ROOSEVELT / THE BOY SCOUTS OF AMERICA / OF THE PROSPECT HEIGHTS DISTRICT / PLANTED THESE TREES / 1919"
+          },
+          {
+            "count": "2",
+            "item": "South face: ERECTED BY THE / FATHER DUFFY D.S.C. / POST 54 / CATHOLIC WAR VETERANS / OF U.S.A. / A.D. 1954 North face: FOR GOD / FOR HOME / FOR COUNTRY / * * * / TO THOSE / WHO SERVED / THAT OTHERS / MIGHT LIVE"
+          },
+          {
+            "count": "2",
+            "item": "Signed: E. SIEBERN"
+          },
+          {
+            "count": "2",
+            "item": "MDCCCL HENRY W. MAXWELL MCMII\n\n(BELOW ROUNDEL)\"THIS MEMORIAL ERECTED BY HIS/ FRIENDS IS THEIR TRIBUTE TO HIS / DEVOTION TO PUBLIC EDUCATION AND / CHARITY IN THE CITY OF BROOKLYN\" /                                \n(SIGNED) \"A ST G\""
+          },
+          {
+            "count": "1",
+            "item": "PRIVATE / JOSEPH F. MERRELL, JR. / CO. \"I\" 15TH INFANTRY, U.S. ARMY / BORN AUG. 21, 1926 STATEN ISLAND, N.Y. / DIED APRIAL 18, 1945 LOHE GERMANY / AWARDED THE / MEDAL OF HONOR / [etching of Congressional Medal of Honor] / \"FOR A WILLINGNESS TO SACRIFICE HIS LIFE / SO HIS COMRADES COULD GO ON TO VICTORY.\" / HARRY S. TRUMAN / \"LEST WE FORGET\""
+          },
+          {
+            "count": "1",
+            "item": "DORIS C. FREEDMAN PLAZA / THIS PLAZA IS DEDICATED TO THE MEMORY AND VISION OF / DORIS CHANIN FREEDMAN (1928-1981). AS DIRECTOR OF CULTURAL AFFAIRS / FOR NEW YORK CITY, PRESIDENT OF CITY WALLS, THE MUNICIPAL ART SOCIETY / AND THE PUBLIC ART FUND, SHE WAS A CHAMPION FOR THE ARTS, FOR ARTISTS, / AND FOR THE RIGHT OF THE PUBLIC TO ENJOY ART IN THEIR DAILY LIVES. / THANKS TO DORIS FREEDMAN, ARTISTS WERE ALLOWED TO RESIDE LEGALLY IN / THEIR SOHO STUDIOS. THROUGH HER EFFORTS, NEW YORK CITY / INTRODUCED / PERCENT FOR ART LEGISLATION REQUIRING CIVIC CONSTRUCTION PROJECTS / TO SPEND A PORTION OF THEIR BUDGETS ON ART. AS A PIONEER IN THE / FIELD OF PUBLIC ART, DORIS FREEDMAN LABORED TIRELESSLY TO ENLIVEN / AND HUMANIZE THE URBAN ENVIRONMENT. / THE PEOPLE OF THE CITY OF NEW YORK ARE THE BENEFICIARIES OF HER VISION"
+          },
+          {
+            "count": "1",
+            "item": "COLUMBUS / 1451-1506"
+          },
+          {
+            "count": "1",
+            "item": "IN MEMORY OF / THE MEN AND WOMEN / OF OUR COMMUNITY WHO SERVED / AND MADE THE SUPREME SACRIFICE / IN THE SERVICE OF OUR COUNTRY / DEDICATED BY / CESPINO-RUSSO POST 1544 / AMERICAN LEGION /"
+          },
+          {
+            "count": "1",
+            "item": "Signed: J. WALTER"
+          },
+          {
+            "count": "1",
+            "item": "(ON BASE, UPPER FRONT)    JOAN OF ARC/ BORN AT DOMREMY FRANCE/ JANUARY 6, 1411/ BURNED AT THE STAKE IN ROUEN FRANCE/ MAY 30, 1431                                 \n(ON BASE, LOWER FRONT) ERECTED BY / THE JOAN OF ARC STATUE COMMITTEE/IN THE CITY OF NEW YORK 1915"
+          },
+          {
+            "count": "1",
+            "item": "Top plaque: DEDICATED TO THOSE WHO MADE THE SU- / PREME SACRIFICE AND TO ALL OTHERS / FROM CLASON POINT WHO ENTERED THE / SERVICE OF OUR COUNTRY IN THE WORLD WAR / NEW YORK CITY / A.D. 1928 Bottom left plaque: LET US RAISE / A STANDARD TO WHICH / THE WISE AND HON- / EST CAN REPAIR THE / EVENT IS IN THE HANDS / OF GOD. / WASHINGTON / THAT GOVERNMENT / OF THE PEOPLE BY THE / PEOPLE AND FOR THE / PEOPLE SHALL NOT PER- / ISH FROM THE EARTH / LINCOLN Bottom right plaque: NO IMPERIAL / DESIGNS LURK / IN THE AMERICAN / MIND THEY ARE / ALIEN TO AMERI - / CAN SENTIMENT / THOUGHT AND PURPOSE. / MCKINLEY / THAT THE WORLD / MAY BE MADE / SAFE FOR DEMOC- / RACY. / WILSON"
+          },
+          {
+            "count": "1",
+            "item": "Front: SOPHOCLES / 496 BC - 406 BC / ANCIENT GREEK PLAYWRIGHT, PRIEST, / POLITICIAN AND GENERAL OF ATHENS. / HIS COMPLETE PLAYS ARE / AJAX , ANTIGONE , ELECTRA, / OEDIPUS AT COLONUS, / OEDIPUS REX, TRACHINIAE, / PHILOCTETES Side 1: ONE WORK ALONE / REPAYS YOU FOR THE / LABOR OF OUR LIVES / LOVE / OEDIPUS AT COLONUS;  Side 2: FOR KINDNESS / BEGETS KINDNESS / EVERMORE / AJAX  Back: SOPHOCLES"
+          },
+          {
+            "count": "1",
+            "item": "PRESENTED BY THE CITIZENS OF NEW YORK / IN COMMEMORATION OF THE / FOUR HUNDREDTH ANNIVERSARY / OF THE / DISCOVERY OF THE NEW WORLD / OCTOBER 1492"
+          },
+          {
+            "count": "1",
+            "item": "THE / JOHN T. BRUSH / STAIRWAY / PRESENTED BY THE / NEW YORK / GIANTS"
+          },
+          {
+            "count": "1",
+            "item": "TO COMMEMORATE / THE LANDING OF THE / PILGRIM FATHERS / ON / PLYMOUTH ROCK / DECEMBER 21, 1620 / ERECTED BY THE / NEW ENGLAND SOCIETY / IN THE CITY OF NEW YORK /\n1885/"
+          },
+          {
+            "count": "1",
+            "item": "THIEBAUT FRERES FONDEURS"
+          },
+          {
+            "count": "1",
+            "item": "Pedestal: THE DISCUS THROWER Plaque: PRESENTED BY / MR. AND MRS. ERY KEHAYA / MCMXXVI"
+          },
+          {
+            "count": "1",
+            "item": "WASHINGTON A. ROEBLING / BUILDER OF THE / BROOKLYN BRIDGE / 1870-1883 / THE ENGINEERING / MIRACLE OF ITS DAY: / THE LONGEST SUSPENSION / BRIDGE IN THE WORLD / SOCIETY OF OLD BROOKLYNITES / 1973"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "inscription",
+      "format": {},
+      "id": 543792955,
+      "name": "Inscription",
+      "position": 36,
+      "renderTypeName": "text",
+      "tableColumnId": 138698435
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "Richmond Borough President, Department of Citywide Administrative Services",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Board of Education; School Construction Authority",
+        "top": [
+          {
+            "count": "692",
+            "item": "Department of Parks and Recreation"
+          },
+          {
+            "count": "21",
+            "item": "Department of Citywide Administrative Services"
+          },
+          {
+            "count": "16",
+            "item": "Department of Transportation"
+          },
+          {
+            "count": "8",
+            "item": "Department of Design and Construction"
+          },
+          {
+            "count": "6",
+            "item": "New York City Economic Development Corporation"
+          },
+          {
+            "count": "6",
+            "item": "Department of Environmental Protection"
+          },
+          {
+            "count": "5",
+            "item": "Department of General Services"
+          },
+          {
+            "count": "4",
+            "item": "Board of Education; School Construction Authority"
+          },
+          {
+            "count": "3",
+            "item": "Brooklyn Botanic Garden"
+          },
+          {
+            "count": "2",
+            "item": "New York City Fire Department"
+          },
+          {
+            "count": "1",
+            "item": "New York City Economic Development Corporation; Department of Parks and Recreation"
+          },
+          {
+            "count": "1",
+            "item": "Department of Sanitation"
+          },
+          {
+            "count": "1",
+            "item": "Department of Cultural Affairs; New York City Fire Department; Department of Design and Construction"
+          },
+          {
+            "count": "1",
+            "item": "Department of Design and Construction, Department of Cultural Affairs, Department of Transportation"
+          },
+          {
+            "count": "1",
+            "item": "Department of Citywide Administrative Services; Department of Juvenile Justice"
+          },
+          {
+            "count": "1",
+            "item": "Brooklyn Public Library"
+          },
+          {
+            "count": "1",
+            "item": "Department of Juvenile Justice"
+          },
+          {
+            "count": "1",
+            "item": "Department of Parks and Recreation; Prospect Park Alliance"
+          },
+          {
+            "count": "1",
+            "item": "Richmond Borough President, Department of Citywide Administrative Services"
+          },
+          {
+            "count": "1",
+            "item": "Department of Cultural Affairs; Department of Transportation; Department of Design and Construction"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "managing_city_agency",
+      "format": {},
+      "id": 543792985,
+      "name": "Managing City Agency",
+      "position": 37,
+      "renderTypeName": "text",
+      "tableColumnId": 138698465
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "The New York Philharmonic; The Dvorak American Heritage Association",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "Acquired by provision of the New York State Legislature",
+        "top": [
+          {
+            "count": "74",
+            "item": "Commissioned through Department of Cultural Affairs Percent for Art Program"
+          },
+          {
+            "count": "36",
+            "item": "NULL"
+          },
+          {
+            "count": "28",
+            "item": "Purchased with Works Progress Administration Funds"
+          },
+          {
+            "count": "23",
+            "item": "Purchased with T.E.R.A. Funds"
+          },
+          {
+            "count": "11",
+            "item": "Commissioned by The City of New York through The Temporary Emergency Relief Administration"
+          },
+          {
+            "count": "11",
+            "item": "Commissioned by the Department of Parks and Recreation"
+          },
+          {
+            "count": "8",
+            "item": "Commissioned by The City of Brooklyn"
+          },
+          {
+            "count": "7",
+            "item": "Commissioned by The City of New York"
+          },
+          {
+            "count": "6",
+            "item": "Gift of Public Subscription"
+          },
+          {
+            "count": "4",
+            "item": "Commissioned for the New York World's Fair"
+          },
+          {
+            "count": "3",
+            "item": "Commissioned by the New York City Economic Development Corporation"
+          },
+          {
+            "count": "3",
+            "item": "Purchase"
+          },
+          {
+            "count": "3",
+            "item": "Gift of Dr. Louis and Berta E. Dreyfus"
+          },
+          {
+            "count": "2",
+            "item": "Gift of Albert and Mary Lasker Foundation"
+          },
+          {
+            "count": "2",
+            "item": "Gift of The Citizens of Brooklyn"
+          },
+          {
+            "count": "2",
+            "item": "Commissioned by the New York State Department of Transportation"
+          },
+          {
+            "count": "2",
+            "item": "Gift of Athens Square, Inc."
+          },
+          {
+            "count": "2",
+            "item": "Gift of Daughters of the American Revolution"
+          },
+          {
+            "count": "2",
+            "item": "Gift of United German Singers of Brooklyn"
+          },
+          {
+            "count": "2",
+            "item": "Gift of The New York Community Trust"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "acquisition",
+      "format": {},
+      "id": 543792958,
+      "name": "Acquisition",
+      "position": 38,
+      "renderTypeName": "text",
+      "tableColumnId": 138698438
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "NULL",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "1002",
+        "top": [
+          {
+            "count": "120",
+            "item": "NULL"
+          },
+          {
+            "count": "17",
+            "item": "1859"
+          },
+          {
+            "count": "15",
+            "item": "177"
+          },
+          {
+            "count": "14",
+            "item": "832"
+          },
+          {
+            "count": "11",
+            "item": "2103"
+          },
+          {
+            "count": "10",
+            "item": "1371"
+          },
+          {
+            "count": "9",
+            "item": "1619"
+          },
+          {
+            "count": "9",
+            "item": "2287"
+          },
+          {
+            "count": "8",
+            "item": "3911"
+          },
+          {
+            "count": "6",
+            "item": "912, 1611"
+          },
+          {
+            "count": "5",
+            "item": "4211"
+          },
+          {
+            "count": "5",
+            "item": "3809"
+          },
+          {
+            "count": "4",
+            "item": "580"
+          },
+          {
+            "count": "4",
+            "item": "320"
+          },
+          {
+            "count": "4",
+            "item": "5961"
+          },
+          {
+            "count": "4",
+            "item": "1945"
+          },
+          {
+            "count": "4",
+            "item": "4724"
+          },
+          {
+            "count": "4",
+            "item": "1843"
+          },
+          {
+            "count": "3",
+            "item": "546"
+          },
+          {
+            "count": "3",
+            "item": "1314"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "pdc_records",
+      "format": {},
+      "id": 543792979,
+      "name": "PDC Records",
+      "position": 39,
+      "renderTypeName": "text",
+      "tableColumnId": 138698459
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "40.902662",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "40.514145",
+        "top": [
+          {
+            "count": "14",
+            "item": "40.839942"
+          },
+          {
+            "count": "3",
+            "item": "40.63021"
+          },
+          {
+            "count": "2",
+            "item": "40.900093"
+          },
+          {
+            "count": "2",
+            "item": "40.673917"
+          },
+          {
+            "count": "2",
+            "item": "40.673035"
+          },
+          {
+            "count": "2",
+            "item": "40.76828"
+          },
+          {
+            "count": "2",
+            "item": "40.71675"
+          },
+          {
+            "count": "2",
+            "item": "40.742762"
+          },
+          {
+            "count": "2",
+            "item": "40.866116"
+          },
+          {
+            "count": "2",
+            "item": "40.767221"
+          },
+          {
+            "count": "2",
+            "item": "40.714211"
+          },
+          {
+            "count": "2",
+            "item": "40.80058"
+          },
+          {
+            "count": "2",
+            "item": "40.667833"
+          },
+          {
+            "count": "2",
+            "item": "40.625768"
+          },
+          {
+            "count": "2",
+            "item": "40.614861"
+          },
+          {
+            "count": "2",
+            "item": "40.666181"
+          },
+          {
+            "count": "1",
+            "item": "40.704457"
+          },
+          {
+            "count": "1",
+            "item": "40.717999"
+          },
+          {
+            "count": "1",
+            "item": "40.712747"
+          },
+          {
+            "count": "1",
+            "item": "40.5825"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "latitude",
+      "format": {},
+      "id": 543792949,
+      "name": "Latitude",
+      "position": 40,
+      "renderTypeName": "text",
+      "tableColumnId": 138698429
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "-74.216111",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "-147.986739",
+        "top": [
+          {
+            "count": "14",
+            "item": "-73.898056"
+          },
+          {
+            "count": "3",
+            "item": "-74.087535"
+          },
+          {
+            "count": "2",
+            "item": "-73.958162"
+          },
+          {
+            "count": "2",
+            "item": "-73.970458"
+          },
+          {
+            "count": "2",
+            "item": "-73.969922"
+          },
+          {
+            "count": "2",
+            "item": "-73.964475"
+          },
+          {
+            "count": "2",
+            "item": "-73.841651"
+          },
+          {
+            "count": "2",
+            "item": "-73.911086"
+          },
+          {
+            "count": "2",
+            "item": "-73.971273"
+          },
+          {
+            "count": "2",
+            "item": "-74.176608"
+          },
+          {
+            "count": "2",
+            "item": "-73.950263"
+          },
+          {
+            "count": "2",
+            "item": "-74.000378"
+          },
+          {
+            "count": "2",
+            "item": "-73.966539"
+          },
+          {
+            "count": "2",
+            "item": "-73.968917"
+          },
+          {
+            "count": "2",
+            "item": "-73.990111"
+          },
+          {
+            "count": "1",
+            "item": "-73.99149944"
+          },
+          {
+            "count": "1",
+            "item": "-73.97136"
+          },
+          {
+            "count": "1",
+            "item": "-73.952735"
+          },
+          {
+            "count": "1",
+            "item": "-73.929794"
+          },
+          {
+            "count": "1",
+            "item": "-73.983243"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "longitude",
+      "format": {},
+      "id": 543792988,
+      "name": "Longitude",
+      "position": 41,
+      "renderTypeName": "text",
+      "tableColumnId": 138698468
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "NULL",
+        "non_null": "780",
+        "null": "0",
+        "smallest": "1018",
+        "top": [
+          {
+            "count": "122",
+            "item": "NULL"
+          },
+          {
+            "count": "110",
+            "item": "1111"
+          },
+          {
+            "count": "36",
+            "item": "1117"
+          },
+          {
+            "count": "21",
+            "item": "3"
+          },
+          {
+            "count": "15",
+            "item": "2018"
+          },
+          {
+            "count": "15",
+            "item": "122"
+          },
+          {
+            "count": "15",
+            "item": "2941"
+          },
+          {
+            "count": "14",
+            "item": "1897"
+          },
+          {
+            "count": "10",
+            "item": "852"
+          },
+          {
+            "count": "10",
+            "item": "5900"
+          },
+          {
+            "count": "9",
+            "item": "2468"
+          },
+          {
+            "count": "9",
+            "item": "1257"
+          },
+          {
+            "count": "8",
+            "item": "1254"
+          },
+          {
+            "count": "7",
+            "item": "845"
+          },
+          {
+            "count": "7",
+            "item": "2179"
+          },
+          {
+            "count": "7",
+            "item": "139"
+          },
+          {
+            "count": "6",
+            "item": "6140"
+          },
+          {
+            "count": "6",
+            "item": "403"
+          },
+          {
+            "count": "6",
+            "item": "549"
+          },
+          {
+            "count": "5",
+            "item": "3907"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "block",
+      "format": {},
+      "id": 543792978,
+      "name": "Block",
+      "position": 42,
+      "renderTypeName": "text",
+      "tableColumnId": 138698458
+    },
+    {
+      "cachedContents": {
+        "cardinality": "780",
+        "count": "780",
+        "largest": "NULL",
+        "non_null": "779",
+        "null": "1",
+        "smallest": "1",
+        "top": [
+          {
+            "count": "400",
+            "item": "1"
+          },
+          {
+            "count": "122",
+            "item": "NULL"
+          },
+          {
+            "count": "28",
+            "item": "2"
+          },
+          {
+            "count": "15",
+            "item": "100"
+          },
+          {
+            "count": "13",
+            "item": "50"
+          },
+          {
+            "count": "11",
+            "item": "20"
+          },
+          {
+            "count": "10",
+            "item": "150"
+          },
+          {
+            "count": "8",
+            "item": "25"
+          },
+          {
+            "count": "7",
+            "item": "40"
+          },
+          {
+            "count": "7",
+            "item": "28"
+          },
+          {
+            "count": "6",
+            "item": "65"
+          },
+          {
+            "count": "6",
+            "item": "23"
+          },
+          {
+            "count": "5",
+            "item": "1050"
+          },
+          {
+            "count": "5",
+            "item": "12"
+          },
+          {
+            "count": "5",
+            "item": "200"
+          },
+          {
+            "count": "4",
+            "item": "101"
+          },
+          {
+            "count": "4",
+            "item": "5"
+          },
+          {
+            "count": "4",
+            "item": "625"
+          },
+          {
+            "count": "4",
+            "item": "87"
+          },
+          {
+            "count": "4",
+            "item": "17"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "lot",
+      "format": {},
+      "id": 543792964,
+      "name": "Lot #",
+      "position": 43,
+      "renderTypeName": "text",
+      "tableColumnId": 138698444
+    }
+  ],
+  "createdAt": 1625233031,
+  "description": "Inventory of City owned public monument, memorials, artworks and markers installed outside on City-owned property.",
+  "diciBackend": false,
+  "displayType": "table",
+  "downloadCount": 65967,
+  "flags": [
+    "default",
+    "ownerMayBeContacted",
+    "restorable",
+    "restorePossibleForType"
+  ],
+  "grants": [
+    {
+      "flags": [
+        "public"
+      ],
+      "inherited": false,
+      "type": "viewer"
+    }
+  ],
+  "hideFromCatalog": false,
+  "hideFromDataJson": false,
+  "id": "2pg3-gcaa",
+  "locked": false,
+  "metadata": {
+    "attachments": [
+      {
+        "assetId": "9cfa7eb6-c8c7-4a46-9a2f-d3f1c8f5c089",
+        "filename": "Data_Dictionary_Public_Design_Commission_Public Art dataset_2021.xlsx",
+        "name": "Data_Dictionary_Public_Design_Commission_Public Art dataset.xlsx"
+      }
+    ],
+    "availableDisplayTypes": [
+      "table",
+      "fatrow",
+      "page"
+    ],
+    "custom_fields": {
+      "Dataset Information": {
+        "Agency": "Public Design Commission (PDC)"
+      },
+      "Update": {
+        "Automation": "No",
+        "Date Made Public": "7/6/2021",
+        "Update Frequency": "As needed"
+      }
+    },
+    "rdfClass": "",
+    "rdfSubject": "0",
+    "rowLabel": ""
+  },
+  "name": "Public Design Commission Outdoor Public Art Inventory",
+  "newBackend": true,
+  "numberOfComments": 0,
+  "oid": 37388005,
+  "owner": {
+    "displayName": "NYC OpenData",
+    "flags": [
+      "acceptedEula",
+      "mayBeStoriesCoOwner"
+    ],
+    "id": "5fuc-pqz2",
+    "profileImageUrlLarge": "/api/users/5fuc-pqz2/profile_images/LARGE",
+    "profileImageUrlMedium": "/api/users/5fuc-pqz2/profile_images/THUMB",
+    "profileImageUrlSmall": "/api/users/5fuc-pqz2/profile_images/TINY",
+    "screenName": "NYC OpenData",
+    "type": "interactive"
+  },
+  "provenance": "official",
+  "publicationAppendEnabled": false,
+  "publicationDate": 1625233573,
+  "publicationGroup": 18373933,
+  "publicationStage": "published",
+  "query": {},
+  "rights": [
+    "read"
+  ],
+  "rowClass": "",
+  "rowsUpdatedAt": 1788975633,
+  "rowsUpdatedBy": "d2qk-x9en",
+  "tableAuthor": {
+    "displayName": "NYC OpenData",
+    "flags": [
+      "acceptedEula",
+      "mayBeStoriesCoOwner"
+    ],
+    "id": "5fuc-pqz2",
+    "profileImageUrlLarge": "/api/users/5fuc-pqz2/profile_images/LARGE",
+    "profileImageUrlMedium": "/api/users/5fuc-pqz2/profile_images/THUMB",
+    "profileImageUrlSmall": "/api/users/5fuc-pqz2/profile_images/TINY",
+    "screenName": "NYC OpenData",
+    "type": "interactive"
+  },
+  "tableId": 18373933,
+  "tags": [
+    "public design commission",
+    "public art",
+    "monuments",
+    "memorials",
+    "artwork",
+    "historic markers"
+  ],
+  "totalTimesRated": 0,
+  "viewCount": 5198,
+  "viewLastModified": 1788975631,
+  "viewType": "tabular"
+}

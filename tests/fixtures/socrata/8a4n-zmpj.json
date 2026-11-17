@@ -1,0 +1,1117 @@
+{
+  "approvals": [
+    {
+      "reviewedAt": 1422479610,
+      "reviewedAutomatically": true,
+      "state": "approved",
+      "submissionDetails": {
+        "permissionType": "READ"
+      },
+      "submissionId": 1065221,
+      "submissionObject": "public_audience_request",
+      "submissionOutcome": "change_audience",
+      "submissionOutcomeApplication": {
+        "failureCount": 0,
+        "status": "success"
+      },
+      "submittedAt": 1422479610,
+      "submitter": {
+        "displayName": "NYC OpenData",
+        "id": "5fuc-pqz2"
+      },
+      "targetAudience": "public",
+      "workflowId": 2285
+    }
+  ],
+  "assetType": "dataset",
+  "attribution": "School Construction Authority (SCA)",
+  "averageRating": 0,
+  "category": "Education",
+  "clientContext": {
+    "clientContextVariables": [],
+    "inheritedVariables": {}
+  },
+  "columns": [
+    {
+      "cachedContents": {
+        "average": "32158.00791904971",
+        "cardinality": "1772",
+        "count": "2273",
+        "largest": "72001",
+        "non_null": "2273",
+        "null": "0",
+        "smallest": "10001",
+        "sum": "73095152",
+        "top": [
+          {
+            "count": "10",
+            "item": "71124"
+          },
+          {
+            "count": "9",
+            "item": "11042"
+          },
+          {
+            "count": "6",
+            "item": "60001"
+          },
+          {
+            "count": "6",
+            "item": "11032"
+          },
+          {
+            "count": "6",
+            "item": "10037"
+          },
+          {
+            "count": "6",
+            "item": "11699"
+          },
+          {
+            "count": "6",
+            "item": "10054"
+          },
+          {
+            "count": "5",
+            "item": "35109"
+          },
+          {
+            "count": "5",
+            "item": "30071"
+          },
+          {
+            "count": "5",
+            "item": "60020"
+          },
+          {
+            "count": "5",
+            "item": "71216"
+          },
+          {
+            "count": "5",
+            "item": "21660"
+          },
+          {
+            "count": "5",
+            "item": "60017"
+          },
+          {
+            "count": "4",
+            "item": "11770"
+          },
+          {
+            "count": "4",
+            "item": "11043"
+          },
+          {
+            "count": "4",
+            "item": "11028"
+          },
+          {
+            "count": "4",
+            "item": "11141"
+          },
+          {
+            "count": "4",
+            "item": "30131"
+          },
+          {
+            "count": "4",
+            "item": "60010"
+          },
+          {
+            "count": "4",
+            "item": "21614"
+          }
+        ]
+      },
+      "dataTypeName": "number",
+      "fieldName": "accession",
+      "format": {},
+      "id": 186680798,
+      "name": "Accession",
+      "position": 1,
+      "renderTypeName": "number",
+      "tableColumnId": 24231584,
+      "width": 208
+    },
+    {
+      "cachedContents": {
+        "cardinality": "1550",
+        "count": "2273",
+        "largest": "\"YOUTH LEARNS FROM THE PAST AND LOOK TOWARD THE FUTURE\"",
+        "non_null": "2263",
+        "null": "10",
+        "smallest": "12 SCULPTURES FOR ECC4",
+        "top": [
+          {
+            "count": "136",
+            "item": "UNTITLED"
+          },
+          {
+            "count": "24",
+            "item": "\"UNTITLED\""
+          },
+          {
+            "count": "10",
+            "item": "BOOK ABOUT CERAMIC TITLES PROJECT \"PORTRAITS AND PATTERNS\""
+          },
+          {
+            "count": "9",
+            "item": "\"ABSTRACT\""
+          },
+          {
+            "count": "9",
+            "item": "CELEBRATION (RICHARD ROTHENBERG MEMORIAL)"
+          },
+          {
+            "count": "8",
+            "item": "\"MODEL: MOSAIC MURAL FOR THE CORRIDOR OF PS 28\""
+          },
+          {
+            "count": "7",
+            "item": "WINDOWS"
+          },
+          {
+            "count": "7",
+            "item": "THRESHOLDS"
+          },
+          {
+            "count": "7",
+            "item": "RITES OF PASSAGE"
+          },
+          {
+            "count": "6",
+            "item": "TERULLIAN MANTLE"
+          },
+          {
+            "count": "6",
+            "item": "ABSTRACTION"
+          },
+          {
+            "count": "6",
+            "item": "\"ABSTRACTION\""
+          },
+          {
+            "count": "6",
+            "item": "THE LAGUARDIA SUITE"
+          },
+          {
+            "count": "6",
+            "item": "WEATHER PAVILION"
+          },
+          {
+            "count": "6",
+            "item": "PIXIE MIX"
+          },
+          {
+            "count": "6",
+            "item": "LUCE ET VITA UNIVERSAE"
+          },
+          {
+            "count": "5",
+            "item": "SENZO TITOLO"
+          },
+          {
+            "count": "5",
+            "item": "EVERYDAY COURAGE"
+          },
+          {
+            "count": "5",
+            "item": "THORVALD'S COLONY"
+          },
+          {
+            "count": "5",
+            "item": "SPIRALS"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "fieldName": "artwork_title",
+      "format": {},
+      "id": 186680799,
+      "name": "Artwork Title",
+      "position": 2,
+      "renderTypeName": "text",
+      "tableColumnId": 24231585,
+      "width": 256
+    },
+    {
+      "cachedContents": {
+        "cardinality": "857",
+        "count": "2273",
+        "largest": "ZWEIG",
+        "non_null": "2273",
+        "null": "0",
+        "smallest": "AALTEN",
+        "top": [
+          {
+            "count": "130",
+            "item": "ANONYMOUS"
+          },
+          {
+            "count": "76",
+            "item": "CONANT"
+          },
+          {
+            "count": "59",
+            "item": "LEWIS"
+          },
+          {
+            "count": "53",
+            "item": "BROOKS"
+          },
+          {
+            "count": "33",
+            "item": "STEWART"
+          },
+          {
+            "count": "24",
+            "item": "HOLDER"
+          },
+          {
+            "count": "24",
+            "item": "WINTER"
+          },
+          {
+            "count": "23",
+            "item": "NIVOLA"
+          },
+          {
+            "count": "17",
+            "item": "LUBIN"
+          },
+          {
+            "count": "14",
+            "item": "O'BEIL"
+          },
+          {
+            "count": "14",
+            "item": "GAYNON"
+          },
+          {
+            "count": "14",
+            "item": "SPAMPINATO"
+          },
+          {
+            "count": "14",
+            "item": "CHENG"
+          },
+          {
+            "count": "13",
+            "item": "FOY"
+          },
+          {
+            "count": "13",
+            "item": "ADAMS"
+          },
+          {
+            "count": "12",
+            "item": "CAVALLARO"
+          },
+          {
+            "count": "12",
+            "item": "LEISER"
+          },
+          {
+            "count": "12",
+            "item": "CAPRONI BROTHERS"
+          },
+          {
+            "count": "12",
+            "item": "SPIVAK"
+          },
+          {
+            "count": "11",
+            "item": "POLONY"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "fieldName": "artist_lastname",
+      "format": {},
+      "id": 186680800,
+      "name": "Artist_Lastname",
+      "position": 3,
+      "renderTypeName": "text",
+      "tableColumnId": 24231586,
+      "width": 280
+    },
+    {
+      "cachedContents": {
+        "cardinality": "546",
+        "count": "2273",
+        "largest": "YAFFA",
+        "non_null": "2080",
+        "null": "193",
+        "smallest": "?",
+        "top": [
+          {
+            "count": "76",
+            "item": "HOWARD"
+          },
+          {
+            "count": "62",
+            "item": "JACK"
+          },
+          {
+            "count": "53",
+            "item": "ROLAND"
+          },
+          {
+            "count": "51",
+            "item": "GOLDA"
+          },
+          {
+            "count": "43",
+            "item": "JOHN"
+          },
+          {
+            "count": "34",
+            "item": "WILLIAM"
+          },
+          {
+            "count": "31",
+            "item": "DAVID"
+          },
+          {
+            "count": "30",
+            "item": "CHARLES"
+          },
+          {
+            "count": "30",
+            "item": "JOSEPH"
+          },
+          {
+            "count": "25",
+            "item": "ROBERT"
+          },
+          {
+            "count": "24",
+            "item": "ROBIN"
+          },
+          {
+            "count": "24",
+            "item": "LUMEN"
+          },
+          {
+            "count": "24",
+            "item": "AMY"
+          },
+          {
+            "count": "23",
+            "item": "COSTANTINO"
+          },
+          {
+            "count": "20",
+            "item": "GEORGE"
+          },
+          {
+            "count": "18",
+            "item": "MARK"
+          },
+          {
+            "count": "17",
+            "item": "JAMES"
+          },
+          {
+            "count": "16",
+            "item": "LOUIS"
+          },
+          {
+            "count": "15",
+            "item": "SUSAN"
+          },
+          {
+            "count": "15",
+            "item": "MAX"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "fieldName": "artist_firstname",
+      "format": {},
+      "id": 186680801,
+      "name": "Artist_FirstName",
+      "position": 4,
+      "renderTypeName": "text",
+      "tableColumnId": 24231587,
+      "width": 292
+    },
+    {
+      "cachedContents": {
+        "cardinality": "176",
+        "count": "2273",
+        "largest": "XEROX",
+        "non_null": "2228",
+        "null": "45",
+        "smallest": "ACOUSTIC FABRIC",
+        "top": [
+          {
+            "count": "240",
+            "item": "OIL ON CANVAS"
+          },
+          {
+            "count": "90",
+            "item": "ACRYLIC ON CANVAS"
+          },
+          {
+            "count": "75",
+            "item": "WATERCOLOR"
+          },
+          {
+            "count": "73",
+            "item": "BRONZE"
+          },
+          {
+            "count": "69",
+            "item": "LITHOGRAPH"
+          },
+          {
+            "count": "68",
+            "item": "MOSAIC, GLASS"
+          },
+          {
+            "count": "54",
+            "item": "CERAMIC"
+          },
+          {
+            "count": "49",
+            "item": "PAPER"
+          },
+          {
+            "count": "46",
+            "item": "ETCHING"
+          },
+          {
+            "count": "42",
+            "item": "STAINED GLASS"
+          },
+          {
+            "count": "42",
+            "item": "ACRYLIC ON ILLUSTRATION BOARD"
+          },
+          {
+            "count": "40",
+            "item": "PLASTER, PAINTED"
+          },
+          {
+            "count": "39",
+            "item": "CONCRETE"
+          },
+          {
+            "count": "38",
+            "item": "PRINT"
+          },
+          {
+            "count": "36",
+            "item": "PASTEL"
+          },
+          {
+            "count": "34",
+            "item": "ACRYLIC ON PAPER"
+          },
+          {
+            "count": "32",
+            "item": "ACRYLIC ON PLYWOOD"
+          },
+          {
+            "count": "32",
+            "item": "WOOD"
+          },
+          {
+            "count": "32",
+            "item": "GLASS"
+          },
+          {
+            "count": "31",
+            "item": "MOSAIC"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "fieldName": "medium",
+      "format": {},
+      "id": 186680802,
+      "name": "Medium",
+      "position": 5,
+      "renderTypeName": "text",
+      "tableColumnId": 24231588,
+      "width": 172
+    },
+    {
+      "cachedContents": {
+        "cardinality": "129",
+        "count": "2273",
+        "largest": "2013-01-01T00:00:00.000",
+        "non_null": "1784",
+        "null": "489",
+        "smallest": "1641-01-01T00:00:00.000",
+        "top": [
+          {
+            "count": "123",
+            "item": "1937-01-01T00:00:00.000"
+          },
+          {
+            "count": "81",
+            "item": "1976-01-01T00:00:00.000"
+          },
+          {
+            "count": "80",
+            "item": "1940-01-01T00:00:00.000"
+          },
+          {
+            "count": "77",
+            "item": "1994-01-01T00:00:00.000"
+          },
+          {
+            "count": "58",
+            "item": "1996-01-01T00:00:00.000"
+          },
+          {
+            "count": "54",
+            "item": "1999-01-01T00:00:00.000"
+          },
+          {
+            "count": "43",
+            "item": "1995-01-01T00:00:00.000"
+          },
+          {
+            "count": "39",
+            "item": "1936-01-01T00:00:00.000"
+          },
+          {
+            "count": "38",
+            "item": "2003-01-01T00:00:00.000"
+          },
+          {
+            "count": "38",
+            "item": "1987-01-01T00:00:00.000"
+          },
+          {
+            "count": "35",
+            "item": "1986-01-01T00:00:00.000"
+          },
+          {
+            "count": "35",
+            "item": "1997-01-01T00:00:00.000"
+          },
+          {
+            "count": "34",
+            "item": "1975-01-01T00:00:00.000"
+          },
+          {
+            "count": "31",
+            "item": "2009-01-01T00:00:00.000"
+          },
+          {
+            "count": "27",
+            "item": "1985-01-01T00:00:00.000"
+          },
+          {
+            "count": "27",
+            "item": "1993-01-01T00:00:00.000"
+          },
+          {
+            "count": "27",
+            "item": "1967-01-01T00:00:00.000"
+          },
+          {
+            "count": "27",
+            "item": "1974-01-01T00:00:00.000"
+          },
+          {
+            "count": "26",
+            "item": "1939-01-01T00:00:00.000"
+          },
+          {
+            "count": "26",
+            "item": "1988-01-01T00:00:00.000"
+          }
+        ]
+      },
+      "dataTypeName": "calendar_date",
+      "fieldName": "artwork_year",
+      "format": {},
+      "id": 186680803,
+      "name": "Artwork Year",
+      "position": 6,
+      "renderTypeName": "calendar_date",
+      "tableColumnId": 24231589,
+      "width": 244
+    },
+    {
+      "cachedContents": {
+        "cardinality": "382",
+        "count": "2273",
+        "largest": "SIX TOTAL, EACH  @ 18\" X 18\"",
+        "non_null": "614",
+        "null": "1659",
+        "smallest": "103\" X 91\"",
+        "top": [
+          {
+            "count": "23",
+            "item": "49 1/2\" X 97 1/2\""
+          },
+          {
+            "count": "12",
+            "item": "15\" X 18\""
+          },
+          {
+            "count": "11",
+            "item": "MATTE: 16\" X 20\""
+          },
+          {
+            "count": "10",
+            "item": "14\" X 12\""
+          },
+          {
+            "count": "10",
+            "item": "18\" X 15\""
+          },
+          {
+            "count": "9",
+            "item": "MATT: 20\" X 16\""
+          },
+          {
+            "count": "8",
+            "item": "MATTE: 20\" X 24\""
+          },
+          {
+            "count": "8",
+            "item": "N/A"
+          },
+          {
+            "count": "7",
+            "item": "SEE NOTES"
+          },
+          {
+            "count": "7",
+            "item": "20\" X 25\""
+          },
+          {
+            "count": "7",
+            "item": "MATTE: 20\" X 16\""
+          },
+          {
+            "count": "6",
+            "item": "MATT: 16\" X 20\""
+          },
+          {
+            "count": "6",
+            "item": "21\" X 18\""
+          },
+          {
+            "count": "5",
+            "item": "16 3/8\" X 30 1/4\""
+          },
+          {
+            "count": "5",
+            "item": "12\" X 14\""
+          },
+          {
+            "count": "5",
+            "item": "24 1/4\" X 24 1/4\""
+          },
+          {
+            "count": "5",
+            "item": "53\" X 37\""
+          },
+          {
+            "count": "5",
+            "item": "25\" X 31\""
+          },
+          {
+            "count": "4",
+            "item": "96\" X 96\" X 2 1/2\""
+          },
+          {
+            "count": "4",
+            "item": "18\" X 24\""
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "fieldName": "dimension",
+      "format": {},
+      "id": 186680804,
+      "name": "Dimension",
+      "position": 7,
+      "renderTypeName": "text",
+      "tableColumnId": 24231590,
+      "width": 208
+    },
+    {
+      "cachedContents": {
+        "cardinality": "612",
+        "count": "2273",
+        "largest": "XVAR",
+        "non_null": "2266",
+        "null": "7",
+        "smallest": "K001",
+        "top": [
+          {
+            "count": "319",
+            "item": "Q801"
+          },
+          {
+            "count": "78",
+            "item": "K490"
+          },
+          {
+            "count": "70",
+            "item": "Q460"
+          },
+          {
+            "count": "53",
+            "item": "M115"
+          },
+          {
+            "count": "49",
+            "item": "K410"
+          },
+          {
+            "count": "27",
+            "item": "X102"
+          },
+          {
+            "count": "25",
+            "item": "M485"
+          },
+          {
+            "count": "24",
+            "item": "X440"
+          },
+          {
+            "count": "24",
+            "item": "Q455"
+          },
+          {
+            "count": "23",
+            "item": "K465"
+          },
+          {
+            "count": "20",
+            "item": "K430"
+          },
+          {
+            "count": "19",
+            "item": "M056"
+          },
+          {
+            "count": "18",
+            "item": "M477"
+          },
+          {
+            "count": "17",
+            "item": "K405"
+          },
+          {
+            "count": "16",
+            "item": "X169"
+          },
+          {
+            "count": "15",
+            "item": "R008"
+          },
+          {
+            "count": "14",
+            "item": "M440"
+          },
+          {
+            "count": "14",
+            "item": "Q450"
+          },
+          {
+            "count": "14",
+            "item": "X435"
+          },
+          {
+            "count": "13",
+            "item": "K190"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "fieldName": "bldgid",
+      "format": {},
+      "id": 186680805,
+      "name": "BLDGID",
+      "position": 8,
+      "renderTypeName": "text",
+      "tableColumnId": 24231591,
+      "width": 172
+    },
+    {
+      "cachedContents": {
+        "cardinality": "610",
+        "count": "2273",
+        "largest": "WILLIAM MAXWELL CTE HS - K",
+        "non_null": "2264",
+        "null": "9",
+        "smallest": "ABRAHAM LINCOLN HS - K",
+        "top": [
+          {
+            "count": "319",
+            "item": "OSSS / DSF - QUEENS"
+          },
+          {
+            "count": "78",
+            "item": "FORT HAMILTON HS - K"
+          },
+          {
+            "count": "70",
+            "item": "FLUSHING HS - Q"
+          },
+          {
+            "count": "53",
+            "item": "P.S. 115 - MANHATTAN"
+          },
+          {
+            "count": "49",
+            "item": "ABRAHAM LINCOLN HS - K"
+          },
+          {
+            "count": "27",
+            "item": "P.S. 102 - BRONX"
+          },
+          {
+            "count": "25",
+            "item": "FIORELLO LAGUARDIA HS - MANHATTAN"
+          },
+          {
+            "count": "24",
+            "item": "DEWITT CLINTON HS - X"
+          },
+          {
+            "count": "24",
+            "item": "NEWTOWN HS - QUEENS"
+          },
+          {
+            "count": "23",
+            "item": "ERASMUS HALL CAMPUS - K"
+          },
+          {
+            "count": "20",
+            "item": "BROOKLYN TECH HS - K"
+          },
+          {
+            "count": "19",
+            "item": "J.H.S. 56 - MANHATTAN"
+          },
+          {
+            "count": "18",
+            "item": "STUYVESANT HS (NEW) - MANHATTAN"
+          },
+          {
+            "count": "17",
+            "item": "MIDWOOD HS - K"
+          },
+          {
+            "count": "16",
+            "item": "THE WILLIE ELLA PASCHAL BOWMAN CAMPUS - BRONX"
+          },
+          {
+            "count": "15",
+            "item": "P.S. 8 - STATEN ISLAND"
+          },
+          {
+            "count": "14",
+            "item": "THEODORE ROOSEVELT HS - X"
+          },
+          {
+            "count": "14",
+            "item": "BAYARD RUSTIN EDUCATIONAL COMP-M"
+          },
+          {
+            "count": "14",
+            "item": "NEWCOMERS HIGH SCHOOL (OLD LIC)-Q"
+          },
+          {
+            "count": "13",
+            "item": "NYC SCHOOL CONSTR. AUTHORITY - QUEENS"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "fieldName": "school_name",
+      "format": {},
+      "id": 186680806,
+      "name": "School Name",
+      "position": 9,
+      "renderTypeName": "text",
+      "tableColumnId": 24231592,
+      "width": 232
+    },
+    {
+      "cachedContents": {
+        "cardinality": "9",
+        "count": "2273",
+        "largest": "STATEN ISLAND",
+        "non_null": "2264",
+        "null": "9",
+        "smallest": "1030",
+        "top": [
+          {
+            "count": "783",
+            "item": "QUEENS"
+          },
+          {
+            "count": "622",
+            "item": "BROOKLYN"
+          },
+          {
+            "count": "382",
+            "item": "BRONX"
+          },
+          {
+            "count": "365",
+            "item": "MANHATTAN"
+          },
+          {
+            "count": "98",
+            "item": "STATEN ISLAND"
+          },
+          {
+            "count": "6",
+            "item": "1030"
+          },
+          {
+            "count": "4",
+            "item": "989"
+          },
+          {
+            "count": "3",
+            "item": "1376"
+          },
+          {
+            "count": "1",
+            "item": "399"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "fieldName": "borough",
+      "format": {},
+      "id": 186680807,
+      "name": "Borough",
+      "position": 10,
+      "renderTypeName": "text",
+      "tableColumnId": 24231593,
+      "width": 184
+    }
+  ],
+  "createdAt": 1422479505,
+  "description": "List of art, artist, medium and DOE building that the art is located in schools.",
+  "diciBackend": false,
+  "displayType": "table",
+  "downloadCount": 10002,
+  "flags": [
+    "default",
+    "ownerMayBeContacted",
+    "restorable",
+    "restorePossibleForType"
+  ],
+  "grants": [
+    {
+      "flags": [
+        "public"
+      ],
+      "inherited": false,
+      "type": "viewer"
+    }
+  ],
+  "hideFromCatalog": false,
+  "hideFromDataJson": false,
+  "id": "8a4n-zmpj",
+  "indexUpdatedAt": 1536599386,
+  "locked": false,
+  "metadata": {
+    "attachments": [
+      {
+        "assetId": "6f4769aa-2c49-40eb-bbb3-5b3906e11565",
+        "blobId": "",
+        "filename": "SCA Art in DOE Buildings Data Dictionary.xlsx",
+        "name": "SCA Art in DOE Buildings Data Dictionary.xlsx"
+      }
+    ],
+    "availableDisplayTypes": [
+      "table",
+      "fatrow",
+      "page"
+    ],
+    "custom_fields": {
+      "Dataset Information": {
+        "Agency": "School Construction Authority (SCA)"
+      },
+      "Legislative Compliance": {
+        "Geo-coding Attached?": ""
+      },
+      "Update": {
+        "Automation": "No",
+        "Date Made Public": "1/28/2015",
+        "Update Frequency": "Monthly"
+      }
+    },
+    "rdfClass": "",
+    "rdfSubject": "0",
+    "renderTypeConfig": {
+      "visible": {
+        "table": true
+      }
+    },
+    "rowIdentifier": "0",
+    "rowLabel": ""
+  },
+  "name": "Art in DOE buildings",
+  "newBackend": true,
+  "numberOfComments": 0,
+  "oid": 10047738,
+  "owner": {
+    "displayName": "NYC OpenData",
+    "flags": [
+      "acceptedEula",
+      "mayBeStoriesCoOwner"
+    ],
+    "id": "5fuc-pqz2",
+    "profileImageUrlLarge": "/api/users/5fuc-pqz2/profile_images/LARGE",
+    "profileImageUrlMedium": "/api/users/5fuc-pqz2/profile_images/THUMB",
+    "profileImageUrlSmall": "/api/users/5fuc-pqz2/profile_images/TINY",
+    "screenName": "NYC OpenData",
+    "type": "interactive"
+  },
+  "provenance": "official",
+  "publicationAppendEnabled": false,
+  "publicationDate": 1422479599,
+  "publicationGroup": 2163371,
+  "publicationStage": "published",
+  "query": {},
+  "rights": [
+    "read"
+  ],
+  "rowClass": "",
+  "rowsUpdatedAt": 1422479517,
+  "tableAuthor": {
+    "displayName": "NYC OpenData",
+    "flags": [
+      "acceptedEula",
+      "mayBeStoriesCoOwner"
+    ],
+    "id": "5fuc-pqz2",
+    "profileImageUrlLarge": "/api/users/5fuc-pqz2/profile_images/LARGE",
+    "profileImageUrlMedium": "/api/users/5fuc-pqz2/profile_images/THUMB",
+    "profileImageUrlSmall": "/api/users/5fuc-pqz2/profile_images/TINY",
+    "screenName": "NYC OpenData",
+    "type": "interactive"
+  },
+  "tableId": 2163371,
+  "tags": [
+    "art",
+    "doe",
+    "sca"
+  ],
+  "totalTimesRated": 0,
+  "viewCount": 2585,
+  "viewLastModified": 1549921720,
+  "viewType": "tabular"
+}

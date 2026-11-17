@@ -1,0 +1,1811 @@
+{
+  "approvals": [
+    {
+      "reviewedAt": 1577726305,
+      "reviewedAutomatically": true,
+      "state": "approved",
+      "submissionDetails": {
+        "permissionType": "READ"
+      },
+      "submissionId": 1681757,
+      "submissionObject": "public_audience_request",
+      "submissionOutcome": "change_audience",
+      "submissionOutcomeApplication": {
+        "endedAt": 1577726305,
+        "failureCount": 0,
+        "startedAt": 1577726305,
+        "status": "success"
+      },
+      "submittedAt": 1577726305,
+      "submitter": {
+        "displayName": "NYC Parks Open Data Team",
+        "id": "yrqv-pmyz"
+      },
+      "targetAudience": "public",
+      "workflowId": 2285
+    }
+  ],
+  "assetType": "dataset",
+  "attribution": "Department of Parks and Recreation (DPR)",
+  "averageRating": 0,
+  "category": "Recreation",
+  "clientContext": {
+    "clientContextVariables": [],
+    "inheritedVariables": {}
+  },
+  "columns": [
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "1144.66046609",
+        "non_null": "3361",
+        "null": "9",
+        "smallest": "0.00128057",
+        "top": [
+          {
+            "count": "7",
+            "item": "0.03557653"
+          },
+          {
+            "count": "7",
+            "item": "0.02454204"
+          },
+          {
+            "count": "3",
+            "item": "0.10470408"
+          },
+          {
+            "count": "2",
+            "item": "1.13549386"
+          },
+          {
+            "count": "2",
+            "item": "0.0139435"
+          },
+          {
+            "count": "2",
+            "item": "0.10617131"
+          },
+          {
+            "count": "2",
+            "item": "0.02334855"
+          },
+          {
+            "count": "2",
+            "item": "1.00380087"
+          },
+          {
+            "count": "2",
+            "item": "0.0190928"
+          },
+          {
+            "count": "1",
+            "item": "0.39842921"
+          },
+          {
+            "count": "1",
+            "item": "0.13087564"
+          },
+          {
+            "count": "1",
+            "item": "0.73122209"
+          },
+          {
+            "count": "1",
+            "item": "0.26406616"
+          },
+          {
+            "count": "1",
+            "item": "0.33512412"
+          },
+          {
+            "count": "1",
+            "item": "1.71086452"
+          },
+          {
+            "count": "1",
+            "item": "0.12256798"
+          },
+          {
+            "count": "1",
+            "item": "5.2508863"
+          },
+          {
+            "count": "1",
+            "item": "54.34574133"
+          },
+          {
+            "count": "1",
+            "item": "0.12836675"
+          },
+          {
+            "count": "1",
+            "item": "0.21367443"
+          }
+        ]
+      },
+      "dataTypeName": "number",
+      "description": "",
+      "fieldName": "acres",
+      "format": {},
+      "id": 444898590,
+      "name": "Acres",
+      "position": 1,
+      "renderTypeName": "number",
+      "tableColumnId": 92793266
+    },
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "Whole Park",
+        "non_null": "3359",
+        "null": "11",
+        "smallest": "Amphitheater",
+        "top": [
+          {
+            "count": "794",
+            "item": "Playground"
+          },
+          {
+            "count": "518",
+            "item": "Whole Park"
+          },
+          {
+            "count": "339",
+            "item": "Lawn"
+          },
+          {
+            "count": "198",
+            "item": "Sitting Area"
+          },
+          {
+            "count": "186",
+            "item": "BBQ Area"
+          },
+          {
+            "count": "185",
+            "item": "Picnic Area"
+          },
+          {
+            "count": "169",
+            "item": "Plaza"
+          },
+          {
+            "count": "160",
+            "item": "Sidewalk"
+          },
+          {
+            "count": "150",
+            "item": "General"
+          },
+          {
+            "count": "103",
+            "item": "Triangle"
+          },
+          {
+            "count": "52",
+            "item": "Performance Area"
+          },
+          {
+            "count": "48",
+            "item": "Athletic Area"
+          },
+          {
+            "count": "45",
+            "item": "Parking"
+          },
+          {
+            "count": "39",
+            "item": "Entrance"
+          },
+          {
+            "count": "32",
+            "item": "Trail"
+          },
+          {
+            "count": "31",
+            "item": "Garden"
+          },
+          {
+            "count": "30",
+            "item": "Road"
+          },
+          {
+            "count": "28",
+            "item": "Beach"
+          },
+          {
+            "count": "26",
+            "item": "Pool"
+          },
+          {
+            "count": "26",
+            "item": "Boardwalk"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "areatype",
+      "format": {},
+      "id": 444898591,
+      "name": "AreaType",
+      "position": 2,
+      "renderTypeName": "text",
+      "tableColumnId": 92793267
+    },
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "X",
+        "non_null": "3369",
+        "null": "1",
+        "smallest": "B",
+        "top": [
+          {
+            "count": "1173",
+            "item": "B"
+          },
+          {
+            "count": "939",
+            "item": "M"
+          },
+          {
+            "count": "591",
+            "item": "Q"
+          },
+          {
+            "count": "459",
+            "item": "X"
+          },
+          {
+            "count": "184",
+            "item": "R"
+          },
+          {
+            "count": "20",
+            "item": "Bronx"
+          },
+          {
+            "count": "3",
+            "item": "Manhattan"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "borough",
+      "format": {},
+      "id": 444898592,
+      "name": "Borough",
+      "position": 3,
+      "renderTypeName": "text",
+      "tableColumnId": 92793268
+    },
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "X-18",
+        "non_null": "3358",
+        "null": "12",
+        "smallest": "B-01",
+        "top": [
+          {
+            "count": "163",
+            "item": "M-13"
+          },
+          {
+            "count": "139",
+            "item": "B-01"
+          },
+          {
+            "count": "109",
+            "item": "M-11"
+          },
+          {
+            "count": "109",
+            "item": "B-19"
+          },
+          {
+            "count": "106",
+            "item": "B-03"
+          },
+          {
+            "count": "103",
+            "item": "M-03"
+          },
+          {
+            "count": "100",
+            "item": "B-18"
+          },
+          {
+            "count": "99",
+            "item": "B-02"
+          },
+          {
+            "count": "82",
+            "item": "X-13"
+          },
+          {
+            "count": "81",
+            "item": "M-14"
+          },
+          {
+            "count": "80",
+            "item": "B-06"
+          },
+          {
+            "count": "74",
+            "item": "R-01"
+          },
+          {
+            "count": "68",
+            "item": "M-12"
+          },
+          {
+            "count": "67",
+            "item": "B-13"
+          },
+          {
+            "count": "67",
+            "item": "Q-14"
+          },
+          {
+            "count": "62",
+            "item": "M-05"
+          },
+          {
+            "count": "62",
+            "item": "R-02"
+          },
+          {
+            "count": "61",
+            "item": "M-01"
+          },
+          {
+            "count": "60",
+            "item": "B-05"
+          },
+          {
+            "count": "59",
+            "item": "Q-01"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "cemsdistrict",
+      "format": {},
+      "id": 444898593,
+      "name": "CEMSDistrict",
+      "position": 4,
+      "renderTypeName": "text",
+      "tableColumnId": 92793269
+    },
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "13329",
+        "non_null": "3309",
+        "null": "61",
+        "smallest": "0",
+        "top": [
+          {
+            "count": "6",
+            "item": "0"
+          },
+          {
+            "count": "1",
+            "item": "2747"
+          },
+          {
+            "count": "1",
+            "item": "11276"
+          },
+          {
+            "count": "1",
+            "item": "3808"
+          },
+          {
+            "count": "1",
+            "item": "568"
+          },
+          {
+            "count": "1",
+            "item": "1360"
+          },
+          {
+            "count": "1",
+            "item": "2742"
+          },
+          {
+            "count": "1",
+            "item": "4042"
+          },
+          {
+            "count": "1",
+            "item": "12220"
+          },
+          {
+            "count": "1",
+            "item": "11167"
+          },
+          {
+            "count": "1",
+            "item": "11338"
+          },
+          {
+            "count": "1",
+            "item": "4392"
+          },
+          {
+            "count": "1",
+            "item": "1961"
+          },
+          {
+            "count": "1",
+            "item": "4987"
+          },
+          {
+            "count": "1",
+            "item": "4428"
+          },
+          {
+            "count": "1",
+            "item": "1665"
+          },
+          {
+            "count": "1",
+            "item": "3849"
+          },
+          {
+            "count": "1",
+            "item": "586"
+          },
+          {
+            "count": "1",
+            "item": "1386"
+          },
+          {
+            "count": "1",
+            "item": "2591"
+          }
+        ]
+      },
+      "dataTypeName": "number",
+      "description": "",
+      "fieldName": "cemsid",
+      "format": {},
+      "id": 444898594,
+      "name": "CEMSID",
+      "position": 5,
+      "renderTypeName": "number",
+      "tableColumnId": 92793270
+    },
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "XZ287",
+        "non_null": "3349",
+        "null": "21",
+        "smallest": "B001",
+        "top": [
+          {
+            "count": "163",
+            "item": "M010"
+          },
+          {
+            "count": "109",
+            "item": "B073"
+          },
+          {
+            "count": "82",
+            "item": "X092"
+          },
+          {
+            "count": "65",
+            "item": "X039"
+          },
+          {
+            "count": "60",
+            "item": "M071"
+          },
+          {
+            "count": "38",
+            "item": "B057"
+          },
+          {
+            "count": "36",
+            "item": "Q015"
+          },
+          {
+            "count": "28",
+            "item": "R046"
+          },
+          {
+            "count": "27",
+            "item": "M058"
+          },
+          {
+            "count": "26",
+            "item": "M104"
+          },
+          {
+            "count": "24",
+            "item": "M081"
+          },
+          {
+            "count": "23",
+            "item": "B058"
+          },
+          {
+            "count": "23",
+            "item": "B169"
+          },
+          {
+            "count": "23",
+            "item": "M047"
+          },
+          {
+            "count": "23",
+            "item": "Q099"
+          },
+          {
+            "count": "22",
+            "item": "M005"
+          },
+          {
+            "count": "22",
+            "item": "R005"
+          },
+          {
+            "count": "21",
+            "item": "M052"
+          },
+          {
+            "count": "20",
+            "item": "M098"
+          },
+          {
+            "count": "20",
+            "item": "Q163"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "cemsparent",
+      "format": {},
+      "id": 444898595,
+      "name": "CEMSParent",
+      "position": 6,
+      "renderTypeName": "text",
+      "tableColumnId": 92793271
+    },
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "595",
+        "non_null": "3370",
+        "null": "0",
+        "smallest": "101",
+        "top": [
+          {
+            "count": "161",
+            "item": "164"
+          },
+          {
+            "count": "137",
+            "item": "301"
+          },
+          {
+            "count": "111",
+            "item": "111"
+          },
+          {
+            "count": "109",
+            "item": "103"
+          },
+          {
+            "count": "107",
+            "item": "355"
+          },
+          {
+            "count": "106",
+            "item": "303"
+          },
+          {
+            "count": "100",
+            "item": "302"
+          },
+          {
+            "count": "100",
+            "item": "318"
+          },
+          {
+            "count": "84",
+            "item": "112"
+          },
+          {
+            "count": "82",
+            "item": "226"
+          },
+          {
+            "count": "80",
+            "item": "306"
+          },
+          {
+            "count": "80",
+            "item": "107"
+          },
+          {
+            "count": "75",
+            "item": "501"
+          },
+          {
+            "count": "68",
+            "item": "313"
+          },
+          {
+            "count": "67",
+            "item": "414"
+          },
+          {
+            "count": "65",
+            "item": "109"
+          },
+          {
+            "count": "64",
+            "item": "305"
+          },
+          {
+            "count": "64",
+            "item": "228"
+          },
+          {
+            "count": "63",
+            "item": "105"
+          },
+          {
+            "count": "61",
+            "item": "412"
+          }
+        ]
+      },
+      "dataTypeName": "number",
+      "description": "",
+      "fieldName": "communityboard",
+      "format": {},
+      "id": 444898596,
+      "name": "CommunityBoard",
+      "position": 7,
+      "renderTypeName": "number",
+      "tableColumnId": 92793272
+    },
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "51",
+        "non_null": "3370",
+        "null": "0",
+        "smallest": "1",
+        "top": [
+          {
+            "count": "225",
+            "item": "6"
+          },
+          {
+            "count": "177",
+            "item": "39"
+          },
+          {
+            "count": "128",
+            "item": "1"
+          },
+          {
+            "count": "120",
+            "item": "11"
+          },
+          {
+            "count": "111",
+            "item": "33"
+          },
+          {
+            "count": "103",
+            "item": "8"
+          },
+          {
+            "count": "99",
+            "item": "13"
+          },
+          {
+            "count": "98",
+            "item": "47"
+          },
+          {
+            "count": "97",
+            "item": "2"
+          },
+          {
+            "count": "96",
+            "item": "36"
+          },
+          {
+            "count": "88",
+            "item": "34"
+          },
+          {
+            "count": "86",
+            "item": "32"
+          },
+          {
+            "count": "85",
+            "item": "38"
+          },
+          {
+            "count": "85",
+            "item": "46"
+          },
+          {
+            "count": "82",
+            "item": "35"
+          },
+          {
+            "count": "81",
+            "item": "10"
+          },
+          {
+            "count": "81",
+            "item": "3"
+          },
+          {
+            "count": "78",
+            "item": "7"
+          },
+          {
+            "count": "76",
+            "item": "50"
+          },
+          {
+            "count": "74",
+            "item": "9"
+          }
+        ]
+      },
+      "dataTypeName": "number",
+      "description": "",
+      "fieldName": "councildistrict",
+      "format": {},
+      "id": 444898597,
+      "name": "CouncilDistrict",
+      "position": 8,
+      "renderTypeName": "number",
+      "tableColumnId": 92793273
+    },
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "XZ287",
+        "non_null": "3370",
+        "null": "0",
+        "smallest": "B001",
+        "top": [
+          {
+            "count": "163",
+            "item": "M010"
+          },
+          {
+            "count": "109",
+            "item": "B073"
+          },
+          {
+            "count": "82",
+            "item": "X092"
+          },
+          {
+            "count": "65",
+            "item": "X039"
+          },
+          {
+            "count": "58",
+            "item": "M071"
+          },
+          {
+            "count": "38",
+            "item": "B057"
+          },
+          {
+            "count": "36",
+            "item": "Q015"
+          },
+          {
+            "count": "28",
+            "item": "R046"
+          },
+          {
+            "count": "27",
+            "item": "M058"
+          },
+          {
+            "count": "26",
+            "item": "M104"
+          },
+          {
+            "count": "24",
+            "item": "Q099"
+          },
+          {
+            "count": "24",
+            "item": "B169"
+          },
+          {
+            "count": "24",
+            "item": "M081"
+          },
+          {
+            "count": "23",
+            "item": "M047"
+          },
+          {
+            "count": "23",
+            "item": "B058"
+          },
+          {
+            "count": "22",
+            "item": "M005"
+          },
+          {
+            "count": "22",
+            "item": "R005"
+          },
+          {
+            "count": "21",
+            "item": "M052"
+          },
+          {
+            "count": "20",
+            "item": "Q162"
+          },
+          {
+            "count": "20",
+            "item": "M098"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "gispropnum",
+      "format": {},
+      "id": 444898598,
+      "name": "GISPropNum",
+      "position": 9,
+      "renderTypeName": "text",
+      "tableColumnId": 92793274
+    },
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "Zoo Picnic Area - Pink",
+        "non_null": "3370",
+        "null": "0",
+        "smallest": "100% Playground",
+        "top": [
+          {
+            "count": "214",
+            "item": "Playground"
+          },
+          {
+            "count": "131",
+            "item": "Sitting Area"
+          },
+          {
+            "count": "39",
+            "item": "Lawn"
+          },
+          {
+            "count": "24",
+            "item": "Plaza"
+          },
+          {
+            "count": "24",
+            "item": "Picnic Area"
+          },
+          {
+            "count": "20",
+            "item": "Tot Playground"
+          },
+          {
+            "count": "15",
+            "item": "MPPA"
+          },
+          {
+            "count": "14",
+            "item": "Lawn Area"
+          },
+          {
+            "count": "13",
+            "item": "Dog Run"
+          },
+          {
+            "count": "9",
+            "item": "Jogging Track"
+          },
+          {
+            "count": "9",
+            "item": "Perimeter"
+          },
+          {
+            "count": "7",
+            "item": "Perimeter Sidewalk"
+          },
+          {
+            "count": "7",
+            "item": "Performance Area"
+          },
+          {
+            "count": "7",
+            "item": "Gazebo"
+          },
+          {
+            "count": "6",
+            "item": "BBQ Area Orange"
+          },
+          {
+            "count": "6",
+            "item": "BBQ Area Green"
+          },
+          {
+            "count": "6",
+            "item": "Amphitheater"
+          },
+          {
+            "count": "6",
+            "item": "BBQ Area Yellow"
+          },
+          {
+            "count": "6",
+            "item": "Triangle"
+          },
+          {
+            "count": "5",
+            "item": "Performance Space"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "name",
+      "format": {},
+      "id": 444898599,
+      "name": "Name",
+      "position": 10,
+      "renderTypeName": "text",
+      "tableColumnId": 92793275
+    },
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "XZ287",
+        "non_null": "3365",
+        "null": "5",
+        "smallest": "B001",
+        "top": [
+          {
+            "count": "23",
+            "item": "M047"
+          },
+          {
+            "count": "21",
+            "item": "M052"
+          },
+          {
+            "count": "19",
+            "item": "X092-ZN12"
+          },
+          {
+            "count": "17",
+            "item": "M008"
+          },
+          {
+            "count": "15",
+            "item": "M081-ZN01"
+          },
+          {
+            "count": "14",
+            "item": "B088"
+          },
+          {
+            "count": "14",
+            "item": "X092-ZN03"
+          },
+          {
+            "count": "14",
+            "item": "M089"
+          },
+          {
+            "count": "13",
+            "item": "M098-ZN01"
+          },
+          {
+            "count": "13",
+            "item": "M203C"
+          },
+          {
+            "count": "12",
+            "item": "M010-ZN20"
+          },
+          {
+            "count": "12",
+            "item": "M013"
+          },
+          {
+            "count": "12",
+            "item": "B087"
+          },
+          {
+            "count": "11",
+            "item": "M005-ZN02"
+          },
+          {
+            "count": "11",
+            "item": "X039-ZN02"
+          },
+          {
+            "count": "11",
+            "item": "B018-ZN01"
+          },
+          {
+            "count": "11",
+            "item": "M010-ZN01"
+          },
+          {
+            "count": "11",
+            "item": "Q448"
+          },
+          {
+            "count": "10",
+            "item": "M088"
+          },
+          {
+            "count": "10",
+            "item": "B073-ZN04"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "omppropid",
+      "format": {},
+      "id": 444898600,
+      "name": "OMPPropID",
+      "position": 11,
+      "renderTypeName": "text",
+      "tableColumnId": 92793276
+    },
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "X-18",
+        "non_null": "3369",
+        "null": "1",
+        "smallest": "B-01",
+        "top": [
+          {
+            "count": "163",
+            "item": "M-13"
+          },
+          {
+            "count": "139",
+            "item": "B-01"
+          },
+          {
+            "count": "109",
+            "item": "M-11"
+          },
+          {
+            "count": "109",
+            "item": "B-19"
+          },
+          {
+            "count": "106",
+            "item": "B-03"
+          },
+          {
+            "count": "103",
+            "item": "M-03"
+          },
+          {
+            "count": "100",
+            "item": "B-18"
+          },
+          {
+            "count": "100",
+            "item": "B-02"
+          },
+          {
+            "count": "82",
+            "item": "X-13"
+          },
+          {
+            "count": "81",
+            "item": "M-14"
+          },
+          {
+            "count": "80",
+            "item": "B-06"
+          },
+          {
+            "count": "75",
+            "item": "R-01"
+          },
+          {
+            "count": "68",
+            "item": "M-12"
+          },
+          {
+            "count": "67",
+            "item": "B-13"
+          },
+          {
+            "count": "67",
+            "item": "Q-14"
+          },
+          {
+            "count": "62",
+            "item": "M-05"
+          },
+          {
+            "count": "62",
+            "item": "R-02"
+          },
+          {
+            "count": "61",
+            "item": "M-01"
+          },
+          {
+            "count": "60",
+            "item": "B-05"
+          },
+          {
+            "count": "59",
+            "item": "Q-01"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "parkdistrict",
+      "format": {},
+      "id": 444898601,
+      "name": "ParkDistrict",
+      "position": 12,
+      "renderTypeName": "text",
+      "tableColumnId": 92793277
+    },
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "123",
+        "non_null": "3358",
+        "null": "12",
+        "smallest": "1",
+        "top": [
+          {
+            "count": "161",
+            "item": "22"
+          },
+          {
+            "count": "129",
+            "item": "78"
+          },
+          {
+            "count": "106",
+            "item": "50"
+          },
+          {
+            "count": "91",
+            "item": "45"
+          },
+          {
+            "count": "80",
+            "item": "90"
+          },
+          {
+            "count": "74",
+            "item": "25"
+          },
+          {
+            "count": "68",
+            "item": "60"
+          },
+          {
+            "count": "68",
+            "item": "63"
+          },
+          {
+            "count": "65",
+            "item": "75"
+          },
+          {
+            "count": "63",
+            "item": "120"
+          },
+          {
+            "count": "61",
+            "item": "88"
+          },
+          {
+            "count": "61",
+            "item": "1"
+          },
+          {
+            "count": "60",
+            "item": "76"
+          },
+          {
+            "count": "60",
+            "item": "114"
+          },
+          {
+            "count": "59",
+            "item": "73"
+          },
+          {
+            "count": "58",
+            "item": "61"
+          },
+          {
+            "count": "58",
+            "item": "34"
+          },
+          {
+            "count": "57",
+            "item": "94"
+          },
+          {
+            "count": "57",
+            "item": "79"
+          },
+          {
+            "count": "57",
+            "item": "109"
+          }
+        ]
+      },
+      "dataTypeName": "number",
+      "description": "",
+      "fieldName": "precinct",
+      "format": {},
+      "id": 444898602,
+      "name": "Precinct",
+      "position": 13,
+      "renderTypeName": "number",
+      "tableColumnId": 92793278
+    },
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "Zion Triangle",
+        "non_null": "3319",
+        "null": "51",
+        "smallest": "100% Playground",
+        "top": [
+          {
+            "count": "163",
+            "item": "Central Park"
+          },
+          {
+            "count": "109",
+            "item": "Prospect Park"
+          },
+          {
+            "count": "82",
+            "item": "Van Cortlandt Park"
+          },
+          {
+            "count": "65",
+            "item": "Pelham Bay Park"
+          },
+          {
+            "count": "60",
+            "item": "Riverside Park"
+          },
+          {
+            "count": "38",
+            "item": "Marine Park"
+          },
+          {
+            "count": "36",
+            "item": "Forest Park"
+          },
+          {
+            "count": "28",
+            "item": "Franklin D. Roosevelt Boardwalk and Beach"
+          },
+          {
+            "count": "27",
+            "item": "Marcus Garvey Park"
+          },
+          {
+            "count": "26",
+            "item": "Randall's Island Park"
+          },
+          {
+            "count": "24",
+            "item": "Carl Schurz Park"
+          },
+          {
+            "count": "23",
+            "item": "Flushing Meadows Corona Park"
+          },
+          {
+            "count": "23",
+            "item": "Coney Island Beach & Boardwalk"
+          },
+          {
+            "count": "23",
+            "item": "Thomas Jefferson Park"
+          },
+          {
+            "count": "23",
+            "item": "McCarren Park"
+          },
+          {
+            "count": "22",
+            "item": "Clove Lakes Park"
+          },
+          {
+            "count": "22",
+            "item": "The Battery"
+          },
+          {
+            "count": "21",
+            "item": "Madison Square Park"
+          },
+          {
+            "count": "20",
+            "item": "Washington Square Park"
+          },
+          {
+            "count": "20",
+            "item": "Rockaway Beach Boardwalk"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "propertyname",
+      "format": {},
+      "id": 444898603,
+      "name": "PropertyName",
+      "position": 14,
+      "renderTypeName": "text",
+      "tableColumnId": 92793279
+    },
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "Wollman Rink",
+        "non_null": "1160",
+        "null": "2210",
+        "smallest": "147 St Softball & N Waterfront Landscape",
+        "top": [
+          {
+            "count": "20",
+            "item": "The Bandshell"
+          },
+          {
+            "count": "19",
+            "item": "Allen Shandler Rec Area"
+          },
+          {
+            "count": "15",
+            "item": "Carl Schurz Main Lawn"
+          },
+          {
+            "count": "14",
+            "item": "Central Park West"
+          },
+          {
+            "count": "14",
+            "item": "Van Cortlandt Pool"
+          },
+          {
+            "count": "13",
+            "item": "Washington Square Park Western Half"
+          },
+          {
+            "count": "12",
+            "item": "Bethesda Terrace"
+          },
+          {
+            "count": "11",
+            "item": "Battery Park Zone 2"
+          },
+          {
+            "count": "11",
+            "item": "Wien Walk And Arsenal"
+          },
+          {
+            "count": "11",
+            "item": "Pelham South Park Headquarters"
+          },
+          {
+            "count": "11",
+            "item": "Canarsie Park Zone 1"
+          },
+          {
+            "count": "10",
+            "item": "Brookville Park Zone 2"
+          },
+          {
+            "count": "10",
+            "item": "Clove Lakes Park Zone 1"
+          },
+          {
+            "count": "10",
+            "item": "The Mall And Rumsey Playfield"
+          },
+          {
+            "count": "9",
+            "item": "Battery Park Zone 1"
+          },
+          {
+            "count": "9",
+            "item": "Cunningham Park Zone 1"
+          },
+          {
+            "count": "9",
+            "item": "Frawleys' Run"
+          },
+          {
+            "count": "9",
+            "item": "Marcus Garvey Park Zone 1"
+          },
+          {
+            "count": "9",
+            "item": "Alley Pond Park Zone 3"
+          },
+          {
+            "count": "9",
+            "item": "Cunningham Park Zone 2"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "subpropertyname",
+      "format": {},
+      "id": 444898604,
+      "name": "SubPropertyName",
+      "position": 15,
+      "renderTypeName": "text",
+      "tableColumnId": 92793280
+    },
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "XZ287-EVENTAREA-1076",
+        "non_null": "3370",
+        "null": "0",
+        "smallest": "B001-EVENTAREA-1",
+        "top": [
+          {
+            "count": "2",
+            "item": "X092-EVENTAREA-7495"
+          },
+          {
+            "count": "2",
+            "item": "X092-EVENTAREA-7488"
+          },
+          {
+            "count": "2",
+            "item": "X092-EVENTAREA-7494"
+          },
+          {
+            "count": "2",
+            "item": "X092-EVENTAREA-7492"
+          },
+          {
+            "count": "2",
+            "item": "X092-EVENTAREA-7493"
+          },
+          {
+            "count": "2",
+            "item": "X092-EVENTAREA-7481"
+          },
+          {
+            "count": "2",
+            "item": "X092-EVENTAREA-7491"
+          },
+          {
+            "count": "2",
+            "item": "X092-EVENTAREA-7490"
+          },
+          {
+            "count": "1",
+            "item": "M088-EVENTAREA-3990"
+          },
+          {
+            "count": "1",
+            "item": "M194-EVENTAREA-3674"
+          },
+          {
+            "count": "1",
+            "item": "R109-EVENTAREA-4299"
+          },
+          {
+            "count": "1",
+            "item": "X246-EVENTAREA-1035"
+          },
+          {
+            "count": "1",
+            "item": "Q246-EVENTAREA-2374"
+          },
+          {
+            "count": "1",
+            "item": "M208-EVENTAREA-570"
+          },
+          {
+            "count": "1",
+            "item": "Q448-EVENTAREA-12219"
+          },
+          {
+            "count": "1",
+            "item": "B389-EVENTAREA-1"
+          },
+          {
+            "count": "1",
+            "item": "B057-EVENTAREA-4678"
+          },
+          {
+            "count": "1",
+            "item": "M071-EVENTAREA-330"
+          },
+          {
+            "count": "1",
+            "item": "B312-EVENTAREA-3"
+          },
+          {
+            "count": "1",
+            "item": "Q099-EVENTAREA-7411"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "system",
+      "format": {},
+      "id": 444898605,
+      "name": "System",
+      "position": 16,
+      "renderTypeName": "text",
+      "tableColumnId": 92793281
+    },
+    {
+      "cachedContents": {
+        "cardinality": "3370",
+        "count": "3370",
+        "largest": "11694",
+        "non_null": "3354",
+        "null": "16",
+        "smallest": "83",
+        "top": [
+          {
+            "count": "161",
+            "item": "83"
+          },
+          {
+            "count": "126",
+            "item": "11215"
+          },
+          {
+            "count": "89",
+            "item": "10471"
+          },
+          {
+            "count": "69",
+            "item": "10002"
+          },
+          {
+            "count": "64",
+            "item": "11201"
+          },
+          {
+            "count": "58",
+            "item": "11211"
+          },
+          {
+            "count": "53",
+            "item": "11385"
+          },
+          {
+            "count": "51",
+            "item": "11233"
+          },
+          {
+            "count": "50",
+            "item": "10027"
+          },
+          {
+            "count": "49",
+            "item": "10024"
+          },
+          {
+            "count": "49",
+            "item": "11207"
+          },
+          {
+            "count": "48",
+            "item": "11224"
+          },
+          {
+            "count": "45",
+            "item": "11234"
+          },
+          {
+            "count": "45",
+            "item": "11206"
+          },
+          {
+            "count": "45",
+            "item": "11231"
+          },
+          {
+            "count": "42",
+            "item": "10464"
+          },
+          {
+            "count": "42",
+            "item": "11235"
+          },
+          {
+            "count": "40",
+            "item": "10035"
+          },
+          {
+            "count": "40",
+            "item": "11212"
+          },
+          {
+            "count": "38",
+            "item": "10305"
+          }
+        ]
+      },
+      "dataTypeName": "number",
+      "description": "",
+      "fieldName": "zipcode",
+      "format": {},
+      "id": 444898606,
+      "name": "ZIPCode",
+      "position": 17,
+      "renderTypeName": "number",
+      "tableColumnId": 92793282
+    },
+    {
+      "dataTypeName": "multipolygon",
+      "description": "",
+      "fieldName": "multipolygon",
+      "format": {},
+      "id": 444898607,
+      "name": "multipolygon",
+      "position": 18,
+      "renderTypeName": "multipolygon",
+      "tableColumnId": 92793283
+    }
+  ],
+  "createdAt": 1577725917,
+  "description": "\u25cf One line of data represents a single geographic area for which an event permit can be requested in the Citywide Event Management System (CEMS).\r\n\u25cf Data was digitized in desktop GIS in consultation with borough permit offices.\r\n\u25cf Data is updated when changes are requested by the borough permit offices.\r\n\u25cf Along with this dataset, the Athetlic Facilities dataset are sent to CEMS\r\n\u25cf Spaces not outlined in this dataset are not available for permitting",
+  "diciBackend": false,
+  "displayType": "table",
+  "downloadCount": 11428,
+  "flags": [
+    "default",
+    "ownerMayBeContacted",
+    "restorable",
+    "restorePossibleForType"
+  ],
+  "grants": [
+    {
+      "flags": [
+        "public"
+      ],
+      "inherited": false,
+      "type": "viewer"
+    }
+  ],
+  "hideFromCatalog": false,
+  "hideFromDataJson": false,
+  "id": "c5vm-g2dk",
+  "locked": false,
+  "metadata": {
+    "attachments": [
+      {
+        "assetId": "f19d0344-4151-4ace-99f6-19465b564b48",
+        "filename": "PermitAReas_DataDictionary_20191226.xlsx",
+        "name": "PermitAReas_DataDictionary_20191226.xlsx"
+      }
+    ],
+    "availableDisplayTypes": [
+      "table",
+      "fatrow",
+      "page"
+    ],
+    "custom_fields": {
+      "Dataset Information": {
+        "Agency": "Department of Parks and Recreation (DPR)"
+      },
+      "Update": {
+        "Automation": "Yes",
+        "Date Made Public": "12/30/2019",
+        "Update Frequency": "Monthly"
+      }
+    },
+    "rdfClass": "",
+    "rdfSubject": "0",
+    "rowLabel": "permit area"
+  },
+  "name": "Parks Permit Areas",
+  "newBackend": true,
+  "numberOfComments": 0,
+  "oid": 33167375,
+  "owner": {
+    "displayName": "NYC Parks Open Data Team",
+    "flags": [
+      "acceptedEula",
+      "mayBeStoriesCoOwner"
+    ],
+    "id": "yrqv-pmyz",
+    "screenName": "NYC Parks Open Data Team",
+    "type": "interactive"
+  },
+  "provenance": "official",
+  "publicationAppendEnabled": false,
+  "publicationDate": 1577726304,
+  "publicationGroup": 16802943,
+  "publicationStage": "published",
+  "query": {},
+  "rights": [
+    "read"
+  ],
+  "rowClass": "",
+  "rowsUpdatedAt": 1794665006,
+  "rowsUpdatedBy": "yrqv-pmyz",
+  "tableAuthor": {
+    "displayName": "NYC Parks Open Data Team",
+    "flags": [
+      "acceptedEula",
+      "mayBeStoriesCoOwner"
+    ],
+    "id": "yrqv-pmyz",
+    "screenName": "NYC Parks Open Data Team",
+    "type": "interactive"
+  },
+  "tableId": 16802943,
+  "tags": [
+    "parks",
+    "permits",
+    "permit area"
+  ],
+  "totalTimesRated": 0,
+  "viewCount": 19055,
+  "viewLastModified": 1794665002,
+  "viewType": "tabular"
+}

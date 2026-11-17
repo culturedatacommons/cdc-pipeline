@@ -1,0 +1,901 @@
+{
+  "approvals": [
+    {
+      "reviewedAt": 1604512571,
+      "reviewedAutomatically": true,
+      "state": "approved",
+      "submissionDetails": {
+        "permissionType": "READ"
+      },
+      "submissionId": 6247004,
+      "submissionObject": "public_audience_request",
+      "submissionOutcome": "change_audience",
+      "submissionOutcomeApplication": {
+        "endedAt": 1604512571,
+        "failureCount": 0,
+        "startedAt": 1604512571,
+        "status": "success"
+      },
+      "submittedAt": 1604512571,
+      "submitter": {
+        "displayName": "afinkel",
+        "id": "d5dp-fses"
+      },
+      "targetAudience": "public",
+      "workflowId": 2285
+    }
+  ],
+  "assetType": "dataset",
+  "attribution": "Mayor\u2019s Office of Ethnic and Community Media (MOECM)",
+  "averageRating": 0,
+  "category": "City Government",
+  "clientContext": {
+    "clientContextVariables": [],
+    "inheritedVariables": {}
+  },
+  "columns": [
+    {
+      "cachedContents": {
+        "cardinality": "293",
+        "count": "293",
+        "largest": "2025-10-01T00:00:00.000",
+        "non_null": "293",
+        "null": "0",
+        "smallest": "2025-04-01T00:00:00.000",
+        "top": [
+          {
+            "count": "289",
+            "item": "2025-04-01T00:00:00.000"
+          },
+          {
+            "count": "3",
+            "item": "2025-10-01T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2025-07-01T00:00:00.000"
+          }
+        ]
+      },
+      "dataTypeName": "calendar_date",
+      "description": "The month and year in which the Directory was updated.",
+      "fieldName": "updated",
+      "format": {
+        "view": "date_monthy"
+      },
+      "id": 591391155,
+      "name": "Updated",
+      "position": 1,
+      "renderTypeName": "calendar_date",
+      "tableColumnId": 138312099
+    },
+    {
+      "cachedContents": {
+        "cardinality": "293",
+        "count": "293",
+        "largest": "Zee TV . ( Asia TV USA ltd.)",
+        "non_null": "293",
+        "null": "0",
+        "smallest": "1010 WINS",
+        "top": [
+          {
+            "count": "1",
+            "item": "Russian Bazaar"
+          },
+          {
+            "count": "1",
+            "item": "(Sahara Broadcasting) Sahara Filmy"
+          },
+          {
+            "count": "1",
+            "item": "Documented Ltd"
+          },
+          {
+            "count": "1",
+            "item": "Russian Television Network of America (RTN)"
+          },
+          {
+            "count": "1",
+            "item": "Boro Park 24"
+          },
+          {
+            "count": "1",
+            "item": "(Opcion) Bonches Latinos"
+          },
+          {
+            "count": "1",
+            "item": "El Taxista Al Dia"
+          },
+          {
+            "count": "1",
+            "item": "(Schneps) Brooklyn Family"
+          },
+          {
+            "count": "1",
+            "item": "(Schneps) amNewYork Metro - Queens Edition"
+          },
+          {
+            "count": "1",
+            "item": "(Schneps) Boro Magazine"
+          },
+          {
+            "count": "1",
+            "item": "Canela Media"
+          },
+          {
+            "count": "1",
+            "item": "(Harlem Community News) Queens Community News"
+          },
+          {
+            "count": "1",
+            "item": "Time Television"
+          },
+          {
+            "count": "1",
+            "item": "The South Asian Times"
+          },
+          {
+            "count": "1",
+            "item": "(Schneps) QNS"
+          },
+          {
+            "count": "1",
+            "item": "Makilala TV"
+          },
+          {
+            "count": "1",
+            "item": "(Opcion) Neo Yorkinos"
+          },
+          {
+            "count": "1",
+            "item": "RTVI"
+          },
+          {
+            "count": "1",
+            "item": "The China Press"
+          },
+          {
+            "count": "1",
+            "item": "NET TV"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "The name of the outlet or organization.",
+      "fieldName": "outlet",
+      "format": {},
+      "id": 591391156,
+      "name": "Media Outlet Name",
+      "position": 2,
+      "renderTypeName": "text",
+      "tableColumnId": 121715108
+    },
+    {
+      "cachedContents": {
+        "cardinality": "293",
+        "count": "293",
+        "largest": "TV",
+        "non_null": "293",
+        "null": "0",
+        "smallest": "Digital Publication",
+        "top": [
+          {
+            "count": "79",
+            "item": "Digital Publication"
+          },
+          {
+            "count": "70",
+            "item": "Print"
+          },
+          {
+            "count": "61",
+            "item": "TV"
+          },
+          {
+            "count": "43",
+            "item": "Digital Publication | Print"
+          },
+          {
+            "count": "30",
+            "item": "Radio"
+          },
+          {
+            "count": "4",
+            "item": "Digital Publication | TV"
+          },
+          {
+            "count": "4",
+            "item": "Digital Publication | Radio"
+          },
+          {
+            "count": "1",
+            "item": "Digital Publication | Print | TV"
+          },
+          {
+            "count": "1",
+            "item": "Digital Publication | Radio | TV"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "The medium of the publication that the media outlet has been approved for.",
+      "fieldName": "type_of_media",
+      "format": {},
+      "id": 591391158,
+      "name": "Type of Media",
+      "position": 3,
+      "renderTypeName": "text",
+      "tableColumnId": 121715107
+    },
+    {
+      "cachedContents": {
+        "cardinality": "293",
+        "count": "293",
+        "largest": "Yiddish",
+        "non_null": "293",
+        "null": "0",
+        "smallest": "Akan | English | Ewe | Ga",
+        "top": [
+          {
+            "count": "132",
+            "item": "English"
+          },
+          {
+            "count": "44",
+            "item": "Spanish"
+          },
+          {
+            "count": "11",
+            "item": "English | Spanish"
+          },
+          {
+            "count": "8",
+            "item": "Traditional Bengali"
+          },
+          {
+            "count": "7",
+            "item": "Russian"
+          },
+          {
+            "count": "6",
+            "item": "Arabic | English"
+          },
+          {
+            "count": "4",
+            "item": "English | Hindi"
+          },
+          {
+            "count": "4",
+            "item": "English | Traditional Bengali"
+          },
+          {
+            "count": "4",
+            "item": "English | Urdu"
+          },
+          {
+            "count": "3",
+            "item": "English | Greek"
+          },
+          {
+            "count": "3",
+            "item": "English | Hebrew | Yiddish"
+          },
+          {
+            "count": "3",
+            "item": "Arabic | English | French"
+          },
+          {
+            "count": "3",
+            "item": "Polish"
+          },
+          {
+            "count": "3",
+            "item": "Yiddish"
+          },
+          {
+            "count": "3",
+            "item": "English | Yiddish"
+          },
+          {
+            "count": "2",
+            "item": "Bambara | English | French | Fulani | Wolof"
+          },
+          {
+            "count": "2",
+            "item": "English | Italian"
+          },
+          {
+            "count": "2",
+            "item": "English | Hindi | Urdu"
+          },
+          {
+            "count": "2",
+            "item": "English | Russian | Ukrainian"
+          },
+          {
+            "count": "2",
+            "item": "Chinese (Cantonese) | Chinese (Mandarin)"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "The languages in which the publication disseminates news.",
+      "fieldName": "languages_served",
+      "format": {},
+      "id": 591391159,
+      "name": "Languages Served",
+      "position": 4,
+      "renderTypeName": "text",
+      "tableColumnId": 121715105
+    },
+    {
+      "cachedContents": {
+        "cardinality": "293",
+        "count": "293",
+        "largest": "Staten Island",
+        "non_null": "293",
+        "null": "0",
+        "smallest": "Bronx",
+        "top": [
+          {
+            "count": "117",
+            "item": "N/A"
+          },
+          {
+            "count": "72",
+            "item": "NYC - Five Boroughs"
+          },
+          {
+            "count": "34",
+            "item": "Queens"
+          },
+          {
+            "count": "22",
+            "item": "Brooklyn"
+          },
+          {
+            "count": "17",
+            "item": "Manhattan"
+          },
+          {
+            "count": "11",
+            "item": "Bronx"
+          },
+          {
+            "count": "7",
+            "item": "Bronx | Brooklyn | Queens"
+          },
+          {
+            "count": "2",
+            "item": "Bronx | Brooklyn | Queens | Staten Island"
+          },
+          {
+            "count": "2",
+            "item": "Bronx | Brooklyn | Manhattan"
+          },
+          {
+            "count": "2",
+            "item": "Staten Island"
+          },
+          {
+            "count": "1",
+            "item": "Bronx  Brooklyn | Queens"
+          },
+          {
+            "count": "1",
+            "item": "Bronx | Brooklyn | Manhattan | Queens"
+          },
+          {
+            "count": "1",
+            "item": "Bronx | Brooklyn"
+          },
+          {
+            "count": "1",
+            "item": "Bronx | Brooklyn| Manhattan | Queens"
+          },
+          {
+            "count": "1",
+            "item": "Brooklyn | Manhattan | Queens"
+          },
+          {
+            "count": "1",
+            "item": "Bronx | Manhattan"
+          },
+          {
+            "count": "1",
+            "item": "Brooklyn | Staten Island"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "The outlet's geographic focus within New York City.",
+      "fieldName": "geographic_focus_standard",
+      "format": {},
+      "id": 591391160,
+      "name": "Geographic Focus",
+      "position": 5,
+      "renderTypeName": "text",
+      "tableColumnId": 121715104
+    },
+    {
+      "cachedContents": {
+        "cardinality": "293",
+        "count": "293",
+        "largest": "Women",
+        "non_null": "293",
+        "null": "0",
+        "smallest": "African",
+        "top": [
+          {
+            "count": "73",
+            "item": "Hyper Local"
+          },
+          {
+            "count": "50",
+            "item": "Latino"
+          },
+          {
+            "count": "41",
+            "item": "South Asian"
+          },
+          {
+            "count": "18",
+            "item": "Asian"
+          },
+          {
+            "count": "18",
+            "item": "Jewish"
+          },
+          {
+            "count": "14",
+            "item": "NYC - Five Boroughs"
+          },
+          {
+            "count": "13",
+            "item": "African American"
+          },
+          {
+            "count": "13",
+            "item": "European"
+          },
+          {
+            "count": "11",
+            "item": "Caribbean"
+          },
+          {
+            "count": "11",
+            "item": "Russian"
+          },
+          {
+            "count": "8",
+            "item": "Arab"
+          },
+          {
+            "count": "7",
+            "item": "Family"
+          },
+          {
+            "count": "6",
+            "item": "African"
+          },
+          {
+            "count": "3",
+            "item": "BIPOC"
+          },
+          {
+            "count": "3",
+            "item": "Catholic"
+          },
+          {
+            "count": "1",
+            "item": "Women"
+          },
+          {
+            "count": "1",
+            "item": "LGBTQ+"
+          },
+          {
+            "count": "1",
+            "item": "Older Adults"
+          },
+          {
+            "count": "1",
+            "item": "Muslim"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "The media outlets' general target community within New York City.",
+      "fieldName": "communities_standard",
+      "format": {},
+      "id": 591391162,
+      "name": "Community Served (General)",
+      "position": 6,
+      "renderTypeName": "text",
+      "tableColumnId": 121715103
+    },
+    {
+      "cachedContents": {
+        "cardinality": "293",
+        "count": "293",
+        "largest": "Yiddish speaking community",
+        "non_null": "293",
+        "null": "0",
+        "smallest": "AAPI, (Asian, American, South Asian, Indians, Pacific Islander)",
+        "top": [
+          {
+            "count": "89",
+            "item": "N/A"
+          },
+          {
+            "count": "19",
+            "item": "Hispanic"
+          },
+          {
+            "count": "18",
+            "item": "Latino"
+          },
+          {
+            "count": "11",
+            "item": "Jewish"
+          },
+          {
+            "count": "10",
+            "item": "Russian"
+          },
+          {
+            "count": "8",
+            "item": "Women"
+          },
+          {
+            "count": "8",
+            "item": "African American"
+          },
+          {
+            "count": "5",
+            "item": "Bangladeshi"
+          },
+          {
+            "count": "5",
+            "item": "Arab"
+          },
+          {
+            "count": "4",
+            "item": "South Asian"
+          },
+          {
+            "count": "4",
+            "item": "Indian"
+          },
+          {
+            "count": "4",
+            "item": "Chinese"
+          },
+          {
+            "count": "4",
+            "item": "Polish"
+          },
+          {
+            "count": "4",
+            "item": "Haitian"
+          },
+          {
+            "count": "3",
+            "item": "Japanese"
+          },
+          {
+            "count": "3",
+            "item": "Korean"
+          },
+          {
+            "count": "2",
+            "item": "US Hispanics"
+          },
+          {
+            "count": "2",
+            "item": "Pakistani"
+          },
+          {
+            "count": "2",
+            "item": "Bengali (Bangla)"
+          },
+          {
+            "count": "2",
+            "item": "South Asian / Indian-American"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "The media outlets' specific target community within New York City.",
+      "fieldName": "community_submission",
+      "format": {},
+      "id": 591391163,
+      "name": "Community Served (Specific)",
+      "position": 7,
+      "renderTypeName": "text",
+      "tableColumnId": 145905363
+    },
+    {
+      "cachedContents": {
+        "cardinality": "293",
+        "count": "293",
+        "largest": "zabalaladia.com",
+        "non_null": "293",
+        "null": "0",
+        "smallest": "1067litefm.com",
+        "top": [
+          {
+            "count": "21",
+            "item": "N/A"
+          },
+          {
+            "count": "8",
+            "item": "qns.com"
+          },
+          {
+            "count": "5",
+            "item": "harlemcommunitynews.com"
+          },
+          {
+            "count": "5",
+            "item": "amny.com"
+          },
+          {
+            "count": "5",
+            "item": "brooklynpaper.com"
+          },
+          {
+            "count": "4",
+            "item": "jusbroadcasting.com"
+          },
+          {
+            "count": "4",
+            "item": "newyorkfamily.com"
+          },
+          {
+            "count": "4",
+            "item": "amny.com/new-york/manhattan/"
+          },
+          {
+            "count": "3",
+            "item": "mbc.net"
+          },
+          {
+            "count": "2",
+            "item": "canalamerica.tv"
+          },
+          {
+            "count": "2",
+            "item": "licpost.com"
+          },
+          {
+            "count": "1",
+            "item": "queenslatino.com"
+          },
+          {
+            "count": "1",
+            "item": "singtaousa.com"
+          },
+          {
+            "count": "1",
+            "item": "cccnews.info"
+          },
+          {
+            "count": "1",
+            "item": "statenislander.org"
+          },
+          {
+            "count": "1",
+            "item": "mishpacha.com"
+          },
+          {
+            "count": "1",
+            "item": "theafricanjournalonline.com"
+          },
+          {
+            "count": "1",
+            "item": "yated.com"
+          },
+          {
+            "count": "1",
+            "item": "gujarattimesusa.com"
+          },
+          {
+            "count": "1",
+            "item": "fujisankei.com | youtube.com/@fci/videos"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "The publication's website address.",
+      "fieldName": "outlet_website",
+      "format": {},
+      "id": 591391164,
+      "name": "Outlet Website",
+      "position": 8,
+      "renderTypeName": "text",
+      "tableColumnId": 138312098
+    },
+    {
+      "cachedContents": {
+        "cardinality": "293",
+        "count": "293",
+        "largest": "TBD",
+        "non_null": "293",
+        "null": "0",
+        "smallest": "TBD",
+        "top": [
+          {
+            "count": "293",
+            "item": "TBD"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "The general email address of the publication.",
+      "fieldName": "outlet_email",
+      "format": {},
+      "id": 591391165,
+      "name": "Outlet Email",
+      "position": 9,
+      "renderTypeName": "text",
+      "tableColumnId": 138312093
+    },
+    {
+      "cachedContents": {
+        "cardinality": "293",
+        "count": "293",
+        "largest": "TBD",
+        "non_null": "293",
+        "null": "0",
+        "smallest": "TBD",
+        "top": [
+          {
+            "count": "293",
+            "item": "TBD"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "The general phone number of the publication.",
+      "fieldName": "outlet_phone",
+      "format": {},
+      "id": 591391166,
+      "name": "Outlet Phone",
+      "position": 10,
+      "renderTypeName": "text",
+      "tableColumnId": 138312092
+    }
+  ],
+  "createdAt": 1604510048,
+  "description": "Local Law 83 of 2021 establishes a goal for City agencies to spend at least 50% of their print, digital, radio and TV advertising budgets with Ethnic and Community Media (ECM) outlets. This is a directory of approved ethnic and community media outlets with which spend counts positively towards the 50% spend goal outlined in LL83 of 2021",
+  "diciBackend": false,
+  "displayType": "table",
+  "downloadCount": 8249,
+  "flags": [
+    "default",
+    "ownerMayBeContacted",
+    "restorable",
+    "restorePossibleForType"
+  ],
+  "grants": [
+    {
+      "flags": [
+        "public"
+      ],
+      "inherited": false,
+      "type": "viewer"
+    }
+  ],
+  "hideFromCatalog": false,
+  "hideFromDataJson": false,
+  "id": "gc4z-q69i",
+  "locked": false,
+  "metadata": {
+    "attachments": [
+      {
+        "assetId": "4ab5b671-1789-41fc-9d44-9859fb62e1f6",
+        "filename": "2025-04-01 CitywideMarketingDirectory_Data_Dictionary.xlsx",
+        "name": "CitywideMarketingDirectory_Data_Dictionary.xlsx"
+      },
+      {
+        "assetId": "3bdee07f-504e-416c-9a0a-ae0ad71cf358",
+        "filename": "Archived_Community_and_Ethnic_Media_Print_and_Digital_Outlet_Directory_FY2020.csv",
+        "name": "Archived_Community_and_Ethnic_Media_Print_and_Digital_Outlet_Directory_FY2020.csv"
+      },
+      {
+        "assetId": "096fa1d7-a6da-4d77-a581-3e514fcfb3ea",
+        "filename": "Archived_Community_and_Ethnic_Media_Print_and_Digital_Outlet_Directory_FY2021.csv",
+        "name": "Archived_Community_and_Ethnic_Media_Print_and_Digital_Outlet_Directory_FY2021.csv"
+      },
+      {
+        "assetId": "bb11eb3c-1469-47b6-928d-e5a7ff28df78",
+        "filename": "Archived_Citywide_Marketing_Directory_2022.csv",
+        "name": "Archived_Citywide_Marketing_Directory_2022.csv"
+      },
+      {
+        "assetId": "8c52f7a2-5bac-48dc-a931-83f7fb523cc5",
+        "filename": "Archived_Citywide_Marketing_Directory_2024.csv",
+        "name": "Archived_Citywide_Marketing_Directory_2024.csv"
+      }
+    ],
+    "availableDisplayTypes": [
+      "table",
+      "fatrow",
+      "page"
+    ],
+    "custom_fields": {
+      "Dataset Information": {
+        "Agency": "Mayor's Office of Ethnic and Community Media (MOECM)"
+      },
+      "Update": {
+        "Automation": "No",
+        "Date Made Public": "11/4/2020",
+        "Update Frequency": "Annually"
+      }
+    },
+    "rdfClass": "",
+    "rdfSubject": "0",
+    "rowLabel": "Ethnic and Community Media (ECM) outlet"
+  },
+  "name": "Citywide Marketing Directory",
+  "newBackend": true,
+  "numberOfComments": 0,
+  "oid": 40507186,
+  "owner": {
+    "displayName": "NYC OpenData",
+    "flags": [
+      "acceptedEula",
+      "mayBeStoriesCoOwner"
+    ],
+    "id": "5fuc-pqz2",
+    "profileImageUrlLarge": "/api/users/5fuc-pqz2/profile_images/LARGE",
+    "profileImageUrlMedium": "/api/users/5fuc-pqz2/profile_images/THUMB",
+    "profileImageUrlSmall": "/api/users/5fuc-pqz2/profile_images/TINY",
+    "screenName": "NYC OpenData",
+    "type": "interactive"
+  },
+  "provenance": "official",
+  "publicationAppendEnabled": false,
+  "publicationDate": 1712092434,
+  "publicationGroup": 17749198,
+  "publicationStage": "published",
+  "query": {},
+  "rights": [
+    "read"
+  ],
+  "rowClass": "",
+  "rowsUpdatedAt": 1759243429,
+  "rowsUpdatedBy": "d5dp-fses",
+  "tableAuthor": {
+    "displayName": "NYC OpenData",
+    "flags": [
+      "acceptedEula",
+      "mayBeStoriesCoOwner"
+    ],
+    "id": "5fuc-pqz2",
+    "profileImageUrlLarge": "/api/users/5fuc-pqz2/profile_images/LARGE",
+    "profileImageUrlMedium": "/api/users/5fuc-pqz2/profile_images/THUMB",
+    "profileImageUrlSmall": "/api/users/5fuc-pqz2/profile_images/TINY",
+    "screenName": "NYC OpenData",
+    "type": "interactive"
+  },
+  "tableId": 19493584,
+  "tags": [
+    "ethnic and community media",
+    "moecm",
+    "ecm",
+    "community",
+    "ethnic",
+    "media",
+    "publications",
+    "print",
+    "digital",
+    "television",
+    "radio"
+  ],
+  "totalTimesRated": 0,
+  "viewCount": 10062,
+  "viewLastModified": 1759243428,
+  "viewType": "tabular"
+}

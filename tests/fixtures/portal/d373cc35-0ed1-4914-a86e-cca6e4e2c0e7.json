@@ -1,0 +1,120 @@
+{
+  "author": "NYC OpenData",
+  "creator_user_id": "d58141cd-c207-45e2-8013-5c9108ebd96e",
+  "extras": [
+    {
+      "key": "Category",
+      "value": "Recreation"
+    },
+    {
+      "key": "Last Harvested At",
+      "value": "2026-08-02T02:43:59.838Z"
+    },
+    {
+      "key": "Source URL",
+      "value": "https://data.cityofnewyork.us/d/y6fv-k6p7"
+    }
+  ],
+  "groups": [
+    {
+      "description": "Datasets automatically collected (harvested) from existing open data sources. The system updates and preserves a copy each month to ensure continued access and reliability.",
+      "display_name": "Harvesters",
+      "id": "8802c5f3-739c-4fe8-8472-afb25c9500db",
+      "image_display_url": "https://blob.datopian.com/storage/uploads/group/cdc-icon-harvester-01-tp4OwZ.png",
+      "name": "cultureapolicy-group--harvesters",
+      "title": "Harvesters"
+    }
+  ],
+  "id": "d373cc35-0ed1-4914-a86e-cca6e4e2c0e7",
+  "isopen": false,
+  "language": "EN",
+  "license_title": null,
+  "metadata_created": "2026-03-10T19:07:06.809616",
+  "metadata_modified": "2026-08-02T02:44:01.258306",
+  "name": "cultureapolicy--y6fv-k6p7",
+  "notes": "Harvested from NYC Open Data. Dataset contains the annual DCLA Cultural Development Funding amount per fiscal year and funded organization.",
+  "num_resources": 2,
+  "num_tags": 2,
+  "organization": {
+    "approval_status": "approved",
+    "created": "2025-07-16T21:19:09.197971",
+    "description": "The Culture and Arts Policy Institute is an organization that addresses critical systemic challenges in New York\u2019s Culture and Arts sector.",
+    "id": "a25781b9-c754-4503-a2b1-b6d36e0f5b85",
+    "image_url": "https://blob.datopian.com/storage/uploads/group/1-J9yWQU.png",
+    "is_organization": true,
+    "name": "cultureapolicy",
+    "state": "active",
+    "title": "Culture and Arts Policy Institute",
+    "type": "organization"
+  },
+  "owner_org": "a25781b9-c754-4503-a2b1-b6d36e0f5b85",
+  "private": false,
+  "relationships_as_object": [],
+  "relationships_as_subject": [],
+  "resources": [
+    {
+      "cache_last_updated": null,
+      "cache_url": null,
+      "created": "2026-08-02T02:44:01.330222",
+      "datastore_active": false,
+      "description": "Data Dictionary",
+      "format": "XLS",
+      "hash": "",
+      "id": "04aaca9a-1173-4382-9659-d4ba80be0943",
+      "last_modified": null,
+      "metadata_modified": "2026-08-02T02:44:01.270261",
+      "mimetype": null,
+      "mimetype_inner": null,
+      "name": "Data-Dictionary-DCLA-Programs-Dataset.xls",
+      "package_id": "d373cc35-0ed1-4914-a86e-cca6e4e2c0e7",
+      "position": 0,
+      "resource_type": null,
+      "size": null,
+      "state": "active",
+      "url": "https://data.cityofnewyork.us/api/views/y6fv-k6p7/files/5768529e-527a-4a55-a5fa-31b6e6b60499?filename=Data-Dictionary-DCLA-Programs-Dataset.xls",
+      "url_type": null
+    },
+    {
+      "cache_last_updated": null,
+      "cache_url": null,
+      "created": "2026-08-02T02:44:01.330225",
+      "datastore_active": false,
+      "description": "Dataset",
+      "format": "CSV",
+      "hash": "",
+      "id": "c44376df-3929-4645-b7e2-801e7618b1cd",
+      "last_modified": null,
+      "metadata_modified": "2026-08-02T02:44:01.270395",
+      "mimetype": null,
+      "mimetype_inner": null,
+      "name": "DCLA Programs Funding",
+      "package_id": "d373cc35-0ed1-4914-a86e-cca6e4e2c0e7",
+      "position": 1,
+      "resource_type": null,
+      "size": null,
+      "state": "active",
+      "url": "https://data.cityofnewyork.us/api/views/y6fv-k6p7/rows.csv",
+      "url_type": null
+    }
+  ],
+  "state": "active",
+  "tags": [
+    {
+      "display_name": "Administrative Data",
+      "id": "b829b3fa-a63a-4266-8559-9dba55e357a4",
+      "name": "Administrative Data",
+      "state": "active",
+      "vocabulary_id": "3a615fc3-2bc5-4314-9b31-930d878a4f91"
+    },
+    {
+      "display_name": "New York City",
+      "id": "23031111-3915-403f-86b3-8172f5203ce9",
+      "name": "New York City",
+      "state": "active",
+      "vocabulary_id": "3a615fc3-2bc5-4314-9b31-930d878a4f91"
+    }
+  ],
+  "title": "DCLA Programs Funding",
+  "type": "dataset",
+  "url": null
+}

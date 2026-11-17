@@ -1,0 +1,43 @@
+{
+  "owner_org": "cultureapolicy",
+  "name": "cultureapolicy--8a4n-zmpj",
+  "title": "Art in DOE buildings",
+  "notes": "List of art, artist, medium and DOE building that the art is located in schools.",
+  "author": "NYC OpenData",
+  "language": "EN",
+  "resources": [
+    {
+      "name": "SCA Art in DOE Buildings Data Dictionary.xlsx",
+      "url": "https://data.cityofnewyork.us/api/views/8a4n-zmpj/files/6f4769aa-2c49-40eb-bbb3-5b3906e11565?filename=SCA Art in DOE Buildings Data Dictionary.xlsx"
+    },
+    {
+      "name": "Art in DOE buildings",
+      "url": "https://data.cityofnewyork.us/api/views/8a4n-zmpj/rows.csv"
+    }
+  ],
+  "tags": [
+    {
+      "name": "art"
+    },
+    {
+      "name": "doe"
+    },
+    {
+      "name": "sca"
+    }
+  ],
+  "extras": [
+    {
+      "key": "Source URL",
+      "value": "https://data.cityofnewyork.us/d/8a4n-zmpj"
+    },
+    {
+      "key": "Last Harvested At",
+      "value": "<timestamp>"
+    },
+    {
+      "key": "Category",
+      "value": "Education"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "owner_org": "cultureapolicy",
+  "name": "cultureapolicy--2pg3-gcaa",
+  "title": "Public Design Commission Outdoor Public Art Inventory",
+  "notes": "Inventory of City owned public monument, memorials, artworks and markers installed outside on City-owned property.",
+  "author": "NYC OpenData",
+  "language": "EN",
+  "resources": [
+    {
+      "name": "Data_Dictionary_Public_Design_Commission_Public Art dataset.xlsx",
+      "url": "https://data.cityofnewyork.us/api/views/2pg3-gcaa/files/9cfa7eb6-c8c7-4a46-9a2f-d3f1c8f5c089?filename=Data_Dictionary_Public_Design_Commission_Public Art dataset_2021.xlsx"
+    },
+    {
+      "name": "Public Design Commission Outdoor Public Art Inventory",
+      "url": "https://data.cityofnewyork.us/api/views/2pg3-gcaa/rows.csv"
+    }
+  ],
+  "tags": [
+    {
+      "name": "public design commission"
+    },
+    {
+      "name": "public art"
+    },
+    {
+      "name": "monuments"
+    },
+    {
+      "name": "memorials"
+    },
+    {
+      "name": "artwork"
+    },
+    {
+      "name": "historic markers"
+    }
+  ],
+  "extras": [
+    {
+      "key": "Source URL",
+      "value": "https://data.cityofnewyork.us/d/2pg3-gcaa"
+    },
+    {
+      "key": "Last Harvested At",
+      "value": "<timestamp>"
+    },
+    {
+      "key": "Category",
+      "value": "Housing & Development"
+    }
+  ]
+}

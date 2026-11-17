@@ -1,0 +1,70 @@
+{
+  "owner_org": "cultureapolicy",
+  "name": "cultureapolicy--y6fv-k6p7",
+  "title": "DCLA Programs Funding",
+  "notes": "Dataset contains the annual DCLA Cultural Development Funding amount per fiscal year and funded organization.",
+  "author": "NYC OpenData",
+  "language": "EN",
+  "resources": [
+    {
+      "name": "Data-Dictionary-DCLA-Programs-Dataset.xls",
+      "url": "https://data.cityofnewyork.us/api/views/y6fv-k6p7/files/5768529e-527a-4a55-a5fa-31b6e6b60499?filename=Data-Dictionary-DCLA-Programs-Dataset.xls"
+    },
+    {
+      "name": "DCLA Programs Funding",
+      "url": "https://data.cityofnewyork.us/api/views/y6fv-k6p7/rows.csv"
+    }
+  ],
+  "tags": [
+    {
+      "name": "dcla"
+    },
+    {
+      "name": "cultural"
+    },
+    {
+      "name": "culture"
+    },
+    {
+      "name": "program"
+    },
+    {
+      "name": "fund"
+    },
+    {
+      "name": "funding"
+    },
+    {
+      "name": "project"
+    },
+    {
+      "name": "art"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "percent for art"
+    },
+    {
+      "name": "artist"
+    },
+    {
+      "name": "cultural affairs"
+    }
+  ],
+  "extras": [
+    {
+      "key": "Source URL",
+      "value": "https://data.cityofnewyork.us/d/y6fv-k6p7"
+    },
+    {
+      "key": "Last Harvested At",
+      "value": "<timestamp>"
+    },
+    {
+      "key": "Category",
+      "value": "Recreation"
+    }
+  ]
+}

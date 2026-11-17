@@ -1,0 +1,3448 @@
+{
+  "approvals": [
+    {
+      "reviewedAt": 1558447806,
+      "reviewedAutomatically": true,
+      "state": "approved",
+      "submissionDetails": {
+        "permissionType": "READ"
+      },
+      "submissionId": 7799318,
+      "submissionObject": "public_audience_request",
+      "submissionOutcome": "change_audience",
+      "submissionOutcomeApplication": {
+        "failureCount": 0,
+        "status": "success"
+      },
+      "submittedAt": 1558447806,
+      "submitter": {
+        "displayName": "NYC OpenData",
+        "id": "5fuc-pqz2"
+      },
+      "targetAudience": "public",
+      "workflowId": 2285
+    }
+  ],
+  "assetType": "dataset",
+  "attribution": "Department of Parks and Recreation (DPR)",
+  "averageRating": 0,
+  "category": "Recreation",
+  "clientContext": {
+    "clientContextVariables": [],
+    "inheritedVariables": {}
+  },
+  "columns": [
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Zoo",
+        "non_null": "839",
+        "null": "0",
+        "smallest": "3000 A.D. Diffusion Piece",
+        "top": [
+          {
+            "count": "9",
+            "item": "Eagles"
+          },
+          {
+            "count": "5",
+            "item": "Christopher Columbus"
+          },
+          {
+            "count": "4",
+            "item": "Unisphere Tablets (4)"
+          },
+          {
+            "count": "3",
+            "item": "Abraham Lincoln"
+          },
+          {
+            "count": "3",
+            "item": "Wien Walk Plaques"
+          },
+          {
+            "count": "2",
+            "item": "Ludwig Van Beethoven"
+          },
+          {
+            "count": "2",
+            "item": "Zoo"
+          },
+          {
+            "count": "2",
+            "item": "Vietnam Memorial"
+          },
+          {
+            "count": "2",
+            "item": "World's Fair Flagstaffs"
+          },
+          {
+            "count": "2",
+            "item": "Fiorello H. La Guardia"
+          },
+          {
+            "count": "2",
+            "item": "Louis Valentino, Jr. Memorial"
+          },
+          {
+            "count": "2",
+            "item": "Captain George H. Tilly"
+          },
+          {
+            "count": "2",
+            "item": "Bronx Victory Memorial"
+          },
+          {
+            "count": "2",
+            "item": "Eagles and Prey"
+          },
+          {
+            "count": "2",
+            "item": "Soldiers and Sailors Monument"
+          },
+          {
+            "count": "2",
+            "item": "Corporal Sam Abrams"
+          },
+          {
+            "count": "2",
+            "item": "Van Cortlandt Landmark Tablet"
+          },
+          {
+            "count": "2",
+            "item": "Firemen's Memorial"
+          },
+          {
+            "count": "2",
+            "item": "Liam O'Brien Memorial"
+          },
+          {
+            "count": "2",
+            "item": "Horace Greeley"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Official name of the monument",
+      "fieldName": "name",
+      "format": {},
+      "id": 648698695,
+      "name": "name",
+      "position": 1,
+      "renderTypeName": "text",
+      "tableColumnId": 38379416,
+      "width": 285
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Zion Park War Memorial",
+        "non_null": "477",
+        "null": "362",
+        "smallest": "Abrams, Sam",
+        "top": [
+          {
+            "count": "44",
+            "item": "NULL"
+          },
+          {
+            "count": "9",
+            "item": "eagles (8)"
+          },
+          {
+            "count": "6",
+            "item": "Columbus, Christopher"
+          },
+          {
+            "count": "5",
+            "item": "Washington, George"
+          },
+          {
+            "count": "3",
+            "item": "Wien, Lawrence A."
+          },
+          {
+            "count": "3",
+            "item": "Lincoln, Abraham"
+          },
+          {
+            "count": "2",
+            "item": "Greeley, Horace"
+          },
+          {
+            "count": "2",
+            "item": "Eagles and Prey"
+          },
+          {
+            "count": "2",
+            "item": "Bronx Victory Memorial"
+          },
+          {
+            "count": "2",
+            "item": "Marcus, David"
+          },
+          {
+            "count": "2",
+            "item": "Smith, Alfred E."
+          },
+          {
+            "count": "2",
+            "item": "Discus Thrower"
+          },
+          {
+            "count": "2",
+            "item": "Bird Named Goldilocks"
+          },
+          {
+            "count": "2",
+            "item": "Wallenberg, Raoul Gustav"
+          },
+          {
+            "count": "2",
+            "item": "O'Brien, Liam"
+          },
+          {
+            "count": "2",
+            "item": "Abrams, Sam"
+          },
+          {
+            "count": "2",
+            "item": "Grant, Ulysses Simpson"
+          },
+          {
+            "count": "1",
+            "item": "chinese tablet (grant's tomb)"
+          },
+          {
+            "count": "1",
+            "item": "Group of Bears"
+          },
+          {
+            "count": "1",
+            "item": "Daniels, John Vincent, Jr."
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "This is used for sorting monuments in Parks' nondigital archives. Generally, in the case of monuments named after people, the last name will come first.",
+      "fieldName": "fileorder",
+      "format": {},
+      "id": 648698696,
+      "name": "fileorder",
+      "position": 2,
+      "renderTypeName": "text",
+      "tableColumnId": 38379417,
+      "width": 208
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "2270",
+        "non_null": "839",
+        "null": "0",
+        "smallest": "3",
+        "top": [
+          {
+            "count": "9",
+            "item": "426"
+          },
+          {
+            "count": "4",
+            "item": "1598"
+          },
+          {
+            "count": "3",
+            "item": "1752"
+          },
+          {
+            "count": "2",
+            "item": "1814"
+          },
+          {
+            "count": "2",
+            "item": "1744"
+          },
+          {
+            "count": "2",
+            "item": "3"
+          },
+          {
+            "count": "2",
+            "item": "490"
+          },
+          {
+            "count": "2",
+            "item": "427"
+          },
+          {
+            "count": "2",
+            "item": "387"
+          },
+          {
+            "count": "2",
+            "item": "297"
+          },
+          {
+            "count": "2",
+            "item": "1913"
+          },
+          {
+            "count": "2",
+            "item": "1609"
+          },
+          {
+            "count": "1",
+            "item": "2206"
+          },
+          {
+            "count": "1",
+            "item": "1076"
+          },
+          {
+            "count": "1",
+            "item": "599"
+          },
+          {
+            "count": "1",
+            "item": "37"
+          },
+          {
+            "count": "1",
+            "item": "244"
+          },
+          {
+            "count": "1",
+            "item": "1360"
+          },
+          {
+            "count": "1",
+            "item": "1688"
+          },
+          {
+            "count": "1",
+            "item": "1951"
+          }
+        ]
+      },
+      "dataTypeName": "number",
+      "description": "Parks\u2019 Monument database unique ID number",
+      "fieldName": "number",
+      "format": {
+        "noCommas": "true"
+      },
+      "id": 648698697,
+      "name": "number",
+      "position": 3,
+      "renderTypeName": "number",
+      "tableColumnId": 38379418,
+      "width": 172
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Y",
+        "non_null": "839",
+        "null": "0",
+        "smallest": "N",
+        "top": [
+          {
+            "count": "822",
+            "item": "Y"
+          },
+          {
+            "count": "16",
+            "item": "N"
+          },
+          {
+            "count": "1",
+            "item": "O"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Denotes whether monument is on parkland.  Y - Yes, N - No, O - Other (i.e. The Bronx Zoo, which is located on parkland, but operated by a non-Parks entity)",
+      "fieldName": "parkprop",
+      "format": {},
+      "id": 648698698,
+      "name": "parkprop",
+      "position": 4,
+      "renderTypeName": "text",
+      "tableColumnId": 38379419,
+      "width": 196
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Staten Island",
+        "non_null": "835",
+        "null": "4",
+        "smallest": "Bronx",
+        "top": [
+          {
+            "count": "403",
+            "item": "Manhattan"
+          },
+          {
+            "count": "149",
+            "item": "Brooklyn"
+          },
+          {
+            "count": "140",
+            "item": "Queens"
+          },
+          {
+            "count": "69",
+            "item": "Bronx"
+          },
+          {
+            "count": "65",
+            "item": "Staten Island"
+          },
+          {
+            "count": "9",
+            "item": "NULL"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Full name of the borough monument is in",
+      "fieldName": "borough",
+      "format": {},
+      "id": 648698699,
+      "name": "borough",
+      "position": 5,
+      "renderTypeName": "text",
+      "tableColumnId": 38379420,
+      "width": 184
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Zion Park",
+        "non_null": "693",
+        "null": "146",
+        "smallest": "Abe Stark Skating Rink",
+        "top": [
+          {
+            "count": "124",
+            "item": "Central Park"
+          },
+          {
+            "count": "36",
+            "item": "NULL"
+          },
+          {
+            "count": "30",
+            "item": "Prospect Park"
+          },
+          {
+            "count": "24",
+            "item": "Riverside Park"
+          },
+          {
+            "count": "23",
+            "item": "Flushing Meadows / Corona Park"
+          },
+          {
+            "count": "20",
+            "item": "Battery Park"
+          },
+          {
+            "count": "16",
+            "item": "City Hall Park"
+          },
+          {
+            "count": "13",
+            "item": "Grand Army Plaza"
+          },
+          {
+            "count": "13",
+            "item": "Van Cortlandt Park"
+          },
+          {
+            "count": "10",
+            "item": "Madison Square Park"
+          },
+          {
+            "count": "9",
+            "item": "Columbus Park"
+          },
+          {
+            "count": "7",
+            "item": "Pelham Bay Park"
+          },
+          {
+            "count": "7",
+            "item": "Bryant Park"
+          },
+          {
+            "count": "7",
+            "item": "Union Square Park"
+          },
+          {
+            "count": "6",
+            "item": "Forest Park"
+          },
+          {
+            "count": "6",
+            "item": "Fort Tryon Park"
+          },
+          {
+            "count": "6",
+            "item": "Washington Square Park"
+          },
+          {
+            "count": "5",
+            "item": "Bennett Park"
+          },
+          {
+            "count": "5",
+            "item": "Tompkins Square Park"
+          },
+          {
+            "count": "5",
+            "item": "Bowling Green"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Official park name in which monument is situated, if it is in a park",
+      "fieldName": "parkname",
+      "format": {},
+      "id": 648698700,
+      "name": "parkname",
+      "position": 6,
+      "renderTypeName": "text",
+      "tableColumnId": 38379421,
+      "width": 196
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "XZ287",
+        "non_null": "828",
+        "null": "11",
+        "smallest": "B003",
+        "top": [
+          {
+            "count": "135",
+            "item": "M010"
+          },
+          {
+            "count": "27",
+            "item": "B073"
+          },
+          {
+            "count": "24",
+            "item": "Q099"
+          },
+          {
+            "count": "24",
+            "item": "M071"
+          },
+          {
+            "count": "22",
+            "item": "M005"
+          },
+          {
+            "count": "19",
+            "item": "M013"
+          },
+          {
+            "count": "15",
+            "item": "X092"
+          },
+          {
+            "count": "12",
+            "item": "B040"
+          },
+          {
+            "count": "10",
+            "item": "M052"
+          },
+          {
+            "count": "10",
+            "item": "X039"
+          },
+          {
+            "count": "9",
+            "item": "M089"
+          },
+          {
+            "count": "9",
+            "item": "B113C"
+          },
+          {
+            "count": "9",
+            "item": "B250"
+          },
+          {
+            "count": "8",
+            "item": "M008"
+          },
+          {
+            "count": "7",
+            "item": "M029"
+          },
+          {
+            "count": "7",
+            "item": "M098"
+          },
+          {
+            "count": "6",
+            "item": "R046"
+          },
+          {
+            "count": "6",
+            "item": "Q015"
+          },
+          {
+            "count": "6",
+            "item": "M007"
+          },
+          {
+            "count": "6",
+            "item": "B035"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Unique ID number of park in which monument is situated, if it is in a park",
+      "fieldName": "parknumber",
+      "format": {},
+      "id": 648698701,
+      "name": "parknumber",
+      "position": 7,
+      "renderTypeName": "text",
+      "tableColumnId": 38379422,
+      "width": 220
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "7812",
+        "non_null": "824",
+        "null": "15",
+        "smallest": "0",
+        "top": [
+          {
+            "count": "181",
+            "item": "7"
+          },
+          {
+            "count": "133",
+            "item": "1"
+          },
+          {
+            "count": "79",
+            "item": "2"
+          },
+          {
+            "count": "49",
+            "item": "5"
+          },
+          {
+            "count": "41",
+            "item": "12"
+          },
+          {
+            "count": "39",
+            "item": "3"
+          },
+          {
+            "count": "37",
+            "item": "9"
+          },
+          {
+            "count": "33",
+            "item": "15"
+          },
+          {
+            "count": "31",
+            "item": "8"
+          },
+          {
+            "count": "31",
+            "item": "6"
+          },
+          {
+            "count": "31",
+            "item": "10"
+          },
+          {
+            "count": "24",
+            "item": "0"
+          },
+          {
+            "count": "21",
+            "item": "11"
+          },
+          {
+            "count": "19",
+            "item": "4"
+          },
+          {
+            "count": "16",
+            "item": "14"
+          },
+          {
+            "count": "16",
+            "item": "19"
+          },
+          {
+            "count": "12",
+            "item": "13"
+          },
+          {
+            "count": "11",
+            "item": "7812"
+          },
+          {
+            "count": "9",
+            "item": "17"
+          },
+          {
+            "count": "7",
+            "item": "16"
+          }
+        ]
+      },
+      "dataTypeName": "number",
+      "description": "Community board monument is in",
+      "fieldName": "commboard",
+      "format": {},
+      "id": 648698702,
+      "name": "commboard",
+      "position": 8,
+      "renderTypeName": "number",
+      "tableColumnId": 38379423,
+      "width": 208
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "51",
+        "non_null": "830",
+        "null": "9",
+        "smallest": "1",
+        "top": [
+          {
+            "count": "158",
+            "item": "6"
+          },
+          {
+            "count": "80",
+            "item": "1"
+          },
+          {
+            "count": "49",
+            "item": "3"
+          },
+          {
+            "count": "44",
+            "item": "33"
+          },
+          {
+            "count": "40",
+            "item": "49"
+          },
+          {
+            "count": "35",
+            "item": "39"
+          },
+          {
+            "count": "33",
+            "item": "7"
+          },
+          {
+            "count": "29",
+            "item": "11"
+          },
+          {
+            "count": "29",
+            "item": "9"
+          },
+          {
+            "count": "29",
+            "item": "21"
+          },
+          {
+            "count": "21",
+            "item": "2"
+          },
+          {
+            "count": "18",
+            "item": "13"
+          },
+          {
+            "count": "17",
+            "item": "50"
+          },
+          {
+            "count": "16",
+            "item": "26"
+          },
+          {
+            "count": "15",
+            "item": "4"
+          },
+          {
+            "count": "14",
+            "item": "30"
+          },
+          {
+            "count": "12",
+            "item": "20"
+          },
+          {
+            "count": "11",
+            "item": "5"
+          },
+          {
+            "count": "11",
+            "item": "43"
+          },
+          {
+            "count": "11",
+            "item": "47"
+          }
+        ]
+      },
+      "dataTypeName": "number",
+      "description": "Council district monument is in",
+      "fieldName": "council",
+      "format": {},
+      "id": 648698703,
+      "name": "council",
+      "position": 9,
+      "renderTypeName": "number",
+      "tableColumnId": 38379424,
+      "width": 184
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Wyona Avenue, Willow Road, East Blvd., Victory Blvd.",
+        "non_null": "792",
+        "null": "47",
+        "smallest": "100 feet south of Kerbs Boathouse, Conservatory Lake area",
+        "top": [
+          {
+            "count": "9",
+            "item": "Central Park Wildlife Center, Fifth Avenue at 64th Street"
+          },
+          {
+            "count": "6",
+            "item": "Flower Garden"
+          },
+          {
+            "count": "4",
+            "item": "NULL"
+          },
+          {
+            "count": "3",
+            "item": "Adjoining Sheridan Square, Christopher, Grove and West 4th Streets"
+          },
+          {
+            "count": "3",
+            "item": "Northeast corner"
+          },
+          {
+            "count": "3",
+            "item": "South end"
+          },
+          {
+            "count": "3",
+            "item": "121st Street and Riverside Drive; in grassy triangle south of Grant's Tomb"
+          },
+          {
+            "count": "3",
+            "item": "Shirley Chisholm Recreation Center - First Floor"
+          },
+          {
+            "count": "3",
+            "item": "Hudson River, between 125th and 135th Sts., West Harlem Pier Park"
+          },
+          {
+            "count": "3",
+            "item": "either side of Scholars Gate"
+          },
+          {
+            "count": "2",
+            "item": "Van Cortlandt House"
+          },
+          {
+            "count": "2",
+            "item": "Shirley Chisholm Recreation Center - Second Floor"
+          },
+          {
+            "count": "2",
+            "item": "North end of mall"
+          },
+          {
+            "count": "2",
+            "item": "Imagination Playground, Ocean Avenue and Lincoln Road"
+          },
+          {
+            "count": "2",
+            "item": "193rd Street and Hillside Avenue"
+          },
+          {
+            "count": "2",
+            "item": "9th Avenue at 27th Street"
+          },
+          {
+            "count": "2",
+            "item": "East Drive, west of The Donald And Barbara Zucker Natural Exploration Area"
+          },
+          {
+            "count": "2",
+            "item": "Fulton and Tillary Streets"
+          },
+          {
+            "count": "2",
+            "item": "155th Street, Northern Boulevard, Roosevelt Avenue"
+          },
+          {
+            "count": "2",
+            "item": "Broadway at 242nd Street"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Describes the location of the monument",
+      "fieldName": "location",
+      "format": {},
+      "id": 648698704,
+      "name": "Location",
+      "position": 10,
+      "renderTypeName": "text",
+      "tableColumnId": 38379425,
+      "width": 661
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Y",
+        "non_null": "839",
+        "null": "0",
+        "smallest": "L",
+        "top": [
+          {
+            "count": "829",
+            "item": "Y"
+          },
+          {
+            "count": "6",
+            "item": "N"
+          },
+          {
+            "count": "2",
+            "item": "S"
+          },
+          {
+            "count": "1",
+            "item": "M"
+          },
+          {
+            "count": "1",
+            "item": "L"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Denotes whether monument exists or not (i.e. Was stolen, broken etc.)",
+      "fieldName": "extant",
+      "format": {},
+      "id": 648698705,
+      "name": "extant",
+      "position": 11,
+      "renderTypeName": "text",
+      "tableColumnId": 38379426,
+      "width": 172
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Sept. 11, 1925",
+        "non_null": "698",
+        "null": "141",
+        "smallest": "1799-09-22 00:00:00",
+        "top": [
+          {
+            "count": "17",
+            "item": "NULL"
+          },
+          {
+            "count": "14",
+            "item": "1939-01-01 00:00:00"
+          },
+          {
+            "count": "14",
+            "item": "1941-01-01 00:00:00"
+          },
+          {
+            "count": "11",
+            "item": "1936-01-01 00:00:00"
+          },
+          {
+            "count": "11",
+            "item": "1926-01-01 00:00:00"
+          },
+          {
+            "count": "11",
+            "item": "1925-01-01 00:00:00"
+          },
+          {
+            "count": "9",
+            "item": "2026-02-10 00:00:00"
+          },
+          {
+            "count": "8",
+            "item": "1964-01-01 00:00:00"
+          },
+          {
+            "count": "8",
+            "item": "1935-01-01 00:00:00"
+          },
+          {
+            "count": "7",
+            "item": "1932-01-01 00:00:00"
+          },
+          {
+            "count": "7",
+            "item": "1921-01-01 00:00:00"
+          },
+          {
+            "count": "7",
+            "item": "1938-01-01 00:00:00"
+          },
+          {
+            "count": "6",
+            "item": "1937-01-01 00:00:00"
+          },
+          {
+            "count": "6",
+            "item": "1929-01-01 00:00:00"
+          },
+          {
+            "count": "5",
+            "item": "1920-01-01 00:00:00"
+          },
+          {
+            "count": "5",
+            "item": "1901-01-01 00:00:00"
+          },
+          {
+            "count": "5",
+            "item": "1923-01-01 00:00:00"
+          },
+          {
+            "count": "5",
+            "item": "1914-01-01 00:00:00"
+          },
+          {
+            "count": "5",
+            "item": "1919-01-01 00:00:00"
+          },
+          {
+            "count": "5",
+            "item": "1927-01-01 00:00:00"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Date or approximate date monument was dedicated, if known.",
+      "fieldName": "dedicated",
+      "format": {},
+      "id": 648698706,
+      "name": "dedicated",
+      "position": 12,
+      "renderTypeName": "text",
+      "tableColumnId": 38379427,
+      "width": 208
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "NULL",
+        "non_null": "287",
+        "null": "552",
+        "smallest": "1850-01-01",
+        "top": [
+          {
+            "count": "41",
+            "item": "NULL"
+          },
+          {
+            "count": "10",
+            "item": "2025-01-01"
+          },
+          {
+            "count": "7",
+            "item": "1926-01-01"
+          },
+          {
+            "count": "7",
+            "item": "1991-01-01"
+          },
+          {
+            "count": "6",
+            "item": "2000-01-01"
+          },
+          {
+            "count": "6",
+            "item": "1892-01-01"
+          },
+          {
+            "count": "5",
+            "item": "1920-01-01"
+          },
+          {
+            "count": "4",
+            "item": "1992-01-01"
+          },
+          {
+            "count": "4",
+            "item": "1973-01-01"
+          },
+          {
+            "count": "3",
+            "item": "1923-01-01"
+          },
+          {
+            "count": "3",
+            "item": "1986-01-01"
+          },
+          {
+            "count": "3",
+            "item": "1916-01-01"
+          },
+          {
+            "count": "3",
+            "item": "1967-01-01"
+          },
+          {
+            "count": "3",
+            "item": "1921-01-01"
+          },
+          {
+            "count": "3",
+            "item": "1978-01-01"
+          },
+          {
+            "count": "3",
+            "item": "1934-01-01"
+          },
+          {
+            "count": "3",
+            "item": "1896-01-01"
+          },
+          {
+            "count": "3",
+            "item": "1937-01-01"
+          },
+          {
+            "count": "3",
+            "item": "1959-01-01"
+          },
+          {
+            "count": "3",
+            "item": "1898-01-01"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Date or approximate date monument was cast, if known.",
+      "fieldName": "cast",
+      "format": {},
+      "id": 648698707,
+      "name": "cast",
+      "position": 13,
+      "renderTypeName": "text",
+      "tableColumnId": 38379428,
+      "width": 148
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Zalcolora tree, marker set in ground",
+        "non_null": "837",
+        "null": "2",
+        "smallest": "1/4 round bench, exedra",
+        "top": [
+          {
+            "count": "22",
+            "item": "Plaque"
+          },
+          {
+            "count": "19",
+            "item": "Tablet"
+          },
+          {
+            "count": "16",
+            "item": "Plaque on plinth"
+          },
+          {
+            "count": "14",
+            "item": "Tablet on plinth"
+          },
+          {
+            "count": "9",
+            "item": "8 sculptured eagles"
+          },
+          {
+            "count": "9",
+            "item": "Plaque on boulder"
+          },
+          {
+            "count": "8",
+            "item": "Bust on pedestal"
+          },
+          {
+            "count": "8",
+            "item": "Tablet on boulder"
+          },
+          {
+            "count": "7",
+            "item": "Tablet on wall"
+          },
+          {
+            "count": "6",
+            "item": "Stele"
+          },
+          {
+            "count": "6",
+            "item": "Plaque on exterior wall"
+          },
+          {
+            "count": "5",
+            "item": "Plaque on wall"
+          },
+          {
+            "count": "5",
+            "item": "Portrait statue on pedestal"
+          },
+          {
+            "count": "5",
+            "item": "Tablet on natural boulder"
+          },
+          {
+            "count": "4",
+            "item": "Portrait bust on pedestal"
+          },
+          {
+            "count": "4",
+            "item": "Marker"
+          },
+          {
+            "count": "4",
+            "item": "Two plaques"
+          },
+          {
+            "count": "4",
+            "item": "Tablet on stele"
+          },
+          {
+            "count": "4",
+            "item": "Tablets (4) on plinths"
+          },
+          {
+            "count": "3",
+            "item": "Inscribed granite marker"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Physical description only, does not include materials, dimensions, condition, or inscriptions. Example: \"group of one female and two male figures (heroic scale) on pedestal\".",
+      "fieldName": "descrip",
+      "format": {},
+      "id": 648698708,
+      "name": "descrip",
+      "position": 14,
+      "renderTypeName": "text",
+      "tableColumnId": 38379429,
+      "width": 590
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "West plaque: H: 21 3/4\" W: 17 1/2\"; East plaque: H: 22\" W: 17 1/2\"",
+        "non_null": "723",
+        "null": "116",
+        "smallest": "11 1/3\"h x 21 \u00bd\"w x 5/8\"d",
+        "top": [
+          {
+            "count": "22",
+            "item": "NULL"
+          },
+          {
+            "count": "9",
+            "item": "H: 4'10\" W: 5'2\" D: 2'1\""
+          },
+          {
+            "count": "7",
+            "item": "see memo"
+          },
+          {
+            "count": "4",
+            "item": "H: 25\" W: 42\""
+          },
+          {
+            "count": "4",
+            "item": "H: 16 \u00bd\" W: 18\""
+          },
+          {
+            "count": "3",
+            "item": "H: 5'10\" W: 2' D: 2'"
+          },
+          {
+            "count": "3",
+            "item": "H: 11\" W: 1'4\""
+          },
+          {
+            "count": "2",
+            "item": "H: 20\";  Overall circumference 38\";  Interior depth 8\" Plaque: 14\" x 10\""
+          },
+          {
+            "count": "2",
+            "item": "H: 1'1\" W: 1'4 \u00bd\""
+          },
+          {
+            "count": "2",
+            "item": "H: 6'6\""
+          },
+          {
+            "count": "2",
+            "item": "H: 1'6\" W: 2'"
+          },
+          {
+            "count": "2",
+            "item": "H: 6'1 \u00bd\" Diameter: 8'"
+          },
+          {
+            "count": "2",
+            "item": "plaque l 10\u00bd\" x w 7\u00bd\"; base  l 1'3 5/8\" x w 1'2\u00bd\" ; frame l 1'4 3/8\" x w 1'3\u00bc\""
+          },
+          {
+            "count": "2",
+            "item": "Sculpture: H: 7'2\" W: 2'10\" D: 3'9\"; Base: H: 4'2\" W: 3'4\" D: 4'5\" Overall: H: 11'4\" W: 3'4\" D: 4'5\"; Plaque H: 6\"  W: 11\""
+          },
+          {
+            "count": "2",
+            "item": "H: 12\" W: 18\""
+          },
+          {
+            "count": "2",
+            "item": "H: 12\" W: 20\" D: \u00bd\""
+          },
+          {
+            "count": "2",
+            "item": "H: 14\" W: 20\""
+          },
+          {
+            "count": "2",
+            "item": "Cabinet: 96\"L x 13.3\"W x 90\"H; Artwork: 94\"W x 2\"D x 71\"H"
+          },
+          {
+            "count": "2",
+            "item": "Total dimensions H: 12'6\" W: 6' D: 6'"
+          },
+          {
+            "count": "2",
+            "item": "Figure H: 7\"; Pedestal H: 8' W: 8' D: 8'"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Dimensions of monument",
+      "fieldName": "dimen",
+      "format": {},
+      "id": 648698709,
+      "name": "dimen",
+      "position": 15,
+      "renderTypeName": "text",
+      "tableColumnId": 38379430,
+      "width": 557
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Works Progress Administration (WPA)",
+        "non_null": "208",
+        "null": "631",
+        "smallest": "34th Street Partnership",
+        "top": [
+          {
+            "count": "59",
+            "item": "CPC"
+          },
+          {
+            "count": "44",
+            "item": "NULL"
+          },
+          {
+            "count": "18",
+            "item": "MAS"
+          },
+          {
+            "count": "7",
+            "item": "CPF Endowment"
+          },
+          {
+            "count": "5",
+            "item": "T&A"
+          },
+          {
+            "count": "3",
+            "item": "BPRC"
+          },
+          {
+            "count": "3",
+            "item": "Percent For Art"
+          },
+          {
+            "count": "2",
+            "item": "CMCP"
+          },
+          {
+            "count": "2",
+            "item": "Bryant Park"
+          },
+          {
+            "count": "2",
+            "item": "Schwartz"
+          },
+          {
+            "count": "2",
+            "item": "Richard J. Schwartz"
+          },
+          {
+            "count": "2",
+            "item": "RISF"
+          },
+          {
+            "count": "2",
+            "item": "Percent for Art"
+          },
+          {
+            "count": "2",
+            "item": "Delacorte CPC"
+          },
+          {
+            "count": "1",
+            "item": "City Designed Capital Project"
+          },
+          {
+            "count": "1",
+            "item": "Chinese Consolidated Benevolent Association"
+          },
+          {
+            "count": "1",
+            "item": "Cherokee Sculpture Plaza Trust & Agency (est. by John Jay Park Association)"
+          },
+          {
+            "count": "1",
+            "item": "$7,000.00 plus interest on bonds"
+          },
+          {
+            "count": "1",
+            "item": "Central Queens Allied Civic Council, Inc."
+          },
+          {
+            "count": "1",
+            "item": "CPC/SF"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Fiscal sponsor who holds endowment fund (if monument was sponsored and the sponsor is known)",
+      "fieldName": "sponsor",
+      "format": {},
+      "id": 648698710,
+      "name": "sponsor",
+      "position": 16,
+      "renderTypeName": "text",
+      "tableColumnId": 38379431,
+      "width": 184
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "WWI--pink granite, WWII--pink granite, Korean War--pink granite, Vietnam War--gray granite, Persian Gulf War--black granite",
+        "non_null": "833",
+        "null": "6",
+        "smallest": "145,000 Italian glass and ceramic tiles set into concrete",
+        "top": [
+          {
+            "count": "149",
+            "item": "Bronze"
+          },
+          {
+            "count": "51",
+            "item": "Bronze, granite"
+          },
+          {
+            "count": "48",
+            "item": "Granite"
+          },
+          {
+            "count": "12",
+            "item": "Bronze, Barre granite"
+          },
+          {
+            "count": "11",
+            "item": "Granite, bronze"
+          },
+          {
+            "count": "9",
+            "item": "Bronze, natural boulder"
+          },
+          {
+            "count": "8",
+            "item": "Bronze, Deer Isle granite"
+          },
+          {
+            "count": "8",
+            "item": "Bronze, concrete"
+          },
+          {
+            "count": "8",
+            "item": "Deer Isle granite"
+          },
+          {
+            "count": "8",
+            "item": "Barre granite"
+          },
+          {
+            "count": "7",
+            "item": "bronze"
+          },
+          {
+            "count": "7",
+            "item": "Bronze, cast stone"
+          },
+          {
+            "count": "6",
+            "item": "granite"
+          },
+          {
+            "count": "5",
+            "item": "Aluminum"
+          },
+          {
+            "count": "5",
+            "item": "Bronze, Quincy granite"
+          },
+          {
+            "count": "5",
+            "item": "Bronze, Quincy granite (polished)"
+          },
+          {
+            "count": "5",
+            "item": "Bronze, Stony Creek granite"
+          },
+          {
+            "count": "4",
+            "item": "Marble"
+          },
+          {
+            "count": "4",
+            "item": "Granite and bronze"
+          },
+          {
+            "count": "4",
+            "item": "Stainless steel, granite"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Material composition of monument",
+      "fieldName": "materials",
+      "format": {},
+      "id": 648698711,
+      "name": "materials",
+      "position": 17,
+      "renderTypeName": "text",
+      "tableColumnId": 38379432,
+      "width": 452
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "West Point Foundry",
+        "non_null": "244",
+        "null": "595",
+        "smallest": "Adolphe Gruet",
+        "top": [
+          {
+            "count": "41",
+            "item": "NULL"
+          },
+          {
+            "count": "10",
+            "item": "Modern Art Foundry"
+          },
+          {
+            "count": "8",
+            "item": "U.S. Bronze Sign Company, NY"
+          },
+          {
+            "count": "6",
+            "item": "Roman Bronze Works"
+          },
+          {
+            "count": "3",
+            "item": "Modern Art Foundry, Inc."
+          },
+          {
+            "count": "3",
+            "item": "Soapstone Studios, Brooklyn, NY"
+          },
+          {
+            "count": "3",
+            "item": "LeBlanc Barbedienne"
+          },
+          {
+            "count": "3",
+            "item": "Roman Bronze Works, New York"
+          },
+          {
+            "count": "3",
+            "item": "Tiffany Studios"
+          },
+          {
+            "count": "2",
+            "item": "Paul E. Cabaret & Co."
+          },
+          {
+            "count": "2",
+            "item": "American Art Foundry, New York"
+          },
+          {
+            "count": "2",
+            "item": "Johnson Atelier, Mercerville, NJ"
+          },
+          {
+            "count": "2",
+            "item": "Modern Art Foundry (restoration)"
+          },
+          {
+            "count": "2",
+            "item": "Henry Bonnard Bronze Company"
+          },
+          {
+            "count": "2",
+            "item": "Henry-Bonnard Bronze Company, New York"
+          },
+          {
+            "count": "2",
+            "item": "Gorham Co."
+          },
+          {
+            "count": "2",
+            "item": "Federicao Masriera, Fundador, Barcelona"
+          },
+          {
+            "count": "2",
+            "item": "Gorham Company"
+          },
+          {
+            "count": "2",
+            "item": "Bureau Brothers, Philadelphia"
+          },
+          {
+            "count": "2",
+            "item": "American Art Foundry"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Foundry where monument was cast (if it was cast in a foundry and that foundry is known)",
+      "fieldName": "foundry",
+      "format": {},
+      "id": 648698712,
+      "name": "foundry",
+      "position": 18,
+      "renderTypeName": "text",
+      "tableColumnId": 38379433,
+      "width": 184
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Wausau Tiles",
+        "non_null": "176",
+        "null": "663",
+        "smallest": "Alexander Ettl (original eagle); Alex J. Ettl (first replacement eagle)",
+        "top": [
+          {
+            "count": "41",
+            "item": "NULL"
+          },
+          {
+            "count": "13",
+            "item": "A. Ottavino Corp."
+          },
+          {
+            "count": "4",
+            "item": "New Project, vanessa german studios"
+          },
+          {
+            "count": "3",
+            "item": "Soapstone Studios, Brooklyn, NY"
+          },
+          {
+            "count": "3",
+            "item": "ASI Signs"
+          },
+          {
+            "count": "2",
+            "item": "Modern Art Foundry"
+          },
+          {
+            "count": "2",
+            "item": "Keith Haring (artist)"
+          },
+          {
+            "count": "1",
+            "item": "Broby Granit AB, Sibbhult, Sweden"
+          },
+          {
+            "count": "1",
+            "item": "A. Ottavino"
+          },
+          {
+            "count": "1",
+            "item": "Amuneal Manufacturing"
+          },
+          {
+            "count": "1",
+            "item": "Atta Inc, New Project"
+          },
+          {
+            "count": "1",
+            "item": "Berardi Stone Setting, Inc. 20 Haarlem Ave. White Plains, NY 10603, and Atlas Roll-Off GC, 895 Essex Street Brooklyn, NY 11208"
+          },
+          {
+            "count": "1",
+            "item": "A. Ottavino Granite (letters)"
+          },
+          {
+            "count": "1",
+            "item": "Bronzart Foundry, Inc."
+          },
+          {
+            "count": "1",
+            "item": "Anderson-Friberg Company, P.O. Box 626, Barre, VT 05641"
+          },
+          {
+            "count": "1",
+            "item": "Cityarts Workshop Mosaic Designs"
+          },
+          {
+            "count": "1",
+            "item": "Cheshenko Carving"
+          },
+          {
+            "count": "1",
+            "item": "A. Ottavino Corp. (base)"
+          },
+          {
+            "count": "1",
+            "item": "Coldspring"
+          },
+          {
+            "count": "1",
+            "item": "Casoni & Isola, N.Y."
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Fabricator of monument (if applicable)",
+      "fieldName": "fabricator",
+      "format": {},
+      "id": 648698713,
+      "name": "fabricator",
+      "position": 19,
+      "renderTypeName": "text",
+      "tableColumnId": 38379434,
+      "width": 348
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Wopo Holup",
+        "non_null": "425",
+        "null": "414",
+        "smallest": "Abram Belskie",
+        "top": [
+          {
+            "count": "36",
+            "item": "NULL"
+          },
+          {
+            "count": "9",
+            "item": "Rochette and Parzini"
+          },
+          {
+            "count": "8",
+            "item": "Frederick William MacMonnies"
+          },
+          {
+            "count": "7",
+            "item": "John Quincy Adams Ward"
+          },
+          {
+            "count": "6",
+            "item": "Charles Keck"
+          },
+          {
+            "count": "5",
+            "item": "vanessa german"
+          },
+          {
+            "count": "4",
+            "item": "Georg John Lober"
+          },
+          {
+            "count": "4",
+            "item": "Frederick George Richard Roth"
+          },
+          {
+            "count": "4",
+            "item": "Neil Estern"
+          },
+          {
+            "count": "4",
+            "item": "Adolph Alexander Weinman"
+          },
+          {
+            "count": "4",
+            "item": "Henry Baerer"
+          },
+          {
+            "count": "4",
+            "item": "Pietro Montana"
+          },
+          {
+            "count": "3",
+            "item": "Paul Howard Manship"
+          },
+          {
+            "count": "3",
+            "item": "Albino Manca"
+          },
+          {
+            "count": "3",
+            "item": "Milton Hebald"
+          },
+          {
+            "count": "3",
+            "item": "James Wilson Alexander MacDonald"
+          },
+          {
+            "count": "3",
+            "item": "Joseph P. Pollia"
+          },
+          {
+            "count": "2",
+            "item": "Henry Kirke Brown"
+          },
+          {
+            "count": "2",
+            "item": "William Ordway Partridge"
+          },
+          {
+            "count": "2",
+            "item": "Christophe Fratin"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Sculptor of monument (if applicable)",
+      "fieldName": "sculptor",
+      "format": {},
+      "id": 648698714,
+      "name": "sculptor",
+      "position": 20,
+      "renderTypeName": "text",
+      "tableColumnId": 38379435,
+      "width": 401
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "W.S. Chen (original pedestal); Tieh Chi Ho (renovated pedestal)",
+        "non_null": "275",
+        "null": "564",
+        "smallest": "Abel, Bainson, Butz",
+        "top": [
+          {
+            "count": "40",
+            "item": "NULL"
+          },
+          {
+            "count": "13",
+            "item": "Stanford White"
+          },
+          {
+            "count": "7",
+            "item": "Aymar Embury II"
+          },
+          {
+            "count": "4",
+            "item": "Richard Morris Hunt"
+          },
+          {
+            "count": "4",
+            "item": "Thomas Hastings"
+          },
+          {
+            "count": "4",
+            "item": "Henry Bacon"
+          },
+          {
+            "count": "3",
+            "item": "Miceli Kulik Williams"
+          },
+          {
+            "count": "3",
+            "item": "Harold Van Buren Magonigle"
+          },
+          {
+            "count": "3",
+            "item": "Stamatios P. Lykos, AIA, ASLA"
+          },
+          {
+            "count": "2",
+            "item": "Otto Langman"
+          },
+          {
+            "count": "2",
+            "item": "Mckim Mead and White"
+          },
+          {
+            "count": "2",
+            "item": "Napoleon Le Brun"
+          },
+          {
+            "count": "2",
+            "item": "Henry Deacy"
+          },
+          {
+            "count": "2",
+            "item": "Ann Butter, Levine & Blumberg"
+          },
+          {
+            "count": "2",
+            "item": "Jacob Wrey Mould"
+          },
+          {
+            "count": "2",
+            "item": "George P. Vellonakis"
+          },
+          {
+            "count": "2",
+            "item": "Gargani and Son"
+          },
+          {
+            "count": "2",
+            "item": "Clarke & Rapuano"
+          },
+          {
+            "count": "2",
+            "item": "Castro-Blanco Piscioneri and Associates / Hanrahan and Meyers"
+          },
+          {
+            "count": "2",
+            "item": "Eggers & Higgins"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Architect of monument (if applicable).",
+      "fieldName": "architect",
+      "format": {},
+      "id": 648698715,
+      "name": "architect",
+      "position": 21,
+      "renderTypeName": "text",
+      "tableColumnId": 38379436,
+      "width": 208
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Zion Baptist Church and community",
+        "non_null": "648",
+        "null": "191",
+        "smallest": "1943",
+        "top": [
+          {
+            "count": "23",
+            "item": "NULL"
+          },
+          {
+            "count": "21",
+            "item": "Gift"
+          },
+          {
+            "count": "11",
+            "item": "Public subscription"
+          },
+          {
+            "count": "10",
+            "item": "DPR"
+          },
+          {
+            "count": "9",
+            "item": "Purchase"
+          },
+          {
+            "count": "9",
+            "item": "DCLA Percent for Art"
+          },
+          {
+            "count": "6",
+            "item": "City of Brooklyn"
+          },
+          {
+            "count": "4",
+            "item": "Friends"
+          },
+          {
+            "count": "4",
+            "item": "New York Community Trust"
+          },
+          {
+            "count": "4",
+            "item": "USS Steel Corporation"
+          },
+          {
+            "count": "4",
+            "item": "Percent for Art, Department of Cultural Affairs"
+          },
+          {
+            "count": "4",
+            "item": "City of New York"
+          },
+          {
+            "count": "3",
+            "item": "Percent for Art"
+          },
+          {
+            "count": "3",
+            "item": "Central Park Conservancy"
+          },
+          {
+            "count": "3",
+            "item": "Works Progress Administration"
+          },
+          {
+            "count": "3",
+            "item": "American Legion"
+          },
+          {
+            "count": "2",
+            "item": "Horatio Seymour Tammany Club"
+          },
+          {
+            "count": "2",
+            "item": "Percent for Art, Economic Development Corportation"
+          },
+          {
+            "count": "2",
+            "item": "Jeanne E. Kerbs"
+          },
+          {
+            "count": "2",
+            "item": "Citizens of Brooklyn"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Donor of monument (if applicable). In most cases this entry denotes the group or organization that sponsored the monument at the time of its inception.",
+      "fieldName": "donor",
+      "format": {},
+      "id": 648698716,
+      "name": "donor",
+      "position": 22,
+      "renderTypeName": "text",
+      "tableColumnId": 38379437,
+      "width": 629
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Y",
+        "non_null": "65",
+        "null": "774",
+        "smallest": "M145-106M",
+        "top": [
+          {
+            "count": "47",
+            "item": "NULL"
+          },
+          {
+            "count": "16",
+            "item": "Y"
+          },
+          {
+            "count": "1",
+            "item": "M145-106M"
+          },
+          {
+            "count": "1",
+            "item": "N"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Yes/No field indicating  a maintenance endowment has been established for this monument",
+      "fieldName": "maintain",
+      "format": {},
+      "id": 648698717,
+      "name": "maintain",
+      "position": 23,
+      "renderTypeName": "text",
+      "tableColumnId": 38379438,
+      "width": 196
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Woodstock Construction",
+        "non_null": "79",
+        "null": "760",
+        "smallest": "`",
+        "top": [
+          {
+            "count": "46",
+            "item": "NULL"
+          },
+          {
+            "count": "2",
+            "item": "maintenance endowment to be arranged?"
+          },
+          {
+            "count": "1",
+            "item": "$10,000 contributed by Banco de la Rep\u00fablica Oriental del Uruguay, New York Branch to maintenance endowment with City Parks Foundation"
+          },
+          {
+            "count": "1",
+            "item": "$10,000 endowment by the French Societies in New York"
+          },
+          {
+            "count": "1",
+            "item": "$12,170 maintenance fund donated by the Mildred Andrews Fund"
+          },
+          {
+            "count": "1",
+            "item": "$19,250; Broadway Church of Christ (Manhattan), Plymouth Church of the Pilgrims (Brooklyn), two of Beecher's descendents"
+          },
+          {
+            "count": "1",
+            "item": "\"$250,000 per year for 5 years for operations, repairs and maintenance of City owned public plazas at Linciln Center\" (proposal)"
+          },
+          {
+            "count": "1",
+            "item": "$38,000 contributed by Stuyvesant Park Neighborhood Association Inc. to maintenance endowment with City Parks Foundation; SPNA to add $2,000 annually for six years beginning in 1998"
+          },
+          {
+            "count": "1",
+            "item": "$550,000 maintenance endowment with Municipal Art Society; $10,000 landscape fund with City Parks Foundation"
+          },
+          {
+            "count": "1",
+            "item": "$6,400 contributed by Norwegian war veterans to maintenance endowment with City Parks Foundation"
+          },
+          {
+            "count": "1",
+            "item": "$75,000 maintenance endowment established with City Parks Foundation"
+          },
+          {
+            "count": "1",
+            "item": "agreement with Friends of Cohn Square, and the Cohn family"
+          },
+          {
+            "count": "1",
+            "item": "agreement with The American Museum of Natural History, dated August 18, 2000"
+          },
+          {
+            "count": "1",
+            "item": "Athens Square, Inc., 36-01 35th Avenue, Astoria, NY 11106"
+          },
+          {
+            "count": "1",
+            "item": "CBR Construction Co. (capital project)"
+          },
+          {
+            "count": "1",
+            "item": "Central Park Conservancy"
+          },
+          {
+            "count": "1",
+            "item": "CMCP consulting conservator in design phase; Archatechnology consulting conservator in constrcution phase; Koutsomitis consulting preservation architect in design and construction phases."
+          },
+          {
+            "count": "1",
+            "item": "Conservation Solutions"
+          },
+          {
+            "count": "1",
+            "item": "Draft agreement with Veterans Administration, 99-year revocable loan, 1996; VA reponsible for maintenance"
+          },
+          {
+            "count": "1",
+            "item": "EDC"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "\u00a0Donors who contributed to the maintenance fund",
+      "fieldName": "contractor",
+      "format": {},
+      "id": 648698718,
+      "name": "contractor",
+      "position": 24,
+      "renderTypeName": "text",
+      "tableColumnId": 38379439,
+      "width": 220
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "World's Fair Time Capsule Marker 1965",
+        "non_null": "127",
+        "null": "712",
+        "smallest": "Abingdon Square Flagstaff",
+        "top": [
+          {
+            "count": "45",
+            "item": "NULL"
+          },
+          {
+            "count": "1",
+            "item": "Anne Loftus Playground Plaque"
+          },
+          {
+            "count": "1",
+            "item": "Dr. George A. Hayunga"
+          },
+          {
+            "count": "1",
+            "item": "Bear and Faun Fountain"
+          },
+          {
+            "count": "1",
+            "item": "Bellerose World War II Memorial"
+          },
+          {
+            "count": "1",
+            "item": "Brooklyn Remembers (A Memorial to the Victims of 9/11)"
+          },
+          {
+            "count": "1",
+            "item": "Brownsville Memorial"
+          },
+          {
+            "count": "1",
+            "item": "Canal Waterworks"
+          },
+          {
+            "count": "1",
+            "item": "Captain William C. Dermody"
+          },
+          {
+            "count": "1",
+            "item": "Central Park Cannons"
+          },
+          {
+            "count": "1",
+            "item": "Church Square Monument"
+          },
+          {
+            "count": "1",
+            "item": "Dancing Girls; Fountain of the Three Dancing Maidens"
+          },
+          {
+            "count": "1",
+            "item": "Delacorte Fountain"
+          },
+          {
+            "count": "1",
+            "item": "Design Team Project"
+          },
+          {
+            "count": "1",
+            "item": "Barrett Memorial Fountain"
+          },
+          {
+            "count": "1",
+            "item": "Ederle Amphitheater Reliefs"
+          },
+          {
+            "count": "1",
+            "item": "Flanders Field Memorial; De Witt Clinton Park World War Memorial"
+          },
+          {
+            "count": "1",
+            "item": "General Tadeus Kosciuszko"
+          },
+          {
+            "count": "1",
+            "item": "General William Booth"
+          },
+          {
+            "count": "1",
+            "item": "Angel of the Waters"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Secondary or colloquial name for monument if applicable",
+      "fieldName": "name2",
+      "format": {},
+      "id": 648698719,
+      "name": "Name2",
+      "position": 25,
+      "renderTypeName": "text",
+      "tableColumnId": 38379441,
+      "width": 160
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Rockaway Memorial",
+        "non_null": "48",
+        "null": "791",
+        "smallest": "Ft. Clinton Cannons",
+        "top": [
+          {
+            "count": "46",
+            "item": "NULL"
+          },
+          {
+            "count": "1",
+            "item": "Ft. Clinton Cannons"
+          },
+          {
+            "count": "1",
+            "item": "Rockaway Memorial"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Tertiary or colloquial name for monument if applicable",
+      "fieldName": "name3",
+      "format": {},
+      "id": 648698720,
+      "name": "Name3",
+      "position": 26,
+      "renderTypeName": "text",
+      "tableColumnId": 38379442,
+      "width": 160
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Y",
+        "non_null": "839",
+        "null": "0",
+        "smallest": "N",
+        "top": [
+          {
+            "count": "817",
+            "item": "Y"
+          },
+          {
+            "count": "22",
+            "item": "N"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Indicates whether or not the monument is maintained by parks.  Y - Yes, N - No",
+      "fieldName": "maintainedbyparks",
+      "format": {},
+      "id": 648698721,
+      "name": "MaintainedByParks",
+      "position": 27,
+      "renderTypeName": "text",
+      "tableColumnId": 38379443,
+      "width": 304
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "2021-10-01T00:00:00.000",
+        "non_null": "31",
+        "null": "808",
+        "smallest": "1939-01-01T00:00:00.000",
+        "top": [
+          {
+            "count": "3",
+            "item": "2008-06-01T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "1964-08-01T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "1985-05-17T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "1991-07-11T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "1995-08-15T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2001-10-01T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2002-12-03T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2006-07-28T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2006-09-16T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2007-05-15T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2007-06-20T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2007-10-02T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2007-10-11T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2009-07-01T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2010-05-01T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2010-06-11T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2010-10-25T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2012-06-20T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2014-10-21T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2015-03-13T00:00:00.000"
+          }
+        ]
+      },
+      "dataTypeName": "calendar_date",
+      "description": "Date monument was  installed",
+      "fieldName": "installation",
+      "format": {
+        "align": "left",
+        "view": "date"
+      },
+      "id": 648698722,
+      "name": "Installation",
+      "position": 28,
+      "renderTypeName": "calendar_date",
+      "tableColumnId": 38379444,
+      "width": 244
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "2026-03-19T00:00:00.000",
+        "non_null": "26",
+        "null": "813",
+        "smallest": "1934-10-31T00:00:00.000",
+        "top": [
+          {
+            "count": "4",
+            "item": "2006-11-16T00:00:00.000"
+          },
+          {
+            "count": "2",
+            "item": "2001-11-01T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "1983-10-08T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "1989-12-05T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "1999-07-08T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2001-10-09T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2004-10-01T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2005-07-22T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2007-06-23T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2010-08-24T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2012-06-26T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2012-07-13T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2014-07-08T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2014-10-07T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2017-04-22T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2018-05-15T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2018-09-28T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2021-09-14T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "2021-10-04T00:00:00.000"
+          },
+          {
+            "count": "1",
+            "item": "1934-10-31T00:00:00.000"
+          }
+        ]
+      },
+      "dataTypeName": "calendar_date",
+      "description": "When a monument is moved or undergoes significant restoration often times it is rededicated. This field denotes the full calendar date of rededication.",
+      "fieldName": "rededication",
+      "format": {
+        "align": "left",
+        "view": "date"
+      },
+      "id": 648698723,
+      "name": "Rededication",
+      "position": 29,
+      "renderTypeName": "calendar_date",
+      "tableColumnId": 38379445,
+      "width": 244
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Stone: $500; Flagpole $750-1,000",
+        "non_null": "222",
+        "null": "617",
+        "smallest": "$100",
+        "top": [
+          {
+            "count": "42",
+            "item": "NULL"
+          },
+          {
+            "count": "7",
+            "item": "full commission amount: $787,917"
+          },
+          {
+            "count": "5",
+            "item": "20000.00"
+          },
+          {
+            "count": "5",
+            "item": "$50,000"
+          },
+          {
+            "count": "4",
+            "item": "$100,000"
+          },
+          {
+            "count": "4",
+            "item": "$10,000"
+          },
+          {
+            "count": "4",
+            "item": "50000.00"
+          },
+          {
+            "count": "3",
+            "item": "$15,000"
+          },
+          {
+            "count": "3",
+            "item": "400.00"
+          },
+          {
+            "count": "3",
+            "item": "$3,000"
+          },
+          {
+            "count": "3",
+            "item": "2500.00"
+          },
+          {
+            "count": "3",
+            "item": "6000.00"
+          },
+          {
+            "count": "3",
+            "item": "2000.00"
+          },
+          {
+            "count": "3",
+            "item": "approximately $1,000;"
+          },
+          {
+            "count": "2",
+            "item": "500.00"
+          },
+          {
+            "count": "2",
+            "item": "$5,000"
+          },
+          {
+            "count": "2",
+            "item": "$35,000"
+          },
+          {
+            "count": "2",
+            "item": "$1,200"
+          },
+          {
+            "count": "2",
+            "item": "$2,500"
+          },
+          {
+            "count": "2",
+            "item": "$200,000"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Original cost, if more than one cost the original and replacement cost will be listed (ie. if monument was refabricated).",
+      "fieldName": "cost",
+      "format": {},
+      "id": 648698724,
+      "name": "Cost",
+      "position": 30,
+      "renderTypeName": "text",
+      "tableColumnId": 38379446,
+      "width": 148
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "Writer, Women",
+        "non_null": "631",
+        "null": "208",
+        "smallest": "9/11",
+        "top": [
+          {
+            "count": "57",
+            "item": "World War I, War Memorial"
+          },
+          {
+            "count": "32",
+            "item": "World War II, War Memorial"
+          },
+          {
+            "count": "31",
+            "item": "Revolutionary War, War Memorial"
+          },
+          {
+            "count": "18",
+            "item": "Animal: other"
+          },
+          {
+            "count": "17",
+            "item": "NULL"
+          },
+          {
+            "count": "15",
+            "item": "Politcal Figure"
+          },
+          {
+            "count": "14",
+            "item": "Sculpture"
+          },
+          {
+            "count": "12",
+            "item": "Composer/Musician"
+          },
+          {
+            "count": "11",
+            "item": "War Memorial, World War I"
+          },
+          {
+            "count": "10",
+            "item": "Colonial"
+          },
+          {
+            "count": "10",
+            "item": "Writer"
+          },
+          {
+            "count": "9",
+            "item": "Public Servant, Politcal Figure"
+          },
+          {
+            "count": "9",
+            "item": "Vietnam War, War Memorial"
+          },
+          {
+            "count": "9",
+            "item": "Civil War, War Memorial"
+          },
+          {
+            "count": "8",
+            "item": "Public Servant"
+          },
+          {
+            "count": "8",
+            "item": "Civic Leader"
+          },
+          {
+            "count": "8",
+            "item": "Abstract"
+          },
+          {
+            "count": "7",
+            "item": "Explorer"
+          },
+          {
+            "count": "7",
+            "item": "War Memorial, World War II"
+          },
+          {
+            "count": "7",
+            "item": "Scientist/Inventor"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Concatenation of all subject categories monument fits in. Used to sort monuments on Parks website.",
+      "fieldName": "categories",
+      "format": {},
+      "id": 648698725,
+      "name": "Categories",
+      "position": 31,
+      "renderTypeName": "text",
+      "tableColumnId": 38379447,
+      "width": 428
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "W.T. STEAD / 1849 --- 1912 / THIS TRIBUTE TO THE MEMORY OF A / JOURNALIST OF WORLDWIDE RENOWN IS / ERECTED BY AMERICAN FRIENDS AND / ADMIRERS. HE MET DEATH ABOARD THE / TITANIC APRIL 15 1912 AND IS NUMBERED / AMONGST THOSE WHO DYING NOBLY / ENABLED OTHERS TO LIVE. / FINIS CORONAT OPUS. / FORTITUDE ---- SYMPATHY /",
+        "non_null": "676",
+        "null": "163",
+        "smallest": "1&2) Pedestal, each side: \"THE DISCUS THROWER\"\n\n3) Pedestal rear, plaque: \"PRESENTED BY / MR. AND MRS. ERY KEHAYA / MCMXXVI\"",
+        "top": [
+          {
+            "count": "20",
+            "item": "NULL"
+          },
+          {
+            "count": "4",
+            "item": "UNISPHERE / DEDICATED TO MAN'S ASPIRATIONS TOWARD PEACE THROUGH MUTUAL UNDERSTANDING AND SYMBOLIZING HIS ACHIEVEMENTS IN AN EXPANDING UNIVERSE / BUILT AND PRESENTED BY / UNITED STATES STEEL CORPORATION / TO THE 1964-65 NEW YORK WORLD'S FAIR, APRIL 22, 1964 / MADE OF STAINLESS STEEL, THE UNISPHERE IS 140' HIGH, 120' IN DIAMETER AND WEIGHS 700,00 POUNDS /"
+          },
+          {
+            "count": "3",
+            "item": "Right plaque: WIEN WALK / \"TIME DECLARES THEIR GOOD... / AND PROVES THEIR IMMORTALITY.\" / HUGH ROBERT ORR / \n\nLeft plaque: WIEN WALK / LAWRENCE A. WIEN / 1905-1988 /"
+          },
+          {
+            "count": "2",
+            "item": "IN LOVING MEMORY / LIAM O'BRIEN / 3 - 16 - 92 / DEDICATED BY YOUR LONG LIFE COMPANION / MARIE McQUAID / WILL NEVER BE FORGOTTEN"
+          },
+          {
+            "count": "2",
+            "item": "DEDICATED BY FRANK JACOBS / IN MEMORY OF / CORPORAL SAM ABRAMS U.S.M.C. / KILLED IN ACTION AT OKINAWA, MAY 4, 1945."
+          },
+          {
+            "count": "2",
+            "item": "VAN CORTLANDT HOUSE / HAS BEEN DESIGNATED A / REGISTERED NATIONAL / HISTORIC LANDMARK / UNDER THE PROVISIONS OF THE / HISTORIC SITES ACT OF AUGUST 21, 1935 / THIS SITE POSSESSES EXCEPTIONAL VALUE / IN COMMEMORATING OR ILLUSTRATING / THE HISTORY OF THE UNITED STATES / U.S. DEPARTMENT OF THE INTERIOR / NATIONAL PARK SERVICE / 1968 /"
+          },
+          {
+            "count": "2",
+            "item": "PRESENTED BY THE CITIZENS OF NEW YORK /  IN COMMEMORATION OF THE /  FOUR HUNDREDTH ANNIVERSARY /  OF THE /  DISCOVERY OF THE NEW WORLD / OCTOBER 1492"
+          },
+          {
+            "count": "2",
+            "item": "PRESENTED BY /  G. W. BURNHAM / MDCCCLXIII"
+          },
+          {
+            "count": "2",
+            "item": "1&2) Pedestal, each side: \"THE DISCUS THROWER\"\n\n3) Pedestal rear, plaque: \"PRESENTED BY / MR. AND MRS. ERY KEHAYA / MCMXXVI\""
+          },
+          {
+            "count": "2",
+            "item": "\"A BIRD NAMED GOLDILOCKS\" / ANN MARIE MCDONNELL / 1995 / RECIPIENT OF THE 1994 / PUBLIC ART WORKS AWARD / SPONSORED BY / THE COUNCIL ON THE ARTS AND HUMANITIES / FOR STATEN ISLAND AND / THE NEW YORK CITY DEPARTMENT OF PARKS /"
+          },
+          {
+            "count": "1",
+            "item": "THE WATERING PLACE / NEAR THIS SPOT EARLY / COLONIAL NAVIGATORS / REPLENISHED THEIR SHIPS' / SUPPLY OF WATER FROM / A SPRING WELL KNOWN / TO THOSE ANCHORING / INSIDE THE NARROWS / BEFORE THE YEAR 1623. / THE RICHMOND COUNTY CHAPTER, / DAUGHTERS OF / THE AMERICAN REVOLUTION, / PLACE THIS TABLET TO MARK / THE EARLIEST HISTORICAL SPOT / ON STATEN ISLAND. / 1925 /"
+          },
+          {
+            "count": "1",
+            "item": "JOHN GOLDEN / PARK / (MASKS OF COMEDY AND TRAGEDY) / NAMED IN HONOR OF / JOHN GOLDEN / WHO RESIDED ON THIS PROPERTY / FOR MANY YEARS AND / BEQUEATHED IT TO THE / CITY OF NEW YORK / FOR THE USE AND ENJOYMENT / BY YOUNG PEOPLE OF / ALL RACES AND CREEDS / 1955 /"
+          },
+          {
+            "count": "1",
+            "item": "\"I AM INDEED A DIRT MOVER AND A PARK MAN, A BROTHER TO / DRAGONS,\nA COMPANION TO OWLS, AND AN HONORARY ENGINEER / BY PREDILECTION,\nTRAINING AND PREFERENCE.\"/"
+          },
+          {
+            "count": "1",
+            "item": "MEMORY OF THE LOST BATTALION / BUILT A. D! 1938 / BY WORK PROJECTS ADMIN. / GEORGE U. HARVEY / BORO PRESIDENT OF QUEENS /"
+          },
+          {
+            "count": "1",
+            "item": "FOR GOD AND COUNTRY/ EGBERT SQUARE/ NAMED IN HONOR OF/ ARTHUR STANLEY EGBERT/ SEA 2C USNRF/ WHO DIED IN THE SINKING OF THE/ USS PRESIDENT LINCOLN, ON MAY 31, 1918/ AND DEDICATED TO THE MEN AND WOMEN/ OF PORT RICHMOND AND GRANITEVILLE/ WHO DEVOTEDLY SERVED THEIR COUNTRY / IN THE WORLD WAR 1917-1918 / ERECTED BY / ARTHUR S. EGBERT POST NO 95 / THE AMERICAN LEGION"
+          },
+          {
+            "count": "1",
+            "item": "Remonstrance\nof the inhabitants of the town of Flushing\nto Governor Stuyvesant December 27, 1657\n\nRight Honorable,\n\nYou have been pleased to send unto us a certain prohibition or command that we should not receive or entertain any of those people called Quakers because they are supposed to be, by some, seducers of the people. For our part we cannot condemn them in this case, neither can we stretch out our hands against them, for out of Christ God is a consuming fire, and it is a fearful thing to fall into the hands of the living God.\n\nWee desire therefore in this case not to judge least we be judged, neither to condemn least we be condemned, but rather let every man stand or fall to his own Master. Wee are bounde by the law to do good unto all men, especially to those of the household of faith. And though for the present we seem to be unsensible for the law and the Law giver, yet when death and the Law assault us, if wee have our advocate to seeke, who shall plead for us in this case of conscience betwixt God and our own souls; the powers of this world can neither attach us, neither excuse us, for if God justifye who can condemn and if God condemn there is none can justifye.\n\nAnd for those jealousies and suspicions which some have of them, that they are destructive unto Magistracy and Ministerye, that cannot bee, for the Magistrate hath his sword in his hand and the Minister hath the sword in his hand, as witnesse those two great examples, which all Magistrates and Ministers are to follow, Moses and Christ, whom God raised up maintained and defended against all enemies both of flesh and spirit; and therefore that of God will stand, and that which is of man will come to nothing. And as the Lord hath taught Moses or the civil power to give an outward liberty in the state, by the law written in his heart designed for the good of all, and can truly judge who is good, who is evil, who is true and who is false, and can pass definitive sentence of life or death against that man which arises up against the fundamental law of the States General; soe he hath made his ministers a savor of life unto life and a savor of death unto death.\n\nThe law of love, peace and liberty in the states extending to Jews, Turks and Egyptians, as they are considered sons of Adam, which is the glory of the outward state of Holland, soe love, peace and liberty, extending to all in Christ Jesus, condemns hatred, war and bondage. And because our Saviour sayeth it is impossible but that offences will come, but woe unto him by whom they cometh, our desire is not to offend one of his little ones, in whatsoever form, name or title hee appears in, whether Presbyterian, Independent, Baptist or Quaker, but shall be glad to see anything of God in any of them, desiring to doe unto all men as we desire all men should doe unto us, which is the true law both of Church and State; for our Saviour sayeth this is the law and the prophets.\n\nTherefore if any of these said persons come in love unto us, we cannot in conscience lay violent hands upon them, but give them free egresse and regresse unto our Town, and houses, as God shall persuade our consciences, for we are bounde by the law of God and man to doe good unto all men and evil to noe man. And this is according to the patent and charter of our Towne, given unto us in the name of the States General, which we are not willing to infringe, and violate, but shall houlde to our patent and shall remaine, your humble subjects, the inhabitants of Vlishing.\n\nWritten this 27th of December in the year 1657, by mee.\n\nEdward Hart, Clericus\n\nTobias Feake \nThe marke of William Noble \nWilliam Thorne, Seignior \nThe marke of William Thorne, Jr. \nEdward Tarne \nJohn Store \nNathaniel Hefferd \nBenjamin Hubbard \nThe marke of William Pidgion \nThe marke of George Clere \nElias Doughtie \nAntonie Feild \nRichard Stocton \nEdward Griffine \nJohn Townesend \nNathaniell Tue\nNicholas Blackford\nThe marke of Micah Tue\nThe marke of Philip Ud\nRobert Field, senior\nRobert Field, junior\nNich Colas Parsell\nMichael Milner\nHenry Townsend\nGeorge Wright\nJohn Foard\nHenry Semtell\nEdward Hart\nJohn Mastine\nEdward Farrington"
+          },
+          {
+            "count": "1",
+            "item": "HOMENAJE AL BICENTENARIO DEL NACIMIENTO DEL LIBERADOR DE / ARGENTINE, CHILE Y PERU.  GENERAL DON JOSE DE SAN MARTIN. / CONSULADO GENERAL ARGENTINO. / MISSION ARGENTINA ANTE NACIONES UNIDAS COMMUNIDAD / 25 DE FEBRERO DE 1978. /"
+          },
+          {
+            "count": "1",
+            "item": "ERECTED / IN MEMORY OF / JOSEPH H. LYONS / BORN NOV. 13, 1891 DIED\nDEC. 12, 1934\n\nA GALLANT SOLDIER / IN THE WORLD WAR / 1917-1918/\n\nA CIVIC MINDED CITIZEN / BELOVED BY ALL WHO KNEW HIM / PRO PATRIA/\nDEDICATED BY / JAMES S. SLOSSON POST / AMERICAN LEGION / MAY 28,\n1938/"
+          },
+          {
+            "count": "1",
+            "item": "FORT TRYON PARK / IN RECOGNITION OF / THE GENEROUS SUPPORT / DAVID ROCKEFELLER HAS / GIVEN TO THE FORT / TRYON PARK TRUST ON / THE OCCASION OF THE / PARK'S 75TH ANNIVERSARY / THIS SITE IS HEREBY DEDICATED AS THE / DAVID ROCKEFELLER / LINDEN TERRACE / JUNE 15, 2010 /"
+          },
+          {
+            "count": "1",
+            "item": "MEMORIAL KNOLL / TO THOSE WHO GAVE THEIR / LIVES FOR THEIR COUNTRY/\nIN THE WORLD WAR / ERECTED / 1921/"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Inscription on monument (if applicable)",
+      "fieldName": "inscribed",
+      "format": {},
+      "id": 648698726,
+      "name": "inscribed",
+      "position": 32,
+      "renderTypeName": "text",
+      "tableColumnId": 38379448,
+      "width": 987
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "XZ363-MNM-0001",
+        "non_null": "834",
+        "null": "5",
+        "smallest": "B003-MNM-0001",
+        "top": [
+          {
+            "count": "47",
+            "item": "NULL"
+          },
+          {
+            "count": "1",
+            "item": "M062-MNM-0002"
+          },
+          {
+            "count": "1",
+            "item": "R011-MNM-0002"
+          },
+          {
+            "count": "1",
+            "item": "M007-MNM-0004"
+          },
+          {
+            "count": "1",
+            "item": "Q047-MNM-0001"
+          },
+          {
+            "count": "1",
+            "item": "R046-MNM-0002"
+          },
+          {
+            "count": "1",
+            "item": "B250-MNM-0005"
+          },
+          {
+            "count": "1",
+            "item": "M098-MNM-0007"
+          },
+          {
+            "count": "1",
+            "item": "B073-MNM-0038"
+          },
+          {
+            "count": "1",
+            "item": "Q099-MNM-0014"
+          },
+          {
+            "count": "1",
+            "item": "Q065-MNM-0001"
+          },
+          {
+            "count": "1",
+            "item": "M010-MNM-0012"
+          },
+          {
+            "count": "1",
+            "item": "M088-MNM-0006"
+          },
+          {
+            "count": "1",
+            "item": "R028-MNM-0001"
+          },
+          {
+            "count": "1",
+            "item": "M071-MNM-0014"
+          },
+          {
+            "count": "1",
+            "item": "B223D01-MNM-0002"
+          },
+          {
+            "count": "1",
+            "item": "M072-MNM-0004"
+          },
+          {
+            "count": "1",
+            "item": "B073-MNM-0008"
+          },
+          {
+            "count": "1",
+            "item": "X039-MNM-0012"
+          },
+          {
+            "count": "1",
+            "item": "M010-MNM-0093"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "The unique identifier for monuments used in Parks' AMPS asset management system",
+      "fieldName": "system",
+      "format": {},
+      "id": 648698729,
+      "name": "system",
+      "position": 33,
+      "renderTypeName": "text",
+      "tableColumnId": 172842439
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "largest": "NULL",
+        "non_null": "839",
+        "null": "0",
+        "smallest": "Active",
+        "top": [
+          {
+            "count": "792",
+            "item": "Active"
+          },
+          {
+            "count": "47",
+            "item": "NULL"
+          }
+        ]
+      },
+      "dataTypeName": "text",
+      "description": "Indicates whether the status of a monument is active or unknown (null).",
+      "fieldName": "featurestatus",
+      "format": {},
+      "id": 648698730,
+      "name": "featurestatus",
+      "position": 34,
+      "renderTypeName": "text",
+      "tableColumnId": 172842438
+    },
+    {
+      "cachedContents": {
+        "cardinality": "839",
+        "count": "839",
+        "non_null": "792",
+        "null": "47",
+        "top": [
+          {
+            "count": "2",
+            "item": {
+              "coordinates": [
+                -73.97253166734153,
+                40.77243500086169
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.80549198280825,
+                40.7212549052492
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.99993804873068,
+                40.715760866659366
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -74.25349091645953,
+                40.50303800034879
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -74.00525457880366,
+                40.73603553487394
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.9663002500612,
+                40.77450333472206
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.97647668727451,
+                40.77373853324006
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.97101658331466,
+                40.77191375081808
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.96964310026458,
+                40.6099465881831
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.8095950179497,
+                40.7640931548564
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.98874099897132,
+                40.74204991819915
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.89844173537413,
+                40.81526455375146
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.80604175012083,
+                40.7469761677009
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.97663970487419,
+                40.76603779112666
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.88107700602359,
+                40.87109512982777
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.82113494249187,
+                40.72588226098264
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.98482816663994,
+                40.7718190015182
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.85808494873395,
+                40.81347301734533
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.8188196271945,
+                40.61047303736524
+              ],
+              "type": "Point"
+            }
+          },
+          {
+            "count": "1",
+            "item": {
+              "coordinates": [
+                -73.974127770893,
+                40.768154264920746
+              ],
+              "type": "Point"
+            }
+          }
+        ]
+      },
+      "dataTypeName": "point",
+      "description": "This field, automatically generated by GIS, describes the geometry type, line, of each natural area site.",
+      "fieldName": "shape",
+      "format": {},
+      "id": 648698731,
+      "name": "shape",
+      "position": 35,
+      "renderTypeName": "point",
+      "tableColumnId": 172842437
+    },
+    {
+      "computationStrategy": {
+        "parameters": {
+          "primary_key": "_feature_id",
+          "region": "_f5dn-yrer"
+        },
+        "source_columns": [
+          "shape"
+        ],
+        "type": "georegion_match_on_point"
+      },
+      "dataTypeName": "number",
+      "description": "This column was automatically created in order to record in what polygon from the dataset 'Community Districts' (f5dn-yrer) the point in column 'shape' is located.  This enables the creation of region maps (choropleths) in the visualization canvas and data lens.",
+      "fieldName": ":@computed_region_f5dn_yrer",
+      "format": {},
+      "id": 648698732,
+      "name": "Community Districts",
+      "position": 38,
+      "renderTypeName": "number",
+      "tableColumnId": 172842440
+    },
+    {
+      "computationStrategy": {
+        "parameters": {
+          "primary_key": "_feature_id",
+          "region": "_yeji-bk3q"
+        },
+        "source_columns": [
+          "shape"
+        ],
+        "type": "georegion_match_on_point"
+      },
+      "dataTypeName": "number",
+      "description": "This column was automatically created in order to record in what polygon from the dataset 'Borough Boundaries' (yeji-bk3q) the point in column 'shape' is located.  This enables the creation of region maps (choropleths) in the visualization canvas and data lens.",
+      "fieldName": ":@computed_region_yeji_bk3q",
+      "format": {},
+      "id": 648698733,
+      "name": "Borough Boundaries",
+      "position": 39,
+      "renderTypeName": "number",
+      "tableColumnId": 172842441
+    },
+    {
+      "computationStrategy": {
+        "parameters": {
+          "primary_key": "_feature_id",
+          "region": "_sbqj-enih"
+        },
+        "source_columns": [
+          "shape"
+        ],
+        "type": "georegion_match_on_point"
+      },
+      "dataTypeName": "number",
+      "description": "This column was automatically created in order to record in what polygon from the dataset 'Police Precincts' (sbqj-enih) the point in column 'shape' is located.  This enables the creation of region maps (choropleths) in the visualization canvas and data lens.",
+      "fieldName": ":@computed_region_sbqj_enih",
+      "format": {},
+      "id": 648698734,
+      "name": "Police Precincts",
+      "position": 40,
+      "renderTypeName": "number",
+      "tableColumnId": 172842442
+    },
+    {
+      "computationStrategy": {
+        "parameters": {
+          "primary_key": "_feature_id",
+          "region": "_92fq-4b7q"
+        },
+        "source_columns": [
+          "shape"
+        ],
+        "type": "georegion_match_on_point"
+      },
+      "dataTypeName": "number",
+      "description": "This column was automatically created in order to record in what polygon from the dataset 'City Council Districts' (92fq-4b7q) the point in column 'shape' is located.  This enables the creation of region maps (choropleths) in the visualization canvas and data lens.",
+      "fieldName": ":@computed_region_92fq_4b7q",
+      "format": {},
+      "id": 648698735,
+      "name": "City Council Districts",
+      "position": 41,
+      "renderTypeName": "number",
+      "tableColumnId": 172842443
+    }
+  ],
+  "createdAt": 1473964550,
+  "description": "This data is table of monuments that is maintained by NYC Parks. Prior to being stored electronically the original data was stored on index cards dating back to the 1940s. The database is updated periodically to include new monuments, and information updated for existing monuments. For questions about the dataset please contact Parks\u2019 Art & Antiquities division at (212) 360-8143.\r\n\r\nFor the data dictionary, please follow <a href=\"https://docs.google.com/spreadsheets/d/1YPLkiqZnifXhp6lZftSHTpGYSJ5NkIl-nGfwJAdD3P0/edit?usp=sharing\"> this link</a>.",
+  "diciBackend": false,
+  "displayType": "table",
+  "downloadCount": 33162,
+  "flags": [
+    "default",
+    "ownerMayBeContacted",
+    "restorable",
+    "restorePossibleForType"
+  ],
+  "grants": [
+    {
+      "flags": [
+        "public"
+      ],
+      "inherited": false,
+      "type": "viewer"
+    }
+  ],
+  "hideFromCatalog": false,
+  "hideFromDataJson": false,
+  "id": "6rrm-vxj9",
+  "locked": false,
+  "metadata": {
+    "availableDisplayTypes": [
+      "table",
+      "fatrow",
+      "page"
+    ],
+    "custom_fields": {
+      "Dataset Information": {
+        "Agency": "Department of Parks and Recreation (DPR)"
+      },
+      "Update": {
+        "Automation": "Yes",
+        "Date Made Public": "9/15/2016",
+        "Update Frequency": "Monthly"
+      }
+    },
+    "rdfClass": "",
+    "rdfSubject": "0",
+    "renderTypeConfig": {
+      "visible": {
+        "table": true
+      }
+    },
+    "rowLabel": "Monument"
+  },
+  "name": "NYC Parks Monuments",
+  "newBackend": true,
+  "numberOfComments": 0,
+  "oid": 42661067,
+  "owner": {
+    "displayName": "NYC Parks Open Data Team",
+    "flags": [
+      "acceptedEula",
+      "mayBeStoriesCoOwner"
+    ],
+    "id": "yrqv-pmyz",
+    "screenName": "NYC Parks Open Data Team",
+    "type": "interactive"
+  },
+  "provenance": "official",
+  "publicationAppendEnabled": true,
+  "publicationDate": 1791910707,
+  "publicationGroup": 13090675,
+  "publicationStage": "published",
+  "query": {},
+  "rights": [
+    "read"
+  ],
+  "rowClass": "",
+  "rowsUpdatedAt": 1791922757,
+  "rowsUpdatedBy": "yrqv-pmyz",
+  "tableAuthor": {
+    "displayName": "NYC Parks Open Data Team",
+    "flags": [
+      "acceptedEula",
+      "mayBeStoriesCoOwner"
+    ],
+    "id": "yrqv-pmyz",
+    "screenName": "NYC Parks Open Data Team",
+    "type": "interactive"
+  },
+  "tableId": 20670721,
+  "tags": [
+    "parks",
+    "monuments",
+    "dpr"
+  ],
+  "totalTimesRated": 0,
+  "viewCount": 10442,
+  "viewLastModified": 1791922756,
+  "viewType": "tabular"
+}
