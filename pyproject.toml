@@ -39,9 +39,17 @@ pythonVersion = "3.12"
 typeCheckingMode = "strict"
 venvPath = "."
 venv = ".venv"
+# Listing paths replaces pyright's default of searching src/, so it's listed too.
+extraPaths = ["src", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-# Live tests write to the real portal; they only run when selected with `-m live`.
-addopts = "-ra --strict-markers -m 'not live'"
-markers = ["live: writes to the live portal in test mode; needs HARVESTER_LIVE_TESTS=1"]
+# Shared test helpers (tests/merge_helpers.py) are importable from subfolders too.
+pythonpath = ["tests"]
+# Tests that touch real services only run when selected: `-m live` writes to the portal in
+# test mode; `-m db` uses the database inside rolled-back transactions.
+addopts = "-ra --strict-markers -m 'not live and not db'"
+markers = [
+    "live: writes to the live portal in test mode; needs HARVESTER_LIVE_TESTS=1",
+    "db: uses the real database as the harvester role; needs DATABASE_URL",
+]

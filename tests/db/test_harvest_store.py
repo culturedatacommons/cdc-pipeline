@@ -1,0 +1,119 @@
+"""The store against the real database, as the pipeline's `harvester` role.
+
+    set -a; . ./.env; set +a; uv run pytest -m db
+
+Every test runs inside a transaction that is always rolled back, so nothing is left in
+the database. Slugs are prefixed `zz-test-` all the same, in case a rollback ever fails.
+"""
+
+from __future__ import annotations
+
+import os
+from collections.abc import Iterator
+from datetime import timedelta
+from typing import Any
+
+import psycopg
+import pytest
+from merge_helpers import rec, res
+
+from harvester.merge.plan import build_plan
+from harvester.staleness import next_status
+from harvester.store.harvest import HarvestStore
+
+pytestmark = [
+    pytest.mark.db,
+    pytest.mark.skipif(not os.environ.get("DATABASE_URL"), reason="set DATABASE_URL"),
+]
+
+SLUG = "zz-test-store"
+RUN = "zz-test-run"
+RECORD_ID = "00000000-0000-4000-8000-0000000000aa"
+
+
+@pytest.fixture
+def conn() -> Iterator[psycopg.Connection[Any]]:
+    """A connection as the pipeline's role, inside a transaction that's always rolled back."""
+    with (
+        psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=15) as conn,
+        conn.transaction(force_rollback=True),
+    ):
+        yield conn
+
+
+@pytest.fixture
+def store(conn: psycopg.Connection[Any]) -> HarvestStore:
+    return HarvestStore(conn)
+
+
+def test_binding_round_trip_and_is_permanent(store: HarvestStore) -> None:
+    assert store.binding(SLUG) is None
+    store.bind(SLUG, RECORD_ID, RUN)
+    assert store.binding(SLUG) == RECORD_ID
+    with pytest.raises(psycopg.errors.UniqueViolation):
+        store.bind("zz-test-other", RECORD_ID, RUN)  # one record, two slugs
+
+
+def test_snapshot_round_trip_and_skips_unchanged(store: HarvestStore) -> None:
+    assert store.latest_snapshot(SLUG) is None
+    v1 = rec({"title": "T", "tags": ("a", "b")}, {"k": res("https://x/a.csv", "A")}, {"S": "s"})
+    assert store.advance_snapshot(SLUG, RUN, v1)
+    assert store.latest_snapshot(SLUG) == v1
+    assert not store.advance_snapshot(SLUG, RUN, v1)  # unchanged upstream: no new row
+    v2 = rec({"title": "T2", "tags": ("a", "b")}, {"k": res("https://x/a.csv", "A")}, {"S": "s"})
+    assert store.advance_snapshot(SLUG, RUN, v2)
+    assert store.latest_snapshot(SLUG) == v2
+
+
+def test_decisions_and_open_conflicts(store: HarvestStore) -> None:
+    base = rec({"title": "Upstream"}, {"k": res("u", "Old")})
+    ours = rec({"title": "Curated"}, {"k": res("u", "Old")})
+    theirs = rec({"title": "Upstream, revised"}, {"k": res("u", "New")})
+    plan = build_plan(base=base, ours=ours, theirs=theirs)
+
+    store.record_decisions(SLUG, RUN, plan, dry_run=True)
+    assert store.open_conflicts(SLUG) == []  # dry runs never open conflicts
+
+    rows = store.record_decisions(SLUG, RUN, plan, dry_run=False)
+    assert rows == 1 + 1 + 3  # title, the resource, its three fields
+    [conflict] = store.open_conflicts(SLUG)
+    assert (conflict["field"], conflict["ours"], conflict["theirs"]) == (
+        "title",
+        "Curated",
+        "Upstream, revised",
+    )
+
+    # A later run that converges closes the conflict.
+    settled = build_plan(base=theirs, ours=theirs, theirs=theirs)
+    store.record_decisions(SLUG, RUN, settled, dry_run=False)
+    assert store.open_conflicts(SLUG) == []
+
+
+def test_raw_fetch_records_failures_and_timeouts(
+    store: HarvestStore, conn: psycopg.Connection[Any]
+) -> None:
+    store.record_fetch(SLUG, RUN, http_status=200, duration_ms=120, payload={"id": "abcd-1234"})
+    store.record_fetch(SLUG, RUN, http_status=404, duration_ms=50, payload=None)
+    store.record_fetch(
+        SLUG, RUN, http_status=None, duration_ms=30000, payload=None, error="ReadTimeout"
+    )
+    rows = conn.execute(
+        "select http_status, payload, error from harvest.raw_fetch where slug = %s order by id",
+        (SLUG,),
+    ).fetchall()
+    assert rows == [
+        (200, {"id": "abcd-1234"}, None),
+        (404, None, None),
+        (None, None, "ReadTimeout"),
+    ]
+
+
+def test_source_status_round_trip(store: HarvestStore) -> None:
+    now = store.now()
+    first = next_status(None, 404, now - timedelta(days=15))
+    store.save_source_status(SLUG, first)
+    second = next_status(store.source_status(SLUG), 404, now)
+    store.save_source_status(SLUG, second)
+    saved = store.source_status(SLUG)
+    assert saved == second
+    assert saved is not None and saved.due_for_stale_mark(now)
