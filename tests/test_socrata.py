@@ -1,0 +1,112 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import httpx
+import pytest
+
+from harvester.config import MirrorEntry, SocrataSource, load_config
+from harvester.http import HttpError
+from harvester.sources.socrata import fetch_metadata, map_view, resource_key
+
+REPO = Path(__file__).resolve().parents[1]
+FIXTURES = REPO / "tests" / "fixtures"
+CONFIG = load_config(REPO / "datasets.yml")
+MIRRORS = {
+    e.source.id: e
+    for e in CONFIG.datasets
+    if isinstance(e, MirrorEntry) and isinstance(e.source, SocrataSource)
+}
+SOURCE = SocrataSource(type="socrata", url="https://data.example.org", id="abcd-1234")
+
+
+def drop_none(value: Any) -> Any:
+    """JSON.stringify drops undefined keys; Python keeps None. Compare without them."""
+    if isinstance(value, dict):
+        return {k: drop_none(v) for k, v in value.items() if v is not None}  # type: ignore[misc]
+    if isinstance(value, list):
+        return [drop_none(v) for v in value]  # type: ignore[misc]
+    return value
+
+
+@pytest.mark.parametrize("four_by_four", sorted(MIRRORS))
+def test_mapping_matches_the_old_harvester(four_by_four: str) -> None:
+    golden = json.loads((FIXTURES / "golden" / f"{four_by_four}.json").read_text())
+    view = json.loads((FIXTURES / "socrata" / f"{four_by_four}.json").read_text())
+    entry = MIRRORS[four_by_four]
+    assert isinstance(entry.source, SocrataSource)
+
+    # The deliberate differences, described in the module docstring.
+    expected = {k: v for k, v in golden.items() if k not in {"name", "owner_org", "language"}}
+    expected["extras"] = [e for e in golden["extras"] if e["key"] != "Last Harvested At"]
+
+    assert drop_none(map_view(view, entry.source)) == expected
+    # The name used if the record ever has to be created matches the old one.
+    assert CONFIG.create_name(entry) == golden["name"]
+
+
+def test_attachment_without_asset_id_uses_blob_url_and_filename_fallback() -> None:
+    view = {
+        "id": "abcd-1234",
+        "name": "Dataset",
+        "viewType": "blobby",
+        "metadata": {"attachments": [{"blobId": "b1", "filename": "f.pdf"}]},
+    }
+    package = map_view(view, SOURCE)
+    assert package["resources"] == [
+        {"name": "f.pdf", "url": "https://data.example.org/api/assets/b1?download=true"}
+    ]
+    assert package["notes"] == "no description"
+    assert "tags" not in package
+
+
+def test_empty_attachment_name_is_kept() -> None:
+    view = {
+        "id": "abcd-1234",
+        "metadata": {"attachments": [{"assetId": "a1", "filename": "f.pdf", "name": ""}]},
+    }
+    assert map_view(view, SOURCE)["resources"][0]["name"] == ""
+
+
+def test_resource_key_ignores_the_filename_query() -> None:
+    old = "https://d.org/api/views/abcd-1234/files/a1?filename=Old.xlsx"
+    new = "https://d.org/api/views/abcd-1234/files/a1?filename=New.xlsx"
+    replaced = "https://d.org/api/views/abcd-1234/files/a2?filename=New.xlsx"
+    assert resource_key(old) == resource_key(new)
+    assert resource_key(old) != resource_key(replaced)
+
+
+def transport(responses: list[httpx.Response], seen: list[httpx.Request]) -> httpx.MockTransport:
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return responses.pop(0)
+
+    return httpx.MockTransport(handler)
+
+
+def test_fetch_sends_app_token_and_retries_rate_limits(monkeypatch: pytest.MonkeyPatch) -> None:
+    def no_sleep(_: float) -> None:
+        pass
+
+    monkeypatch.setattr("harvester.http.time.sleep", no_sleep)
+    seen: list[httpx.Request] = []
+    responses = [httpx.Response(429), httpx.Response(200, json={"id": "abcd-1234"})]
+    with httpx.Client(transport=transport(responses, seen)) as client:
+        view = fetch_metadata(client, SOURCE, app_token="token")
+    assert view == {"id": "abcd-1234"}
+    assert len(seen) == 2
+    assert str(seen[0].url) == "https://data.example.org/api/views/abcd-1234.json"
+    assert seen[0].headers["X-App-Token"] == "token"
+
+
+def test_fetch_reports_the_status_of_a_removed_dataset() -> None:
+    seen: list[httpx.Request] = []
+    with (
+        httpx.Client(transport=transport([httpx.Response(404, text="gone")], seen)) as client,
+        pytest.raises(HttpError) as raised,
+    ):
+        fetch_metadata(client, SOURCE)
+    assert raised.value.status == 404
+    assert len(seen) == 1  # a 404 isn't retried
