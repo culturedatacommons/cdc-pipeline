@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.28.1",
+    "psycopg[binary]>=3.3.9",
     "pydantic>=2.14.3",
     "pyyaml>=6.0.3",
 ]
@@ -41,4 +42,6 @@ venv = ".venv"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers"
+# Live tests write to the real portal; they only run when selected with `-m live`.
+addopts = "-ra --strict-markers -m 'not live'"
+markers = ["live: writes to the live portal in test mode; needs HARVESTER_LIVE_TESTS=1"]

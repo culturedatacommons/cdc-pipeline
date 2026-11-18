@@ -1,0 +1,223 @@
+"""PortalJS Cloud target: a CKAN action API.
+
+Two write modes, set by `target.write_mode` in datasets.yml:
+
+- `patch`: `package_patch` with only the changed fields.
+- `update`: read the live record, apply the changed fields, and send the whole record with
+  `package_update`. Same result, but a curator edit saved between the read and the write
+  is overwritten. This is the fallback if PortalJS doesn't support `package_patch`.
+
+The mode is never switched automatically, so a change in how records are written is
+always a reviewed config change.
+
+Test mode exists because PortalJS has no sandbox: tests that write run against the live
+organization. In test mode the connector only creates private records named
+`{org}--zz-test-...`, and refuses to write to or delete any record without that prefix,
+checking the live record's name before every write.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import Any, Literal, cast
+
+import httpx
+
+from harvester.config import Target
+from harvester.http import HttpError, get_json
+from harvester.merge.normalize import NAME_LIST_FIELDS, ResourceKey, keyed_resources
+from harvester.merge.plan import Plan
+
+LAST_UPDATED_EXTRA = "Last Updated From Source"
+# The old harvester's timestamp, removed from records as they're next written.
+RETIRED_EXTRAS = frozenset({"Last Harvested At"})
+TEST_PREFIX = "zz-test-"
+
+
+class PortalError(Exception):
+    def __init__(self, action: str, status: int, error: Any) -> None:
+        super().__init__(f"{action} failed (HTTP {status}): {error}")
+        self.action = action
+        self.status = status
+        self.error = error
+
+
+class ProtectedRecordError(Exception):
+    """A write in test mode that would touch a record outside the test prefix."""
+
+
+@dataclass(frozen=True)
+class Write:
+    action: str
+    payload: Mapping[str, Any]
+    result: Mapping[str, Any] | None  # None in a dry run
+
+
+class PortalJS:
+    def __init__(
+        self,
+        client: httpx.Client,
+        *,
+        url: str,
+        org: str,
+        api_key: str | None,
+        write_mode: Literal["patch", "update"] = "patch",
+        test_mode: bool = False,
+        dry_run: bool = False,
+    ) -> None:
+        self._client = client
+        self._base = f"{url.rstrip('/')}/api/3/action"
+        self._headers = {"Authorization": api_key} if api_key else {}
+        self.org = org
+        self.write_mode = write_mode
+        self.test_mode = test_mode
+        self.dry_run = dry_run
+
+    @classmethod
+    def from_config(
+        cls,
+        client: httpx.Client,
+        target: Target,
+        *,
+        api_key: str | None,
+        test_mode: bool = False,
+        dry_run: bool = False,
+    ) -> PortalJS:
+        return cls(
+            client,
+            url=target.url,
+            org=target.org,
+            api_key=api_key,
+            write_mode=target.write_mode,
+            test_mode=test_mode,
+            dry_run=dry_run,
+        )
+
+    @property
+    def test_name_prefix(self) -> str:
+        return f"{self.org}--{TEST_PREFIX}"
+
+    # --- Reads ---------------------------------------------------------------------------
+
+    def get(self, id_or_name: str) -> dict[str, Any] | None:
+        """The live record, or None if there's no such record (or it's deleted)."""
+        try:
+            body = get_json(
+                self._client,
+                f"{self._base}/package_show",
+                headers=self._headers,
+                params={"id": id_or_name},
+            )
+        except HttpError as error:
+            if error.status == 404:
+                return None
+            raise
+        record = cast(dict[str, Any], body["result"])
+        return None if record.get("state") == "deleted" else record
+
+    # --- Writes --------------------------------------------------------------------------
+
+    def create(self, package: Mapping[str, Any]) -> Write:
+        """Create a record in the org.
+
+        A soft-deleted record still holds its name in CKAN, so creating a record with that
+        name fails with a `PortalError` ("URL already in use") rather than reusing it.
+        """
+        payload = {**package, "owner_org": self.org}
+        if self.test_mode:
+            if not str(payload.get("name", "")).startswith(self.test_name_prefix):
+                raise ProtectedRecordError(
+                    f"test mode only creates records named {self.test_name_prefix}..."
+                )
+            payload["private"] = True
+        return self._post("package_create", payload)
+
+    def write(self, record_id: str, payload: Mapping[str, Any]) -> Write:
+        """Apply `payload` (from `build_payload`) to an existing record."""
+        live = self._guard(record_id)
+        payload = {**payload, "id": record_id}
+        if self.test_mode:
+            payload["private"] = True  # a test record must never become public
+        if self.write_mode == "patch":
+            return self._post("package_patch", payload)
+        live = live or self.get(record_id)
+        if live is None:
+            raise PortalError("package_update", 404, f"record {record_id} not found")
+        return self._post("package_update", {**live, **payload})
+
+    def delete(self, record_id: str) -> Write:
+        """Soft delete: CKAN sets state=deleted, and a sysadmin can restore it."""
+        self._guard(record_id)
+        return self._post("package_delete", {"id": record_id})
+
+    def _guard(self, record_id: str) -> dict[str, Any] | None:
+        """In test mode, refuse any record without the test prefix.
+
+        Returns the live record it read, so callers needn't read it again; outside test
+        mode it reads nothing and returns None.
+        """
+        if not self.test_mode:
+            return None
+        live = self.get(record_id)
+        if live is None or not str(live.get("name", "")).startswith(self.test_name_prefix):
+            name = live.get("name") if live else "a missing record"
+            raise ProtectedRecordError(f"test mode refuses to touch {name}")
+        return live
+
+    def _post(self, action: str, payload: Mapping[str, Any]) -> Write:
+        if self.dry_run:
+            return Write(action, payload, None)
+        response = self._client.post(f"{self._base}/{action}", json=payload, headers=self._headers)
+        try:
+            body = cast(dict[str, Any], response.json())
+        except ValueError:
+            body = {"success": False, "error": response.text[:500]}
+        if response.is_error or not body.get("success"):
+            raise PortalError(action, response.status_code, body.get("error"))
+        return Write(action, payload, cast(Mapping[str, Any], body.get("result") or {}))
+
+
+def build_payload(
+    plan: Plan,
+    *,
+    ours_raw: Mapping[str, Any] | None,
+    resource_key: ResourceKey,
+    updated_at: str,
+) -> dict[str, Any]:
+    """Turn a plan's normalized changes into a CKAN payload.
+
+    - A cleared field is sent as "", because CKAN ignores null and would keep the old value.
+    - Resources keep their CKAN `id` and every live field the merge doesn't govern (such as
+      `url_type` on uploaded files). Without the id, CKAN would delete and recreate them.
+    - Extras are sent on every write, whole, with the write timestamp: CKAN replaces the
+      list whole, and the timestamp lives in it.
+    """
+    if plan.is_empty:
+        raise ValueError("an empty plan has nothing to write")
+    payload: dict[str, Any] = {}
+    for field, value in plan.changes.items():
+        if field in ("resources", "extras"):
+            continue
+        if field in NAME_LIST_FIELDS:
+            payload[field] = [{"name": name} for name in cast(tuple[str, ...], value or ())]
+        else:
+            payload[field] = "" if value is None else value
+
+    if "resources" in plan.changes:
+        live = keyed_resources(ours_raw or {}, resource_key)
+        resources: list[dict[str, Any]] = []
+        for key, resource in plan.result.resources.items():
+            merged = dict(live.get(key, {}))
+            merged["url"] = resource.url
+            for name, value in resource.fields.items():
+                if value is not None:
+                    merged[name] = value
+                elif name in merged:
+                    merged[name] = ""
+            resources.append(merged)
+        payload["resources"] = resources
+
+    extras = {**plan.result.extras, LAST_UPDATED_EXTRA: updated_at}
+    payload["extras"] = [{"key": key, "value": value} for key, value in extras.items()]
+    return payload
