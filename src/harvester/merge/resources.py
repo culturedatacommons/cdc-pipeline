@@ -1,4 +1,4 @@
-"""Merge the resource list three ways (design §6.4).
+"""Merge the resource list three ways.
 
 "On the portal but not upstream" is ambiguous on its own: upstream may have removed it, or
 a curator may have added it. Only base can tell them apart, so membership is decided from

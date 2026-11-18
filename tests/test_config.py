@@ -62,7 +62,7 @@ def test_repo_datasets_file_loads() -> None:
     cfg = load_config(REPO / "datasets.yml")
     mirrors = [e for e in cfg.datasets if isinstance(e, MirrorEntry)]
     assert len(mirrors) == 7
-    # Every existing record must be bound by id, never found by derived name (§10.1).
+    # Every existing record must be bound by id, never found by derived name.
     assert all(e.portal.id for e in mirrors)
 
 
@@ -183,7 +183,7 @@ def test_create_names() -> None:
     assert isinstance(a, MirrorEntry)
     assert isinstance(b, MirrorEntry)
     assert isinstance(d, DerivedEntry)
-    assert cfg.create_name(a) == "org--aaaa-aaaa"  # matches the old derivation (§10.1)
+    assert cfg.create_name(a) == "org--aaaa-aaaa"  # same as the old harvester's names
     assert cfg.create_name(b) == "org--friendly"
     assert cfg.create_name(d) == "org--d"
 

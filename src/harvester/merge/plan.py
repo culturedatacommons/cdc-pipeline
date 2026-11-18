@@ -1,4 +1,4 @@
-"""Decide what the portal record should become (design §6).
+"""Decide what the portal record should become.
 
 `build_plan` takes the three normalized records (base, ours, theirs) and returns a `Plan`:
 one decision per governed field and per resource, the record the portal should hold
@@ -7,12 +7,13 @@ afterward, and `changes`, the parts of it that differ from what's live now. An e
 
 Which rules apply depends on what exists:
 
-| base | ours | mode        | rule                                                    |
-|------|------|-------------|---------------------------------------------------------|
-| no   | no   | CREATE      | create from theirs                                      |
-| no   | yes  | COLD_START  | adopt the portal as-is; change nothing (§6.3)           |
-| no   | yes  | SEED        | apply only the reviewed seed decisions (§15.3)          |
-| yes  | yes  | NORMAL      | three-way merge (§6.1, §6.4)                            |
+- CREATE (no snapshot, no record): create the record from theirs.
+- COLD_START (no snapshot, record exists): adopt the portal as-is and change nothing.
+  Without a snapshot there's no way to tell a curator's edit from a stale value, so
+  every difference is assumed to be intentional.
+- SEED (no snapshot, record exists, reviewed decisions given): apply only the fields a
+  person approved. Used once for records that existed before this pipeline.
+- NORMAL (snapshot and record exist): three-way merge of fields and resources.
 """
 
 from __future__ import annotations
@@ -50,7 +51,7 @@ class Plan:
     result: Record
     # Field name -> new normalized value, for everything that differs from ours. Resources
     # and extras appear whole under "resources" and "extras", because CKAN replaces list
-    # fields whole (§6.6).
+    # fields whole, even through package_patch.
     changes: Mapping[str, Any] = field(default_factory=dict[str, Any])
 
     @property
@@ -73,17 +74,17 @@ def build_plan(
 ) -> Plan:
     """`theirs` defines the governed fields; base and ours are read for the same fields.
 
-    `retired_extras` are removed whenever the plan writes (e.g. the old `Last Harvested
-    At`, §14.6), except on cold start, which changes nothing.
+    `retired_extras` are removed whenever the plan writes (e.g. `Last Harvested At`,
+    now `Last Updated From Source`), except on cold start, which changes nothing.
     """
     if ours is None:
         if base is not None:
             # A snapshot without a record means the bound record vanished; identity
-            # checks (§10.1) must catch that before planning.
+            # checks must catch that before planning.
             raise ValueError("snapshot exists but the portal record doesn't")
         if seed is not None:
             raise ValueError("seed decisions apply only to existing records")
-        return _create(theirs)
+        return _create(theirs, pinned)
     if base is None:
         if seed is None:
             return _cold_start(ours, theirs)
@@ -94,7 +95,7 @@ def build_plan(
 
 
 def should_advance_snapshot(plan: Plan, *, dry_run: bool, write_succeeded: bool) -> bool:
-    """Whether to record `snapshot := theirs` after this run (§6.2).
+    """Whether to record `snapshot := theirs` after this run.
 
     Never after a failed write: if upstream changed a field and the write failed, advancing
     would make the next run read the stale portal value as a curator edit, and the upstream
@@ -108,15 +109,21 @@ def should_advance_snapshot(plan: Plan, *, dry_run: bool, write_succeeded: bool)
 # --- Modes -------------------------------------------------------------------------------
 
 
-def _create(theirs: Record) -> Plan:
-    decisions = tuple(
-        FieldDecision(f, None, None, v, v, Decision.CREATED) for f, v in theirs.fields.items()
-    )
+def _create(theirs: Record, pinned: frozenset[str]) -> Plan:
+    # A pinned field is never taken from upstream, including on creation: the record
+    # starts with it empty, for curators to fill in.
+    decisions: list[FieldDecision] = []
+    fields: dict[str, Value] = {}
+    for f, t in theirs.fields.items():
+        value, decision = (None, Decision.PINNED) if f in pinned else (t, Decision.CREATED)
+        fields[f] = value
+        decisions.append(FieldDecision(f, None, None, t, value, decision))
     resources = tuple(ResourceDecision(k, Action.ADD) for k in theirs.resources)
-    changes: dict[str, Any] = {f: v for f, v in theirs.fields.items() if v is not None}
+    result = Record(fields=fields, resources=theirs.resources, extras=theirs.extras)
+    changes: dict[str, Any] = {f: v for f, v in fields.items() if v is not None}
     changes["resources"] = dict(theirs.resources)
     changes["extras"] = dict(theirs.extras)
-    return Plan(Mode.CREATE, decisions, resources, theirs, changes)
+    return Plan(Mode.CREATE, tuple(decisions), resources, result, changes)
 
 
 def _cold_start(ours: Record, theirs: Record) -> Plan:

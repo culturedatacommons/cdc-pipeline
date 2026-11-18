@@ -1,7 +1,7 @@
-"""Decide which portal record an entry writes to (design §10.1).
+"""Decide which portal record an entry writes to.
 
 The old harvester found records by a name derived from the Socrata ID. When curators
-renamed six records, it stopped finding them and created uncurated duplicates (§15.1).
+renamed six records, it stopped finding them and created uncurated duplicates.
 Here records are found by their CKAN id, which a rename doesn't change, and a name is only
 used to create a new record, never to adopt an existing one.
 

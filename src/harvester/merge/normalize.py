@@ -1,4 +1,4 @@
-"""Turn a CKAN-shaped package into a comparable `Record` (design §6.5).
+"""Turn a CKAN-shaped package into a comparable `Record`.
 
 CKAN doesn't return exactly what it was sent: tags come back as objects, absent values as
 `""` or `null`, strings may gain or lose surrounding whitespace. Every comparison in the
@@ -85,8 +85,31 @@ def value(field: str, raw: Any) -> Value:
 
 
 def full_url_key(url: str) -> str:
-    """Default resource key: the whole URL. Sources can supply a looser one (§6.4)."""
+    """Default resource key: the whole URL.
+
+    Sources can supply a looser key, e.g. one that ignores a query string that changes
+    when a file is renamed, so the resource keeps its curated description.
+    """
     return url
+
+
+def keyed_resources(
+    package: Mapping[str, Any], resource_key: ResourceKey = full_url_key
+) -> dict[str, Mapping[str, Any]]:
+    """A package's raw resources by resource key, in order.
+
+    The target connector uses this to find each merged resource's CKAN `id`, so it must
+    assign keys exactly as `normalize` does. Two resources with the same key are both kept,
+    the second as `key#2`.
+    """
+    keyed: dict[str, Mapping[str, Any]] = {}
+    for raw in cast(Iterable[Mapping[str, Any]], package.get("resources") or ()):
+        key = resource_key(scalar(raw.get("url")) or "")
+        unique, n = key, 2
+        while unique in keyed:
+            unique, n = f"{key}#{n}", n + 1
+        keyed[unique] = raw
+    return keyed
 
 
 def normalize(
@@ -98,17 +121,13 @@ def normalize(
     volatile_extras: frozenset[str] = frozenset(),
 ) -> Record:
     resource_fields = tuple(resource_fields)
-    resources: dict[str, Resource] = {}
-    for raw in cast(Iterable[Mapping[str, Any]], package.get("resources") or ()):
-        url = scalar(raw.get("url")) or ""
-        key = resource_key(url)
-        # Two resources with the same key would collide; keep both, distinguished by order.
-        unique, n = key, 2
-        while unique in resources:
-            unique, n = f"{key}#{n}", n + 1
-        resources[unique] = Resource(
-            url=url, fields={f: scalar(raw.get(f)) for f in resource_fields}
+    resources = {
+        key: Resource(
+            url=scalar(raw.get("url")) or "",
+            fields={f: scalar(raw.get(f)) for f in resource_fields},
         )
+        for key, raw in keyed_resources(package, resource_key).items()
+    }
 
     extras: dict[str, str] = {}
     for item in cast(Iterable[Mapping[str, Any]], package.get("extras") or ()):

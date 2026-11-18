@@ -6,9 +6,7 @@ the portal. It replaces eight per-dataset harvester repositories with one progra
 configured by [`datasets.yml`](./datasets.yml).
 
 **Status:** under construction. The merge logic and configuration are built and tested;
-nothing reads from or writes to the portal yet. See the
-[implementation plan](./docs/implementation-plan.md) for progress and the
-[design doc](./docs/scalable-harvester-design.md) for why it works the way it does.
+nothing reads from or writes to the portal yet.
 
 ## Development
 

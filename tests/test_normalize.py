@@ -82,6 +82,6 @@ def test_recorded_record_has_the_expected_shape() -> None:
     assert record.fields["title"] == "Parks Permit Areas"
     tags = record.fields["tags"]
     assert isinstance(tags, tuple) and tags
-    # Curated resource descriptions from §15.1 are present.
+    # The curators' resource descriptions are present.
     descriptions = {r.fields["description"] for r in record.resources.values()}
     assert "Data Dictionary" in descriptions

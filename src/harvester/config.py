@@ -3,7 +3,7 @@
 Everything the pipeline does is driven by this file, so validation is strict: a bad entry
 fails here, before any network call, and unknown keys are rejected so a typo can't be
 silently ignored. Rules that span entries (unique slugs, inputs that exist, no cycles)
-live on `Config`, because no single entry can check them. Design doc §5.
+live on `Config`, because no single entry can check them.
 """
 
 from __future__ import annotations
@@ -34,7 +34,8 @@ class Target(_Strict):
     type: Literal["portaljs-cloud"]
     url: str
     org: str
-    # Design §6.6: switched by hand in a PR if PortalJS lacks package_patch.
+    # `update` is the fallback if PortalJS lacks package_patch. It is switched by hand in
+    # a PR, never automatically, so a change in how records are written is reviewed.
     write_mode: Literal["patch", "update"] = "patch"
 
 
@@ -67,7 +68,7 @@ class SocrataSource(_Strict):
 
     @property
     def source_url(self) -> str:
-        """The `Source URL` extra every Socrata mirror carries (design §10.2)."""
+        """The `Source URL` extra every Socrata mirror carries on the portal."""
         return f"{self.url.rstrip('/')}/d/{self.id}"
 
 
@@ -103,7 +104,7 @@ class Metadata(_Strict):
 
 
 class PortalRef(_Strict):
-    """Which CKAN record an entry writes to (design §10.1).
+    """Which CKAN record an entry writes to.
 
     `id` binds to an existing record and survives renames. `name` is used only when the
     pipeline creates a new record.
@@ -184,7 +185,7 @@ class DerivedEntry(_Strict):
 
     @model_validator(mode="after")
     def _license_required(self) -> DerivedEntry:
-        # Design §14.13: CAPI chooses a license for every derived dataset.
+        # CAPI chooses a license for every derived dataset; there is no safe default.
         if not self.metadata.license_id:
             raise ValueError("a derived dataset needs `metadata.license_id`")
         return self

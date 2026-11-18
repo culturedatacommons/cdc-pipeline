@@ -4,7 +4,7 @@
 
 ## If this adds or changes a derived dataset
 
-See design doc §17.9. Delete this section otherwise.
+Delete this section otherwise.
 
 - [ ] The output doesn't identify individuals, or link people to places, beyond what a
       single input already publishes.

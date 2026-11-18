@@ -1,8 +1,9 @@
 # Datasets the pipeline keeps in sync with the Culture Data Commons portal.
-# Schema and rules: docs/scalable-harvester-design.md §5. Adding a dataset: §16.
+# The schema and its rules are in src/harvester/config.py.
 #
-# The seven entries below are the canonical records from §15.2. Each is bound to its
-# record by `portal.id`, which survives renames; their duplicates are not listed here.
+# Each existing record is bound by `portal.id`, its CKAN id, which survives renames.
+# Never bind by name: six of these records were renamed by curators, and their old
+# names now belong to uncurated duplicates, which are deliberately not listed here.
 
 version: 1
 
@@ -10,7 +11,7 @@ target:
   type: portaljs-cloud
   url: https://api.cloud.portaljs.com
   org: cultureapolicy
-  write_mode: patch          # or update, if PortalJS lacks package_patch (§6.6)
+  write_mode: patch
 
 defaults:
   merge:
@@ -27,7 +28,8 @@ defaults:
       - contact_point
       - tags
       - groups
-    pin: []
+    # Tags belong to curators. Socrata's free-form tags are never written.
+    pin: [tags]
   resources:
     key: source
     fields: [name, description, format]

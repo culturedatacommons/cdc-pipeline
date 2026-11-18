@@ -1,4 +1,4 @@
-"""Resolve one field from base, ours, and theirs (design §6.1)."""
+"""Resolve one field from base, ours, and theirs."""
 
 from __future__ import annotations
 
@@ -8,14 +8,15 @@ from typing import Any
 
 
 class Decision(StrEnum):
-    # Normal three-way outcomes (§6.1).
+    # Outcomes of a normal three-way merge.
     UNCHANGED = "unchanged"
     TAKE_THEIRS = "take_theirs"
     KEEP_OURS = "keep_ours"
     CONVERGED = "converged"
     CONFLICT = "conflict"
     PINNED = "pinned"
-    # Outcomes when there is no base yet (§6.3, §15.3).
+    # Outcomes when there is no snapshot yet: creating a record, adopting an existing one
+    # unchanged, or applying reviewed seed decisions.
     CREATED = "created"
     ADOPTED = "adopted"
     SEED_KEEP = "seed_keep"

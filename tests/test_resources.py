@@ -17,7 +17,7 @@ def merge(
 
 
 def test_membership_table() -> None:
-    """Every row of design §6.4."""
+    """Every combination of present and absent in base, ours, and theirs."""
     r = res("u")
     base = {"removed_upstream": r, "removed_by_curator": r, "gone": r}
     ours = {"removed_upstream": r, "added_by_curator": r}

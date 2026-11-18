@@ -8,8 +8,8 @@ Recorded 2026-11-17. Re-recording changes test expectations, so do it deliberate
   records. Used to check that normalization handles what CKAN actually returns.
 - `golden/<4x4>.json`: the old TypeScript harvester's `mapSourceDatasetToTarget` output
   for each `socrata/` fixture, with `Last Harvested At` replaced by `<timestamp>`. The
-  Python mapping must reproduce these (implementation plan, step 1a.3), apart from the
-  deliberate changes in design §10.1 and §14.6.
+  Python mapping must reproduce these, apart from two deliberate changes: `language` is
+  no longer set, and `Last Harvested At` is renamed `Last Updated From Source`.
 
 To regenerate `golden/`, run the old mapping from the `single-socrata-harvester` repo with
 its harvester registry loaded first (`src/harvesters/index.ts`). Importing

@@ -28,8 +28,17 @@ def test_create_writes_everything_from_upstream() -> None:
     }
 
 
+def test_create_leaves_pinned_fields_empty() -> None:
+    """Pinned tags never come from upstream, so a new record doesn't add Socrata's tags to
+    the curators' vocabulary."""
+    theirs = rec({"title": "T", "tags": ("dpr", "parks")})
+    plan = build_plan(base=None, ours=None, theirs=theirs, pinned=frozenset({"tags"}))
+    assert plan.changes == {"title": "T", "resources": {}, "extras": {}}
+    assert decisions(plan.fields) == {"title": Decision.CREATED, "tags": Decision.PINNED}
+
+
 def test_cold_start_changes_nothing() -> None:
-    """§6.3: with no snapshot, adopt the portal as-is, whatever upstream says."""
+    """With no snapshot, adopt the portal as-is, whatever upstream says."""
     ours = rec({"title": "Curated"}, {"k": res("u", "Mine")}, {"Last Harvested At": "x"})
     theirs = rec({"title": "Upstream"}, {"k": res("u"), "new": res("n")}, {"Source URL": "s"})
     plan = build_plan(base=None, ours=ours, theirs=theirs, retired_extras=RETIRED)
@@ -59,7 +68,7 @@ def test_seed_applies_only_reviewed_decisions() -> None:
     assert plan.result.fields == {"title": "Curated", "notes": "Current text"}
     assert set(plan.result.resources) == {"k", "new"}  # nothing removed, only approved added
     assert plan.result.resources["k"].fields["name"] == "Mine"
-    # Retired key removed (§14.6), provenance updated, curator extras kept.
+    # Retired key removed, provenance updated, curator extras kept.
     assert plan.result.extras == {
         "Source URL": "s",
         "Category": "Recreation",
@@ -95,7 +104,7 @@ def test_impossible_states_are_refused(
 
 
 def test_upstream_correction_reaches_an_untouched_field() -> None:
-    """The defect in §2.3: upstream fixes were unreachable once a field had any value."""
+    """The old harvester's defect: upstream fixes never reached a field that had a value."""
     base = rec({"title": "Typo"})
     plan = build_plan(base=base, ours=rec({"title": "Typo"}), theirs=rec({"title": "Fixed"}))
     assert plan.changes == {"title": "Fixed"}
@@ -108,7 +117,7 @@ def test_nothing_changed_means_no_write() -> None:
 
 
 def test_curator_edit_is_stable_across_runs() -> None:
-    """§6.2: snapshot tracks upstream, so a curated value is kept indefinitely."""
+    """The snapshot tracks upstream, so a curated value is kept indefinitely."""
     upstream_v1 = rec({"title": "Upstream"})
     curated = rec({"title": "Curator's title"})
 
@@ -126,7 +135,7 @@ def test_curator_edit_is_stable_across_runs() -> None:
 
 
 def test_failed_write_does_not_lose_the_upstream_change() -> None:
-    """§6.2: if the snapshot advanced after a failed write, the next run would read the
+    """If the snapshot advanced after a failed write, the next run would read the
     stale portal value as a curator edit and drop the upstream change for good."""
     base, ours = rec({"title": "Old"}), rec({"title": "Old"})
     theirs = rec({"title": "New"})
@@ -150,7 +159,7 @@ def test_failed_write_does_not_lose_the_upstream_change() -> None:
         (False, False, False, True),  # empty plan: nothing to write, snapshot advances
         (True, False, True, True),
         (True, False, False, False),
-        (True, True, True, False),  # dry runs never advance (§9.1)
+        (True, True, True, False),  # dry runs never advance
         (False, True, False, False),
     ],
 )
@@ -202,7 +211,7 @@ def test_changes_hold_only_what_differs_from_the_portal() -> None:
 
 
 def test_resource_change_sends_the_whole_list() -> None:
-    """CKAN replaces list fields whole (§6.6), so the full merged list is sent."""
+    """CKAN replaces list fields whole, so the full merged list is sent."""
     base = rec(resources={"k": res("u")})
     ours = rec(resources={"k": res("u"), "mine": res("m", "Curator upload")})
     theirs = rec(resources={"k": res("u"), "new": res("n")})
