@@ -58,12 +58,24 @@ def config(*entries: dict[str, Any], **overrides: Any) -> Config:
     return Config.model_validate(data)
 
 
-def test_repo_datasets_file_loads() -> None:
+# The records that predate the pipeline. Curators renamed six of them, and their old
+# names belong to retired duplicates, so they must stay bound by id, never found by name.
+LEGACY = (
+    "dcla-programs-funding",
+    "citywide-marketing-directory",
+    "parks-permit-areas",
+    "art-in-doe-buildings",
+    "parks-permit-areas-map",
+    "outdoor-public-art-inventory",
+    "nyc-parks-monuments",
+)
+
+
+def test_repo_datasets_file_loads_and_legacy_records_stay_bound_by_id() -> None:
     cfg = load_config(REPO / "datasets.yml")
-    mirrors = [e for e in cfg.datasets if isinstance(e, MirrorEntry)]
-    assert len(mirrors) == 7
-    # Every existing record must be bound by id, never found by derived name.
-    assert all(e.portal.id for e in mirrors)
+    mirrors = {e.slug: e for e in cfg.datasets if isinstance(e, MirrorEntry)}
+    for slug in LEGACY:
+        assert mirrors[slug].portal.id, f"{slug} must be bound by portal.id"
 
 
 def test_kind_defaults_to_mirror() -> None:

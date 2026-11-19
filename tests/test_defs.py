@@ -12,7 +12,7 @@ import dagster as dg
 import httpx
 from fakes import FakeServer, FakeStore, fixture
 
-from harvester.config import load_config
+from harvester.config import MirrorEntry, load_config
 from harvester.defs import build_definitions
 from harvester.defs.resources import Services, Settings
 from harvester.steps import StateStore
@@ -26,7 +26,8 @@ RECORD_ID = "d373cc35-0ed1-4914-a86e-cca6e4e2c0e7"
 def test_every_mirror_gets_its_chain_and_blocking_checks() -> None:
     repo = DEFS.get_repository_def()
     keys = {key.to_user_string() for key in repo.assets_defs_by_key}
-    assert len(keys) == 7 * 4
+    mirrors = [e for e in CONFIG.datasets if isinstance(e, MirrorEntry)]
+    assert len(keys) == len(mirrors) * 4
     assert {
         f"{GROUP}/{name}"
         for name in ("upstream_record", "portal_record", "merge_plan", "portal_sync")

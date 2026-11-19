@@ -14,11 +14,10 @@ from harvester.sources.socrata import fetch_metadata, map_view, resource_key
 REPO = Path(__file__).resolve().parents[1]
 FIXTURES = REPO / "tests" / "fixtures"
 CONFIG = load_config(REPO / "datasets.yml")
-MIRRORS = {
-    e.source.id: e
-    for e in CONFIG.datasets
-    if isinstance(e, MirrorEntry) and isinstance(e.source, SocrataSource)
-}
+# Baselines exist only for the datasets the old harvester mirrored; datasets added since
+# have no old output to match. Driven by the fixture files, not datasets.yml, so adding a
+# dataset doesn't need a baseline and removing one doesn't drop its check.
+GOLDEN = sorted(p.stem for p in (FIXTURES / "golden").glob("*.json"))
 SOURCE = SocrataSource(type="socrata", url="https://data.example.org", id="abcd-1234")
 
 
@@ -31,18 +30,18 @@ def drop_none(value: Any) -> Any:
     return value
 
 
-@pytest.mark.parametrize("four_by_four", sorted(MIRRORS))
+@pytest.mark.parametrize("four_by_four", GOLDEN)
 def test_mapping_matches_the_old_harvester(four_by_four: str) -> None:
     golden = json.loads((FIXTURES / "golden" / f"{four_by_four}.json").read_text())
     view = json.loads((FIXTURES / "socrata" / f"{four_by_four}.json").read_text())
-    entry = MIRRORS[four_by_four]
-    assert isinstance(entry.source, SocrataSource)
+    source = SocrataSource(type="socrata", url="https://data.cityofnewyork.us", id=four_by_four)
+    entry = MirrorEntry(kind="mirror", slug="parity", source=source)
 
     # The deliberate differences, described in the module docstring.
     expected = {k: v for k, v in golden.items() if k not in {"name", "owner_org", "language"}}
     expected["extras"] = [e for e in golden["extras"] if e["key"] != "Last Harvested At"]
 
-    assert drop_none(map_view(view, entry.source)) == expected
+    assert drop_none(map_view(view, source)) == expected
     # The name used if the record ever has to be created matches the old one.
     assert CONFIG.create_name(entry) == golden["name"]
 
