@@ -95,3 +95,11 @@ datasets:
       id: 6rrm-vxj9
     portal:
       id: 6537574d-f4a3-4ec8-bdea-596b3c5a8445   # cultureapolicy--nyc-parks-monuments
+  
+  - slug: mome-film-permits
+    source: 
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: tg4x-b46p
+    portal:
+      name: cultureapolicy--mome-film-permits
