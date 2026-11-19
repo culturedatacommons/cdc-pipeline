@@ -1,0 +1,298 @@
+"""The four steps that keep one mirrored dataset in sync. No Dagster here: the assets in
+`harvester.defs` call these, and tests call them with fake services.
+
+1. `fetch_upstream`: fetch and normalize the source's metadata ("theirs"), and record the
+   response and whether the source is answering.
+2. `read_portal`: work out which portal record the dataset writes to, and read it ("ours").
+3. `plan_sync`: run the three-way merge against the last snapshot ("base"), and record
+   every decision, dry runs included.
+4. `sync`: write the plan to the portal, then advance the snapshot.
+
+Each step gets a `StateStore` already inside a transaction; the caller commits.
+"""
+
+from __future__ import annotations
+
+import time
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+from enum import StrEnum
+from typing import Any, Protocol, cast
+
+import httpx
+
+from harvester.config import Config, MirrorEntry, SocrataSource
+from harvester.http import HttpError
+from harvester.identity import Bound, Create, Fail, Identity, PortalRecord, resolve_identity
+from harvester.merge.normalize import Record, full_url_key, normalize
+from harvester.merge.plan import Mode, Plan, SeedDecisions, build_plan
+from harvester.sources import socrata
+from harvester.staleness import SourceStatus, next_status
+from harvester.targets.portaljs import (
+    LAST_UPDATED_EXTRA,
+    RETIRED_EXTRAS,
+    PortalJS,
+    build_payload,
+)
+
+
+class StateStore(Protocol):
+    """The parts of `HarvestStore` the steps use, so tests can supply a fake."""
+
+    def binding(self, slug: str) -> str | None: ...
+    def bind(self, slug: str, record_id: str, run_id: str) -> None: ...
+    def record_fetch(
+        self,
+        slug: str,
+        run_id: str,
+        *,
+        http_status: int | None,
+        duration_ms: int | None,
+        payload: Mapping[str, Any] | None,
+        error: str | None = None,
+    ) -> None: ...
+    def latest_snapshot(self, slug: str) -> Record | None: ...
+    def advance_snapshot(self, slug: str, run_id: str, theirs: Record) -> bool: ...
+    def record_decisions(self, slug: str, run_id: str, plan: Plan, *, dry_run: bool) -> int: ...
+    def source_status(self, slug: str) -> SourceStatus | None: ...
+    def save_source_status(self, slug: str, status: SourceStatus) -> None: ...
+    def now(self) -> Any: ...
+
+
+@dataclass(frozen=True)
+class Run:
+    """What every step needs to know about the run and the dataset."""
+
+    config: Config
+    entry: MirrorEntry
+    run_id: str
+    dry_run: bool
+    # A real (not dry) cold start adopts the portal's values as curated, permanently. For
+    # the records that predate this pipeline that would lock in months of stale values, so
+    # they go through the reviewed seed instead, and a real cold start must be allowed
+    # explicitly.
+    allow_cold_start: bool = False
+
+    @property
+    def slug(self) -> str:
+        return self.entry.slug
+
+
+@dataclass(frozen=True)
+class Upstream:
+    status: int | None  # None: no HTTP response at all
+    error: str | None
+    theirs: Record | None  # None when the fetch failed
+    stale_due: bool  # the source has been gone long enough to mark the record stale
+
+
+@dataclass(frozen=True)
+class PortalState:
+    identity: Identity
+    raw: dict[str, Any] | None  # the live record, if bound
+    ours: Record | None
+
+
+class SyncAction(StrEnum):
+    NONE = "none"  # nothing to write
+    DRY_RUN = "dry_run"
+    CREATED = "created"
+    WRITTEN = "written"
+
+
+@dataclass(frozen=True)
+class SyncResult:
+    action: SyncAction
+    record_id: str | None
+    payload: Mapping[str, Any] | None  # what was (or, in a dry run, would be) sent
+    snapshot_advanced: bool
+
+
+class ColdStartRefused(Exception):
+    pass
+
+
+class StepError(Exception):
+    """A step was reached in a state its blocking check should have stopped."""
+
+
+# --- Normalization -----------------------------------------------------------------------
+
+
+def normalizer(config: Config, entry: MirrorEntry) -> Callable[[Mapping[str, Any]], Record]:
+    """The same normalization for theirs and ours; comparing them depends on it."""
+    resource_key = resource_key_for(entry)
+
+    def norm(package: Mapping[str, Any]) -> Record:
+        return normalize(
+            package,
+            fields=config.governed_fields(),
+            resource_fields=config.defaults.resources.fields,
+            resource_key=resource_key,
+            volatile_extras=frozenset({LAST_UPDATED_EXTRA}),
+        )
+
+    return norm
+
+
+# --- Steps -------------------------------------------------------------------------------
+
+
+def fetch_upstream(
+    run: Run, *, http: httpx.Client, store: StateStore, app_token: str | None
+) -> Upstream:
+    source = run.entry.source
+    if not isinstance(source, SocrataSource):
+        raise NotImplementedError(f"{source.type} sources aren't supported yet")
+
+    started = time.monotonic()
+    raw: dict[str, Any] | None = None
+    status: int | None
+    error: str | None = None
+    try:
+        raw = socrata.fetch_metadata(http, source, app_token=app_token)
+        status = 200
+    except HttpError as failure:
+        status = failure.status
+    except httpx.TransportError as failure:
+        status, error = None, type(failure).__name__
+    duration_ms = int((time.monotonic() - started) * 1000)
+
+    store.record_fetch(
+        run.slug, run.run_id, http_status=status, duration_ms=duration_ms, payload=raw, error=error
+    )
+    now = store.now()
+    source_status = next_status(store.source_status(run.slug), status, now)
+    store.save_source_status(run.slug, source_status)
+
+    theirs = normalizer(run.config, run.entry)(socrata.map_view(raw, source)) if raw else None
+    return Upstream(status, error, theirs, source_status.due_for_stale_mark(now))
+
+
+def read_portal(run: Run, *, portal: PortalJS, store: StateStore) -> PortalState:
+    binding = store.binding(run.slug)
+    configured = run.entry.portal.id
+    create_name = run.config.create_name(run.entry)
+    wanted = binding or configured
+    by_id = portal.get(wanted) if wanted else None
+    by_name = None if wanted else portal.get(create_name)
+
+    source = run.entry.source
+    identity = resolve_identity(
+        binding_id=binding,
+        configured_id=configured,
+        create_name=create_name,
+        expected_source_url=source.source_url if isinstance(source, SocrataSource) else None,
+        record_by_id=_portal_record(by_id),
+        record_by_name=_portal_record(by_name),
+    )
+    raw = by_id if isinstance(identity, Bound) else None
+    ours = normalizer(run.config, run.entry)(raw) if raw else None
+    return PortalState(identity, raw, ours)
+
+
+def plan_sync(
+    run: Run,
+    upstream: Upstream,
+    portal_state: PortalState,
+    *,
+    store: StateStore,
+    seed: SeedDecisions | None = None,
+) -> Plan:
+    if upstream.theirs is None:
+        raise StepError("upstream wasn't fetched; upstream_reachable should have blocked this")
+    if isinstance(portal_state.identity, Fail):
+        raise StepError(f"identity failed: {portal_state.identity.reason}")
+    plan = build_plan(
+        base=store.latest_snapshot(run.slug),
+        ours=portal_state.ours,
+        theirs=upstream.theirs,
+        pinned=run.config.pinned_fields(run.entry),
+        retired_extras=RETIRED_EXTRAS,
+        seed=seed,
+    )
+    store.record_decisions(run.slug, run.run_id, plan, dry_run=run.dry_run)
+    return plan
+
+
+def sync(
+    run: Run,
+    upstream: Upstream,
+    portal_state: PortalState,
+    plan: Plan,
+    *,
+    portal: PortalJS,
+    store: StateStore,
+) -> SyncResult:
+    """Write the plan, then advance the snapshot.
+
+    The snapshot advances only after a successful write (or when there was nothing to
+    write). If the write raises, the snapshot stays put and the next run recomputes the
+    same plan. If the write succeeds but recording the snapshot fails, the next run sees
+    the portal already matching upstream, decides "converged", and records it then.
+    """
+    identity = portal_state.identity
+    theirs = upstream.theirs
+    if theirs is None or isinstance(identity, Fail):
+        raise StepError("sync reached without upstream data or a valid identity")
+    if plan.mode is Mode.COLD_START and not run.dry_run and not run.allow_cold_start:
+        raise ColdStartRefused(
+            f"{run.slug} has no snapshot yet. Existing records go through the reviewed seed; "
+            "a real cold start must be allowed explicitly"
+        )
+
+    payload = (
+        None
+        if plan.is_empty
+        else build_payload(
+            plan,
+            ours_raw=portal_state.raw,
+            resource_key=resource_key_for(run.entry),
+            updated_at=_iso(store.now()),
+        )
+    )
+    if isinstance(identity, Create) and payload is not None:
+        payload["name"] = identity.name
+
+    if run.dry_run:
+        record_id = identity.record_id if isinstance(identity, Bound) else None
+        return SyncResult(SyncAction.DRY_RUN, record_id, payload, snapshot_advanced=False)
+
+    action = SyncAction.NONE
+    if isinstance(identity, Create):
+        if payload is None:
+            raise StepError("a new record needs a non-empty plan")
+        created = portal.create(payload).result or {}
+        record_id = cast(str, created["id"])
+        store.bind(run.slug, record_id, run.run_id)
+        action = SyncAction.CREATED
+    else:
+        record_id = identity.record_id
+        if identity.new_binding:
+            store.bind(run.slug, record_id, run.run_id)
+        if payload is not None:
+            portal.write(record_id, payload)
+            action = SyncAction.WRITTEN
+
+    advanced = store.advance_snapshot(run.slug, run.run_id, theirs)
+    return SyncResult(action, record_id, payload, snapshot_advanced=advanced)
+
+
+# --- Helpers -----------------------------------------------------------------------------
+
+
+def resource_key_for(entry: MirrorEntry) -> Callable[[str], str]:
+    """How this source's resources are matched across runs."""
+    return socrata.resource_key if isinstance(entry.source, SocrataSource) else full_url_key
+
+
+def _portal_record(raw: Mapping[str, Any] | None) -> PortalRecord | None:
+    if raw is None:
+        return None
+    extras = cast(list[Mapping[str, Any]], raw.get("extras") or [])
+    source_url = next((e.get("value") for e in extras if e.get("key") == "Source URL"), None)
+    return PortalRecord(id=str(raw["id"]), name=str(raw.get("name", "")), source_url=source_url)
+
+
+def _iso(moment: Any) -> str:
+    return cast(str, moment.isoformat(timespec="seconds"))
