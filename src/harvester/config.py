@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 SLUG_PATTERN = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
 SOCRATA_ID_PATTERN = r"^[a-z0-9]{4}-[a-z0-9]{4}$"
+AIRTABLE_BASE_PATTERN = r"^app[A-Za-z0-9]{14}$"
 UUID_PATTERN = r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
 # CKAN dataset names: lowercase alphanumerics, '-' and '_', 2-100 characters.
 CKAN_NAME_PATTERN = r"^[a-z0-9_-]{2,100}$"
@@ -91,8 +92,31 @@ class FileSource(_Strict):
     url: str
 
 
+class AirtableSource(_Strict):
+    """An Airtable table, read with a token. Input only: Airtable has no catalog metadata.
+
+    `fields` is required and is sent to Airtable as an allowlist, so fields that aren't
+    listed (contact names, internal notes) are never fetched or stored.
+    """
+
+    type: Literal["airtable"]
+    base: Annotated[str, Field(pattern=AIRTABLE_BASE_PATTERN)]
+    table: str
+    view: str | None = None
+    filter: str | None = None
+    fields: Annotated[tuple[str, ...], Field(min_length=1)]
+
+    @model_validator(mode="after")
+    def _unique_fields(self) -> AirtableSource:
+        if len(set(self.fields)) != len(self.fields):
+            raise ValueError("`fields` lists a field more than once")
+        return self
+
+
 MirrorSource = Annotated[SocrataSource | FileSource, Field(discriminator="type")]
-InputSource = Annotated[SocrataSource | PortalSource | FileSource, Field(discriminator="type")]
+InputSource = Annotated[
+    SocrataSource | PortalSource | FileSource | AirtableSource, Field(discriminator="type")
+]
 
 
 # --- Entries -------------------------------------------------------------------------
@@ -180,7 +204,7 @@ Check = RowCountCheck | NotNullCheck | UniqueCheck | RowCountChangeCheck | SqlCh
 class DerivedEntry(_Strict):
     kind: Literal["derived"]
     slug: Slug
-    inputs: Annotated[tuple[Slug, ...], Field(min_length=2)]
+    inputs: Annotated[tuple[Slug, ...], Field(min_length=1)]
     transform: str
     outputs: Annotated[tuple[Literal["csv", "geojson", "parquet"], ...], Field(min_length=1)]
     columns: Annotated[dict[str, str], Field(min_length=1)]

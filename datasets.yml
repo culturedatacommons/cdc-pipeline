@@ -103,3 +103,44 @@ datasets:
       id: tg4x-b46p
     portal:
       name: cultureapolicy--mome-film-permits
+
+  # Read only, for the Queens Arts organizations derived dataset (not yet added). Only
+  # approved records and only the fields below are ever fetched; the rest of the table
+  # (contact names, internal notes, photos) never leaves Airtable. Needs AIRTABLE_TOKEN.
+  - slug: queens-arts-organizations-airtable
+    kind: input
+    source:
+      type: airtable
+      base: appirTxnn4ahpwSuk         # Flushing Town Hall's Queens Arts Map base
+      table: tblgqyoE5TZUzQDKw        # Organizations
+      view: main
+      filter: "{Approved}=TRUE()"
+      fields:
+        - Org Name
+        - Tags
+        - Description
+        - Tagline
+        - Venue Spaces
+        - Describe Venue Space
+        - Founded
+        - Physical Address
+        - Street
+        - Unit
+        - City
+        - State
+        - Zip Code
+        - Neighborhood
+        - Does your venue accept booking requests?
+        - Booking Request Form
+        - Email
+        - Phone
+        - Extension
+        - Online Presence
+        - Website
+        - Instagram
+        - Facebook
+        - LinkedIn
+        - Other
+        - Additional Information
+        - Latitude
+        - Longitude

@@ -138,9 +138,48 @@ def test_derived_requires_license() -> None:
         config(socrata("a", "aaaa-aaaa"), socrata("b", "bbbb-bbbb"), entry)
 
 
-def test_derived_needs_two_inputs() -> None:
-    with pytest.raises(ValidationError, match="at least 2"):
-        config(socrata("a", "aaaa-aaaa"), derived("d", ["a"]))
+def test_derived_needs_an_input() -> None:
+    with pytest.raises(ValidationError, match="at least 1"):
+        config(derived("d", []))
+
+
+def airtable(slug: str, **source: Any) -> dict[str, Any]:
+    return {
+        "kind": "input",
+        "slug": slug,
+        "source": {
+            "type": "airtable",
+            "base": "appAAAAAAAAAAAAAA",
+            "table": "tblBBBBBBBBBBBBBB",
+            "fields": ["Name"],
+            **source,
+        },
+    }
+
+
+def test_derived_from_one_airtable_input_is_accepted() -> None:
+    cfg = config(airtable("a", view="main", filter="{Approved}=TRUE()"), derived("d", ["a"]))
+    assert isinstance(cfg.entry("d"), DerivedEntry)
+
+
+@pytest.mark.parametrize(
+    ("source", "message"),
+    [
+        ({"fields": []}, "at least 1"),
+        ({"fields": ["Name", "Name"]}, "more than once"),
+        ({"base": "notabase"}, "pattern"),
+    ],
+)
+def test_airtable_source_is_validated(source: dict[str, Any], message: str) -> None:
+    with pytest.raises(ValidationError, match=message):
+        config(airtable("a", **source))
+
+
+def test_airtable_cannot_be_a_mirror() -> None:
+    entry = airtable("a")
+    del entry["kind"]  # defaults to mirror
+    with pytest.raises(ValidationError):
+        config(entry)
 
 
 def test_derived_unknown_input_is_rejected() -> None:
