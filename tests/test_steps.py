@@ -173,7 +173,8 @@ def test_timeout_is_recorded_without_a_status() -> None:
     assert store.statuses["dcla-programs-funding"].failing_since is None  # no information
 
 
-def test_new_dataset_is_created_and_bound() -> None:
+@pytest.mark.parametrize("private", [False, True])
+def test_new_dataset_is_created_and_bound(private: bool) -> None:
     raw = CONFIG.model_dump(mode="json")
     raw["datasets"] = [
         {
@@ -183,6 +184,7 @@ def test_new_dataset_is_created_and_bound() -> None:
                 "url": "https://data.cityofnewyork.us",
                 "id": "y6fv-k6p7",
             },
+            "portal": {"private": private},
         }
     ]
     config = Config.model_validate(raw)
@@ -200,6 +202,7 @@ def test_new_dataset_is_created_and_bound() -> None:
     assert body["name"] == "cultureapolicy--y6fv-k6p7"
     assert "tags" not in body  # tags are pinned: never sent, not even on creation
     assert body["groups"] == [{"name": "cultureapolicy-group--harvesters"}]  # the default
+    assert body.get("private", False) is private  # omitted means CKAN's default, public
     assert result.action is SyncAction.CREATED
     assert store.bindings == {"brand-new": "new-record-id"}
 

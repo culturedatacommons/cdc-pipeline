@@ -110,12 +110,13 @@ class Metadata(_Strict):
 class PortalRef(_Strict):
     """Which CKAN record an entry writes to.
 
-    `id` binds to an existing record and survives renames. `name` is used only when the
-    pipeline creates a new record.
+    `id` binds to an existing record and survives renames. `name` and `private` are used
+    only when the pipeline creates a new record; after that, visibility belongs to curators.
     """
 
     id: Uuid | None = None
     name: CkanName | None = None
+    private: bool = False
 
 
 class MirrorEntry(_Strict):

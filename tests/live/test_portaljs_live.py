@@ -148,3 +148,35 @@ def test_record_can_be_added_to_a_collection(portal: PortalJS, record: dict[str,
     after = portal.get(record["id"])
     assert after is not None
     assert [g["name"] for g in after["groups"]] == [collection]
+
+
+def test_upload_and_replace(portal: PortalJS, record: dict[str, Any]) -> None:
+    """The upload path the derived datasets depend on (design §14.12)."""
+    first = portal.upload(
+        record["id"], b"a,b\n1,2\n", filename="probe.csv", name="Probe", format="CSV"
+    )
+    assert first.result is not None
+    resource_id, url1 = first.result["id"], first.result["url"]
+    with httpx.Client(timeout=60) as anonymous:  # files are public, even on a private record
+        assert anonymous.get(url1).content == b"a,b\n1,2\n"
+
+        again = portal.upload(
+            record["id"],
+            b"a,b\n3,4\n",
+            filename="probe.csv",
+            name="Probe",
+            format="CSV",
+            resource_id=resource_id,
+        )
+        assert again.result is not None
+        url2 = again.result["url"]
+        assert again.result["id"] == resource_id  # replaced in place...
+        assert url2 != url1  # ...but every upload gets a new URL
+        assert anonymous.get(url2).content == b"a,b\n3,4\n"
+        assert anonymous.get(url1).status_code == 200  # and old files stay up
+
+    live = portal.get(record["id"])
+    assert live is not None
+    assert [(r["id"], r["url"]) for r in live["resources"] if r["id"] == resource_id] == [
+        (resource_id, url2)
+    ]

@@ -288,6 +288,8 @@ def sync(
     )
     if isinstance(identity, Create) and payload is not None:
         payload["name"] = identity.name
+        if run.entry.portal.private:
+            payload["private"] = True
 
     if run.dry_run:
         record_id = identity.record_id if isinstance(identity, Bound) else None
