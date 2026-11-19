@@ -17,6 +17,7 @@ import psycopg
 import pytest
 from merge_helpers import rec, res
 
+from harvester import maintenance
 from harvester.merge.plan import build_plan
 from harvester.staleness import next_status
 from harvester.store.harvest import HarvestStore
@@ -117,3 +118,21 @@ def test_source_status_round_trip(store: HarvestStore) -> None:
     saved = store.source_status(SLUG)
     assert saved == second
     assert saved is not None and saved.due_for_stale_mark(now)
+
+
+def test_maintenance_clears_old_payloads_but_keeps_rows(
+    store: HarvestStore, conn: psycopg.Connection[Any]
+) -> None:
+    store.record_fetch(SLUG, RUN, http_status=200, duration_ms=1, payload={"old": True})
+    store.record_fetch(SLUG, RUN, http_status=200, duration_ms=1, payload={"new": True})
+    conn.execute(
+        "update harvest.raw_fetch set fetched_at = now() - interval '91 days'"
+        " where slug = %s and payload ? 'old'",
+        (SLUG,),
+    )
+    cleared = maintenance.clear_old_payloads(conn)
+    assert cleared >= 1
+    rows = conn.execute(
+        "select payload from harvest.raw_fetch where slug = %s order by id", (SLUG,)
+    ).fetchall()
+    assert rows == [(None,), ({"new": True},)]  # both rows kept; only the old body cleared

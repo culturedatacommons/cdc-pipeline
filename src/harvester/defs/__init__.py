@@ -9,15 +9,12 @@ machine, which is what a GitHub Actions job is.
 
 from __future__ import annotations
 
-import os
-from pathlib import Path
-
 import dagster as dg
 
-from harvester.config import Config, MirrorEntry, load_config
+from harvester.config import Config, MirrorEntry, load_default_config
 
 from .mirror import mirror_definitions
-from .resources import DEFAULT_CONFIG, Services, Settings
+from .resources import Services, Settings
 
 
 def build_definitions(
@@ -47,4 +44,4 @@ def build_definitions(
     )
 
 
-defs = build_definitions(load_config(Path(os.environ.get("HARVESTER_CONFIG", DEFAULT_CONFIG))))
+defs = build_definitions(load_default_config())

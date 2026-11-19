@@ -1,0 +1,37 @@
+name: Validate
+
+# Runs the pull request's own code, so it gets only read-only credentials: the database
+# role that can't write, and no portal API key. It can show what would change but can't
+# change anything.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write # to comment the preview
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run harvester check-config
+
+      # Pull requests from forks get no secrets at all, so they stop at the config check.
+      - name: Preview the next harvest
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        run: uv run harvester preview > preview.md
+        env:
+          DATABASE_URL_READONLY: ${{ secrets.DATABASE_URL_READONLY }}
+          SOURCE_API_KEY: ${{ secrets.SOURCE_API_KEY }}
+      - name: Comment the preview
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        # Edit this workflow's earlier comment if there is one, so a busy PR gets one comment.
+        run: >
+          gh pr comment "$PR" --body-file preview.md --edit-last
+          || gh pr comment "$PR" --body-file preview.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}

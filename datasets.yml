@@ -28,8 +28,9 @@ defaults:
       - contact_point
       - tags
       - groups
-    # Tags belong to curators. Socrata's free-form tags are never written.
-    pin: [tags]
+    # Tags and groups belong to curators. Socrata's free-form tags are never written, and
+    # groups are a portal-only way of organizing records that no source sends.
+    pin: [tags, groups]
   resources:
     key: source
     fields: [name, description, format]

@@ -8,6 +8,7 @@ live on `Config`, because no single entry can check them.
 
 from __future__ import annotations
 
+import os
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Annotated, Any, Literal, cast
@@ -369,6 +370,14 @@ def group_name(slug: str) -> str:
     return slug.replace("-", "_")
 
 
+DEFAULT_CONFIG_PATH = Path(__file__).resolve().parents[2] / "datasets.yml"
+
+
 def load_config(path: Path) -> Config:
     raw: Any = yaml.safe_load(path.read_text())
     return Config.model_validate(raw)
+
+
+def load_default_config() -> Config:
+    """datasets.yml from the repo, or the file named by HARVESTER_CONFIG."""
+    return load_config(Path(os.environ.get("HARVESTER_CONFIG", DEFAULT_CONFIG_PATH)))

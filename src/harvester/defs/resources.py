@@ -5,7 +5,6 @@ from __future__ import annotations
 import os
 from collections.abc import Generator
 from contextlib import contextmanager
-from pathlib import Path
 
 import dagster as dg
 import httpx
@@ -15,8 +14,6 @@ from harvester.config import Target
 from harvester.steps import StateStore
 from harvester.store.harvest import HarvestStore
 from harvester.targets.portaljs import PortalJS
-
-DEFAULT_CONFIG = Path(__file__).resolve().parents[3] / "datasets.yml"
 
 
 # Dagster's docs subclass ConfigurableResource without a type argument; pyright's strict

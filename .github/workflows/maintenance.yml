@@ -1,0 +1,29 @@
+name: Maintenance
+
+# Monthly cleanup that keeps the database within the Supabase Free plan's limits: clears
+# raw source responses older than 90 days and deletes Dagster run history older than 180.
+on:
+  schedule:
+    - cron: "0 7 1 * *" # 07:00 UTC on the 1st of each month
+  workflow_dispatch:
+
+# Shares the harvest's group so the two never run at the same time.
+concurrency:
+  group: harvest
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  maintain:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run harvester maintain
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DAGSTER_HOME: ${{ github.workspace }}/dagster_home

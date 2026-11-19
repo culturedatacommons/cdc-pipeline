@@ -190,6 +190,13 @@ class HarvestStore:
         ).fetchone()
         return SourceStatus(*row) if row else None
 
+    def all_source_statuses(self) -> dict[str, SourceStatus]:
+        rows = self._conn.execute(
+            "select slug, last_status, last_checked_at, failing_since, marked_stale_at"
+            " from harvest.source_status order by slug"
+        ).fetchall()
+        return {row[0]: SourceStatus(*row[1:]) for row in rows}
+
     def save_source_status(self, slug: str, status: SourceStatus) -> None:
         self._conn.execute(
             "insert into harvest.source_status"
