@@ -70,5 +70,14 @@ def test_wrong_record_is_refused() -> None:
 
 
 def test_missing_records_are_refused() -> None:
-    assert not check(None, record("canonical", [CSV])).safe
+    missing = check(None, record("canonical", [CSV]))
+    assert not missing.safe and not missing.already_retired
+    assert missing.problems == ("not found",)
     assert not check(record("cultureapolicy--fc69-ufed", [CSV]), None).safe
+
+
+def test_already_deleted_duplicate_is_reported_as_retired() -> None:
+    result = check({**record("cultureapolicy--fc69-ufed", [CSV]), "state": "deleted"}, None)
+    assert result.already_retired
+    assert not result.safe  # nothing left to delete
+    assert result.problems == ()

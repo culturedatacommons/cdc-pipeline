@@ -195,3 +195,21 @@ def test_source_url_matches_the_existing_extra() -> None:
 
 def test_group_name() -> None:
     assert group_name("dcla-programs-funding") == "dcla_programs_funding"
+
+
+def test_collections_combine_defaults_and_entry() -> None:
+    data = copy.deepcopy(BASE)
+    data["defaults"] = {"merge": {"fields": ["title", "groups"]}, "collections": ["org-group--all"]}
+    data["datasets"] = [socrata("a", "aaaa-aaaa", collections=["org-group--maps"])]
+    cfg = Config.model_validate(data)
+    entry = cfg.entry("a")
+    assert isinstance(entry, MirrorEntry)
+    assert cfg.collections_for(entry) == {"org-group--all", "org-group--maps"}
+
+
+def test_collections_require_groups_to_be_governed() -> None:
+    data = copy.deepcopy(BASE)  # governed fields: title, notes, tags
+    data["defaults"]["collections"] = ["org-group--all"]
+    data["datasets"] = [socrata("a", "aaaa-aaaa")]
+    with pytest.raises(ValidationError, match=r"`groups` must be in defaults\.merge\.fields"):
+        Config.model_validate(data)

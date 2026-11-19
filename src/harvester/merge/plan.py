@@ -71,11 +71,16 @@ def build_plan(
     pinned: frozenset[str] = frozenset(),
     retired_extras: frozenset[str] = frozenset(),
     seed: SeedDecisions | None = None,
+    collections: frozenset[str] = frozenset(),
 ) -> Plan:
     """`theirs` defines the governed fields; base and ours are read for the same fields.
 
     `retired_extras` are removed whenever the plan writes (e.g. `Last Harvested At`,
     now `Last Updated From Source`), except on cold start, which changes nothing.
+
+    `collections` are added to the record's `groups` after the merge, and never removed.
+    They come from config, not upstream, so they never enter theirs or the snapshot. On
+    cold start they wait for the next run, since cold start changes nothing.
     """
     if ours is None:
         if base is not None:
@@ -84,14 +89,14 @@ def build_plan(
             raise ValueError("snapshot exists but the portal record doesn't")
         if seed is not None:
             raise ValueError("seed decisions apply only to existing records")
-        return _create(theirs, pinned)
+        return _create(theirs, pinned, collections)
     if base is None:
         if seed is None:
             return _cold_start(ours, theirs)
-        return _seed(ours, theirs, seed, pinned, retired_extras)
+        return _seed(ours, theirs, seed, pinned, retired_extras, collections)
     if seed is not None:
         raise ValueError("seed decisions apply only before the first snapshot")
-    return _normal(base, ours, theirs, pinned, retired_extras)
+    return _normal(base, ours, theirs, pinned, retired_extras, collections)
 
 
 def should_advance_snapshot(plan: Plan, *, dry_run: bool, write_succeeded: bool) -> bool:
@@ -109,7 +114,7 @@ def should_advance_snapshot(plan: Plan, *, dry_run: bool, write_succeeded: bool)
 # --- Modes -------------------------------------------------------------------------------
 
 
-def _create(theirs: Record, pinned: frozenset[str]) -> Plan:
+def _create(theirs: Record, pinned: frozenset[str], collections: frozenset[str]) -> Plan:
     # A pinned field is never taken from upstream, including on creation: the record
     # starts with it empty, for curators to fill in.
     decisions: list[FieldDecision] = []
@@ -118,6 +123,7 @@ def _create(theirs: Record, pinned: frozenset[str]) -> Plan:
         value, decision = (None, Decision.PINNED) if f in pinned else (t, Decision.CREATED)
         fields[f] = value
         decisions.append(FieldDecision(f, None, None, t, value, decision))
+    _ensure_collections(fields, decisions, collections)
     resources = tuple(ResourceDecision(k, Action.ADD) for k in theirs.resources)
     result = Record(fields=fields, resources=theirs.resources, extras=theirs.extras)
     changes: dict[str, Any] = {f: v for f, v in fields.items() if v is not None}
@@ -148,6 +154,7 @@ def _seed(
     seed: SeedDecisions,
     pinned: frozenset[str],
     retired_extras: frozenset[str],
+    collections: frozenset[str],
 ) -> Plan:
     decisions: list[FieldDecision] = []
     fields: dict[str, Value] = {}
@@ -161,6 +168,7 @@ def _seed(
             value, decision = o, Decision.SEED_KEEP
         fields[f] = value
         decisions.append(FieldDecision(f, None, o, t, value, decision))
+    _ensure_collections(fields, decisions, collections)
 
     # Nothing is removed without a base; only approved upstream additions are added.
     resources: dict[str, Resource] = dict(ours.resources)
@@ -185,6 +193,7 @@ def _normal(
     theirs: Record,
     pinned: frozenset[str],
     retired_extras: frozenset[str],
+    collections: frozenset[str],
 ) -> Plan:
     decisions: list[FieldDecision] = []
     fields: dict[str, Value] = {}
@@ -196,6 +205,7 @@ def _normal(
             value, decision = three_way(b, o, t)
         fields[f] = value
         decisions.append(FieldDecision(f, b, o, t, value, decision))
+    _ensure_collections(fields, decisions, collections)
 
     resource_fields = _resource_fields(base, ours, theirs)
     resources, resource_decisions = merge_resources(
@@ -207,6 +217,24 @@ def _normal(
 
 
 # --- Helpers -----------------------------------------------------------------------------
+
+
+def _ensure_collections(
+    fields: dict[str, Value], decisions: list[FieldDecision], collections: frozenset[str]
+) -> None:
+    """Add the configured collections to `groups`, keeping every collection already there."""
+    if not collections:
+        return
+    current = fields.get("groups")
+    merged = tuple(sorted(set(current or ()) | collections))
+    if merged == current:
+        return
+    fields["groups"] = merged
+    for i, d in enumerate(decisions):
+        if d.field == "groups":
+            decisions[i] = FieldDecision(
+                d.field, d.base, d.ours, d.theirs, merged, Decision.ENSURED
+            )
 
 
 def _merge_extras(

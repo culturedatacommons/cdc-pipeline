@@ -138,3 +138,13 @@ def test_test_mode_refuses_a_curated_record(portal: PortalJS) -> None:
     """Only reads: the guard looks the record up and refuses before any write."""
     with pytest.raises(ProtectedRecordError):
         portal.write(CURATED_RECORD_ID, {"title": "must never be sent"})
+
+
+def test_record_can_be_added_to_a_collection(portal: PortalJS, record: dict[str, Any]) -> None:
+    """CKAN only lets a key add a record to a collection its user may edit. The test record
+    is private, so it never shows publicly in the collection, and is deleted afterwards."""
+    [collection] = sorted(CONFIG.defaults.collections)
+    portal.write(record["id"], {"groups": [{"name": collection}]})
+    after = portal.get(record["id"])
+    assert after is not None
+    assert [g["name"] for g in after["groups"]] == [collection]

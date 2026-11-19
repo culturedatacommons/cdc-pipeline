@@ -259,7 +259,9 @@ def _find_source(url: str) -> int:
 
 def _retire_duplicates(*, apply: bool) -> int:
     config = load_default_config()
-    api_key = _env("PORTALJS_CLOUD_API_KEY") if apply else _optional("PORTALJS_CLOUD_API_KEY")
+    # Required even to check: only an authorized key can see a soft-deleted record, and
+    # telling "already retired" from "missing" depends on it.
+    api_key = _env("PORTALJS_CLOUD_API_KEY")
     duplicates = seed.load_duplicates()
     entries: dict[str, tuple[MirrorEntry, str]] = {}  # entry, canonical record id
     for slug in duplicates:  # every entry is validated before anything is deleted
@@ -280,7 +282,7 @@ def _retire_duplicates(*, apply: bool) -> int:
                 expected_source_url=source.source_url
                 if isinstance(source, SocrataSource)
                 else None,
-                duplicate=portal.get(duplicate.id),
+                duplicate=portal.get(duplicate.id, include_deleted=True),
                 canonical=portal.get(canonical_id),
                 resource_key=resource_key_for(entry),
             )
@@ -288,14 +290,16 @@ def _retire_duplicates(*, apply: bool) -> int:
 
         # Only after every check: safe duplicates are deleted, refused ones are reported.
         for duplicate, check in checks:
-            if not check.safe:
+            if check.already_retired:
+                print(f"retired  {duplicate.name}: already soft-deleted; nothing to do")
+            elif not check.safe:
                 print(f"REFUSED  {duplicate.name}: " + "; ".join(check.problems))
             elif apply:
                 portal.delete(duplicate.id)
                 print(f"deleted  {duplicate.name} (soft delete; a sysadmin can restore it)")
             else:
                 print(f"ok       {duplicate.name}: would be soft-deleted with --apply")
-    return 0 if all(check.safe for _, check in checks) else 1
+    return 0 if all(check.safe or check.already_retired for _, check in checks) else 1
 
 
 def _optional(name: str) -> str | None:

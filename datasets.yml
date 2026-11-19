@@ -34,6 +34,9 @@ defaults:
   resources:
     key: source
     fields: [name, description, format]
+  # Portal collections every record is kept in, in addition to any a curator adds. A
+  # dataset can list more under its own `collections:`. Membership is only ever added.
+  collections: [cultureapolicy-group--harvesters]
 
 datasets:
   - slug: dcla-programs-funding
@@ -75,6 +78,7 @@ datasets:
       id: fc69-ufed
     portal:
       id: 5c41ced1-2d16-406f-a457-8dab1a123f1a   # cultureapolicy--parks-permit-areas-map
+    collections: [cultureapolicy-group--maps]
 
   - slug: outdoor-public-art-inventory
     source:

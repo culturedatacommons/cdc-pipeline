@@ -53,6 +53,9 @@ class ResourceSettings(_Strict):
 class Defaults(_Strict):
     merge: MergeSettings
     resources: ResourceSettings = ResourceSettings()
+    # Portal collections (CKAN groups) every written record is kept in. See
+    # `Config.collections_for`.
+    collections: tuple[CkanName, ...] = ()
 
 
 class MergeOverride(_Strict):
@@ -121,6 +124,7 @@ class MirrorEntry(_Strict):
     source: MirrorSource
     portal: PortalRef = PortalRef()
     merge: MergeOverride = MergeOverride()
+    collections: tuple[CkanName, ...] = ()
     metadata: Metadata | None = None
 
     @model_validator(mode="after")
@@ -183,6 +187,7 @@ class DerivedEntry(_Strict):
     metadata: Metadata
     portal: PortalRef = PortalRef()
     merge: MergeOverride = MergeOverride()
+    collections: tuple[CkanName, ...] = ()
 
     @model_validator(mode="after")
     def _license_required(self) -> DerivedEntry:
@@ -226,6 +231,7 @@ class Config(_Strict):
     def _cross_entry_rules(self) -> Config:
         problems = [
             *self._duplicate_slugs(),
+            *self._collections_without_groups(),
             *self._bad_pins(),
             *self._duplicate_sources(),
             *self._duplicate_portal_refs(),
@@ -247,6 +253,14 @@ class Config(_Strict):
     def governed_fields(self) -> tuple[str, ...]:
         return self.defaults.merge.fields
 
+    def collections_for(self, entry: WrittenEntry) -> frozenset[str]:
+        """Collections the record must belong to: the defaults plus the entry's own.
+
+        Membership is only ever added. Collections a curator adds on the portal are kept,
+        and a collection removed from this file is not removed from records already in it.
+        """
+        return frozenset(self.defaults.collections) | frozenset(entry.collections)
+
     def pinned_fields(self, entry: WrittenEntry) -> frozenset[str]:
         return frozenset(self.defaults.merge.pin) | frozenset(entry.merge.pin)
 
@@ -266,6 +280,14 @@ class Config(_Strict):
         for entry in self.datasets:
             (dupes if entry.slug in seen else seen).add(entry.slug)
         return [f"slug {slug!r} is used more than once" for slug in sorted(dupes)]
+
+    def _collections_without_groups(self) -> list[str]:
+        configured = bool(self.defaults.collections) or any(
+            not isinstance(e, InputEntry) and e.collections for e in self.datasets
+        )
+        if configured and "groups" not in self.governed_fields():
+            return ["collections are set, so `groups` must be in defaults.merge.fields"]
+        return []
 
     def _bad_pins(self) -> list[str]:
         governed = set(self.governed_fields())

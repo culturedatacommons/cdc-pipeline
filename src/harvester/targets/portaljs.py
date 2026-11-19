@@ -100,8 +100,9 @@ class PortalJS:
 
     # --- Reads ---------------------------------------------------------------------------
 
-    def get(self, id_or_name: str) -> dict[str, Any] | None:
-        """The live record, or None if there's no such record (or it's deleted)."""
+    def get(self, id_or_name: str, *, include_deleted: bool = False) -> dict[str, Any] | None:
+        """The live record, or None if there's no such record. A soft-deleted record counts
+        as absent unless `include_deleted`; seeing one needs an API key with access."""
         try:
             body = get_json(
                 self._client,
@@ -114,7 +115,9 @@ class PortalJS:
                 return None
             raise
         record = cast(dict[str, Any], body["result"])
-        return None if record.get("state") == "deleted" else record
+        if record.get("state") == "deleted" and not include_deleted:
+            return None
+        return record
 
     def org_records(self) -> list[dict[str, Any]]:
         """Every record in the org that this key can see, private ones included."""

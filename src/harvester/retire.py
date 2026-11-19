@@ -26,10 +26,12 @@ class RetireCheck:
     slug: str
     duplicate_name: str
     problems: tuple[str, ...]
+    already_retired: bool = False
 
     @property
     def safe(self) -> bool:
-        return not self.problems
+        """Safe to soft-delete now. An already retired duplicate needs nothing more."""
+        return not self.problems and not self.already_retired
 
 
 def check_duplicate(
@@ -43,7 +45,9 @@ def check_duplicate(
 ) -> RetireCheck:
     problems: list[str] = []
     if duplicate is None:
-        return RetireCheck(slug, expected_name, ("not found, or already deleted",))
+        return RetireCheck(slug, expected_name, ("not found",))
+    if duplicate.get("state") == "deleted":
+        return RetireCheck(slug, expected_name, (), already_retired=True)
     if canonical is None:
         problems.append("the canonical record wasn't found; refusing to delete its duplicate")
     if duplicate.get("name") != expected_name:

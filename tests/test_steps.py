@@ -199,6 +199,7 @@ def test_new_dataset_is_created_and_bound() -> None:
     assert action == "package_create"
     assert body["name"] == "cultureapolicy--y6fv-k6p7"
     assert "tags" not in body  # tags are pinned: never sent, not even on creation
+    assert body["groups"] == [{"name": "cultureapolicy-group--harvesters"}]  # the default
     assert result.action is SyncAction.CREATED
     assert store.bindings == {"brand-new": "new-record-id"}
 

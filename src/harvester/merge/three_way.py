@@ -21,6 +21,8 @@ class Decision(StrEnum):
     ADOPTED = "adopted"
     SEED_KEEP = "seed_keep"
     SEED_TAKE = "seed_take"
+    # Added to the collections listed in datasets.yml (only `groups`).
+    ENSURED = "ensured"
 
 
 @dataclass(frozen=True)

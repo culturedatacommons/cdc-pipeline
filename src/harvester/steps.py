@@ -238,6 +238,7 @@ def plan_sync(
         pinned=run.config.pinned_fields(run.entry),
         retired_extras=RETIRED_EXTRAS,
         seed=decisions,
+        collections=run.config.collections_for(run.entry),
     )
     store.record_decisions(run.slug, run.run_id, plan, dry_run=run.dry_run)
     return plan

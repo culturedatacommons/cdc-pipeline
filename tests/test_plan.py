@@ -217,3 +217,54 @@ def test_resource_change_sends_the_whole_list() -> None:
     theirs = rec(resources={"k": res("u"), "new": res("n")})
     plan = build_plan(base=base, ours=ours, theirs=theirs)
     assert set(plan.changes["resources"]) == {"k", "mine", "new"}
+
+
+# --- Collections -----------------------------------------------------------------------
+
+HARVESTERS = frozenset({"org-group--harvesters"})
+PINNED = frozenset({"groups"})
+
+
+def test_new_record_starts_in_the_configured_collections() -> None:
+    plan = build_plan(
+        base=None,
+        ours=None,
+        theirs=rec({"title": "T", "groups": None}),
+        pinned=PINNED,
+        collections=HARVESTERS,
+    )
+    assert plan.changes["groups"] == ("org-group--harvesters",)
+    assert decisions(plan.fields)["groups"] is Decision.ENSURED
+
+
+def test_missing_collection_is_added_and_curator_collections_kept() -> None:
+    upstream = rec({"groups": None})
+    plan = build_plan(
+        base=upstream,
+        ours=rec({"groups": ("org-group--maps",)}),
+        theirs=upstream,
+        pinned=PINNED,
+        collections=HARVESTERS,
+    )
+    assert plan.changes == {"groups": ("org-group--harvesters", "org-group--maps")}
+
+
+def test_record_already_in_the_collection_needs_no_write() -> None:
+    upstream = rec({"groups": None})
+    ours = rec({"groups": ("org-group--harvesters", "org-group--maps")})
+    plan = build_plan(
+        base=upstream, ours=ours, theirs=upstream, pinned=PINNED, collections=HARVESTERS
+    )
+    assert plan.is_empty
+    assert decisions(plan.fields)["groups"] is Decision.PINNED
+
+
+def test_cold_start_waits_to_add_collections() -> None:
+    plan = build_plan(
+        base=None,
+        ours=rec({"groups": None}),
+        theirs=rec({"groups": None}),
+        pinned=PINNED,
+        collections=HARVESTERS,
+    )
+    assert plan.mode is Mode.COLD_START and plan.is_empty
