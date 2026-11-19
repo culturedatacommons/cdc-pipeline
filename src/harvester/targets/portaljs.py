@@ -116,6 +116,30 @@ class PortalJS:
         record = cast(dict[str, Any], body["result"])
         return None if record.get("state") == "deleted" else record
 
+    def org_records(self) -> list[dict[str, Any]]:
+        """Every record in the org that this key can see, private ones included."""
+        records: list[dict[str, Any]] = []
+        while True:
+            body = get_json(
+                self._client,
+                f"{self._base}/package_search",
+                headers=self._headers,
+                params={
+                    "fq": f"organization:{self.org}",
+                    "rows": "100",
+                    "start": str(len(records)),
+                    "include_private": "true",
+                    # A fixed order, so a record updated while paging can't shift the
+                    # offsets and be skipped.
+                    "sort": "id asc",
+                },
+            )
+            result = cast(dict[str, Any], body["result"])
+            batch = cast(list[dict[str, Any]], result["results"])
+            records += batch
+            if not batch or len(records) >= int(result["count"]):
+                return records
+
     # --- Writes --------------------------------------------------------------------------
 
     def create(self, package: Mapping[str, Any]) -> Write:

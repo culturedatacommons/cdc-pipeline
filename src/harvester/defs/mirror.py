@@ -21,6 +21,7 @@ import dagster as dg
 from harvester.config import Config, MirrorEntry, group_name
 from harvester.identity import Bound, Create, Fail
 from harvester.merge.plan import Mode, Plan
+from harvester.seed import load_seed_decisions
 from harvester.steps import (
     PortalState,
     Run,
@@ -103,7 +104,10 @@ def mirror_definitions(
     ) -> Plan:
         """The three-way merge's decisions, each recorded in harvest.merge_decision."""
         with services.store() as store:
-            plan = plan_sync(run_for(context, settings), upstream, portal_state, store=store)
+            seed = load_seed_decisions(config).get(entry.slug) if settings.seed else None
+            plan = plan_sync(
+                run_for(context, settings), upstream, portal_state, store=store, seed=seed
+            )
         context.add_output_metadata(
             {
                 "mode": plan.mode.value,

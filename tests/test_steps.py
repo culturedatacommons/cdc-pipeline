@@ -11,20 +11,23 @@ import httpx
 import pytest
 from fakes import FakeServer, FakeStore, fixture
 
-from harvester.config import Config, MirrorEntry, load_config
+from harvester.config import Config, MirrorEntry, SocrataSource, load_config
 from harvester.identity import Bound, Create
 from harvester.merge.plan import Mode
+from harvester.seed import ReviewedSeed, SeedOutOfDate, report_entry, reviewed
+from harvester.sources.socrata import map_view
 from harvester.steps import (
     ColdStartRefused,
     Run,
     StepError,
     SyncAction,
     fetch_upstream,
+    normalizer,
     plan_sync,
     read_portal,
     sync,
 )
-from harvester.targets.portaljs import LAST_UPDATED_EXTRA, PortalJS
+from harvester.targets.portaljs import LAST_UPDATED_EXTRA, RETIRED_EXTRAS, PortalJS
 
 CONFIG = load_config(Path(__file__).resolve().parents[1] / "datasets.yml")
 
@@ -37,8 +40,13 @@ def no_retry_delay(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("harvester.http.time.sleep", no_sleep)
 
 
-ENTRY = CONFIG.entry("dcla-programs-funding")
-assert isinstance(ENTRY, MirrorEntry)
+def _mirror(slug: str) -> MirrorEntry:
+    entry = CONFIG.entry(slug)
+    assert isinstance(entry, MirrorEntry)
+    return entry
+
+
+ENTRY = _mirror("dcla-programs-funding")
 RECORD_ID = "d373cc35-0ed1-4914-a86e-cca6e4e2c0e7"
 VIEW = fixture("socrata/y6fv-k6p7.json")
 RECORD = fixture(f"portal/{RECORD_ID}.json")
@@ -193,3 +201,71 @@ def test_new_dataset_is_created_and_bound() -> None:
     assert "tags" not in body  # tags are pinned: never sent, not even on creation
     assert result.action is SyncAction.CREATED
     assert store.bindings == {"brand-new": "new-record-id"}
+
+
+def reviewed_seed(server: FakeServer, take: set[str]) -> ReviewedSeed:
+    """A seed file as the report would write it today, with `take` set to take_upstream."""
+    norm = normalizer(CONFIG, ENTRY)
+    assert isinstance(ENTRY.source, SocrataSource)
+    entry = report_entry(
+        ours=norm(server.records[RECORD_ID]),
+        theirs=norm(map_view(server.views["y6fv-k6p7"], ENTRY.source)),
+        duplicate=None,
+        pinned=CONFIG.pinned_fields(ENTRY),
+        retired_extras=RETIRED_EXTRAS,
+    )
+    for field in take:
+        entry.fields[field].decision = "take_upstream"
+    return reviewed(entry)
+
+
+def test_seed_run_applies_only_reviewed_fields_then_syncs_normally() -> None:
+    """The seed replaces the cold start for records that predate the pipeline."""
+    server, store, client, portal = setup()
+    seed = reviewed_seed(server, {"notes"})
+    run = make_run(False)
+    upstream = fetch_upstream(run, http=client, store=store, app_token=None)
+    state = read_portal(run, portal=portal, store=store)
+    plan = plan_sync(run, upstream, state, store=store, seed=seed)
+    assert plan.mode is Mode.SEED
+    result = sync(run, upstream, state, plan, portal=portal, store=store)
+
+    [(action, body)] = server.writes
+    assert action == "package_patch"
+    assert body["notes"].startswith("Dataset contains the annual DCLA")  # taken from upstream
+    assert "title" not in body and "groups" not in body  # not listed, or pinned: untouched
+    assert result.snapshot_advanced
+    assert store.bindings == {"dcla-programs-funding": RECORD_ID}
+
+    # Running the seed again (say, after another dataset failed) ignores it here: this
+    # dataset is seeded, and with nothing changed upstream it writes nothing.
+    server.records[RECORD_ID]["notes"] = body["notes"]
+    server.records[RECORD_ID]["extras"] = body["extras"]
+    server.writes.clear()
+    upstream = fetch_upstream(run, http=client, store=store, app_token=None)
+    state = read_portal(run, portal=portal, store=store)
+    plan = plan_sync(run, upstream, state, store=store, seed=seed)
+    assert plan.mode is Mode.NORMAL and plan.is_empty
+
+
+def test_seed_is_refused_if_upstream_changed_after_review() -> None:
+    server, store, client, portal = setup()
+    seed = reviewed_seed(server, {"notes"})
+    server.views["y6fv-k6p7"] = {**VIEW, "description": "Changed after the review."}
+    run = make_run(False)
+    upstream = fetch_upstream(run, http=client, store=store, app_token=None)
+    state = read_portal(run, portal=portal, store=store)
+    with pytest.raises(SeedOutOfDate, match="notes changed since it was reviewed"):
+        plan_sync(run, upstream, state, store=store, seed=seed)
+    assert server.writes == []
+
+
+def test_cold_start_after_reset_snapshot_is_allowed() -> None:
+    """A record the pipeline has synced before keeps its binding, so after a reset (e.g.
+    a portal restore) the next real run adopts it instead of failing every day."""
+    server, store, client, portal = setup()
+    store.bindings["dcla-programs-funding"] = RECORD_ID  # synced before; snapshots deleted
+    _, _, plan, result = run_all(make_run(False), server, store, client, portal)
+    assert plan.mode is Mode.COLD_START
+    assert result.action is SyncAction.NONE and server.writes == []
+    assert result.snapshot_advanced

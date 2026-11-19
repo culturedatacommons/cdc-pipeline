@@ -118,6 +118,15 @@ class HarvestStore:
         )
         return True
 
+    def delete_snapshots(self, slug: str) -> int:
+        """Forget upstream history for a slug, so its next run is a cold start and adopts
+        the portal as it is. For after a portal restore, when the record went back to
+        older values that would otherwise look like curator edits."""
+        cursor = self._conn.execute(
+            "delete from harvest.upstream_snapshot where slug = %s", (slug,)
+        )
+        return cursor.rowcount
+
     # --- Decisions -----------------------------------------------------------------------
 
     def record_decisions(self, slug: str, run_id: str, plan: Plan, *, dry_run: bool) -> int:

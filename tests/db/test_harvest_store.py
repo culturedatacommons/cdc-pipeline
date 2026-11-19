@@ -136,3 +136,12 @@ def test_maintenance_clears_old_payloads_but_keeps_rows(
         "select payload from harvest.raw_fetch where slug = %s order by id", (SLUG,)
     ).fetchall()
     assert rows == [(None,), ({"new": True},)]  # both rows kept; only the old body cleared
+
+
+def test_reset_deletes_a_slugs_snapshots_only(store: HarvestStore) -> None:
+    store.advance_snapshot(SLUG, RUN, rec({"title": "a"}))
+    store.advance_snapshot(SLUG, RUN, rec({"title": "b"}))
+    store.advance_snapshot("zz-test-other", RUN, rec({"title": "c"}))
+    assert store.delete_snapshots(SLUG) == 2
+    assert store.latest_snapshot(SLUG) is None
+    assert store.latest_snapshot("zz-test-other") is not None

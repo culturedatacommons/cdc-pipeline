@@ -10,7 +10,22 @@ Pure: the caller looks records up and passes in what it found.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
+from typing import Any, cast
+
+
+def source_url_of(record: Mapping[str, Any] | None) -> str | None:
+    """A portal record's `Source URL` extra, without a trailing slash; None if absent.
+
+    Every comparison of source URLs goes through this, so they all agree on trailing
+    slashes.
+    """
+    if record is None:
+        return None
+    extras = cast(list[Mapping[str, Any]], record.get("extras") or [])
+    value = next((e.get("value") for e in extras if e.get("key") == "Source URL"), None)
+    return str(value).rstrip("/") if value else None
 
 
 @dataclass(frozen=True)
@@ -67,7 +82,8 @@ def resolve_identity(
     if wanted:
         if record_by_id is None or record_by_id.id != wanted:
             return Fail(f"bound record {wanted} doesn't exist on the portal")
-        if expected_source_url is not None and record_by_id.source_url != expected_source_url:
+        expected = expected_source_url.rstrip("/") if expected_source_url else None
+        if expected is not None and record_by_id.source_url != expected:
             return Fail(
                 f"record {record_by_id.name} has Source URL {record_by_id.source_url!r}, "
                 f"expected {expected_source_url!r}"

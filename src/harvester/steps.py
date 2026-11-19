@@ -23,9 +23,18 @@ import httpx
 
 from harvester.config import Config, MirrorEntry, SocrataSource
 from harvester.http import HttpError
-from harvester.identity import Bound, Create, Fail, Identity, PortalRecord, resolve_identity
+from harvester.identity import (
+    Bound,
+    Create,
+    Fail,
+    Identity,
+    PortalRecord,
+    resolve_identity,
+    source_url_of,
+)
 from harvester.merge.normalize import Record, full_url_key, normalize
 from harvester.merge.plan import Mode, Plan, SeedDecisions, build_plan
+from harvester.seed import ReviewedSeed, SeedOutOfDate
 from harvester.sources import socrata
 from harvester.staleness import SourceStatus, next_status
 from harvester.targets.portaljs import (
@@ -67,10 +76,11 @@ class Run:
     entry: MirrorEntry
     run_id: str
     dry_run: bool
-    # A real (not dry) cold start adopts the portal's values as curated, permanently. For
-    # the records that predate this pipeline that would lock in months of stale values, so
-    # they go through the reviewed seed instead, and a real cold start must be allowed
-    # explicitly.
+    # A real (not dry) cold start adopts the portal's values as curated, permanently. That's
+    # right for a record the pipeline has synced before (after `reset-snapshot`), but not
+    # for one it never has: the records that predate the pipeline would lock in months of
+    # stale values. Those go through the reviewed seed, so a real cold start of a record
+    # with no binding must be allowed explicitly.
     allow_cold_start: bool = False
 
     @property
@@ -197,19 +207,37 @@ def plan_sync(
     portal_state: PortalState,
     *,
     store: StateStore,
-    seed: SeedDecisions | None = None,
+    seed: ReviewedSeed | None = None,
 ) -> Plan:
+    """`seed` applies only before a dataset's first snapshot. A dataset that has already
+    been seeded ignores it and syncs normally, so the seed can safely be run again after a
+    partial failure."""
     if upstream.theirs is None:
         raise StepError("upstream wasn't fetched; upstream_reachable should have blocked this")
     if isinstance(portal_state.identity, Fail):
         raise StepError(f"identity failed: {portal_state.identity.reason}")
+    base = store.latest_snapshot(run.slug)
+    decisions: SeedDecisions | None = None
+    if seed is not None and base is None and portal_state.ours is not None:
+        problems = seed.problems(
+            ours=portal_state.ours,
+            theirs=upstream.theirs,
+            pinned=run.config.pinned_fields(run.entry),
+        )
+        if problems:
+            raise SeedOutOfDate(
+                f"{run.slug}: "
+                + "; ".join(problems)
+                + ". Regenerate the seed report and review it again."
+            )
+        decisions = seed.decisions
     plan = build_plan(
-        base=store.latest_snapshot(run.slug),
+        base=base,
         ours=portal_state.ours,
         theirs=upstream.theirs,
         pinned=run.config.pinned_fields(run.entry),
         retired_extras=RETIRED_EXTRAS,
-        seed=seed,
+        seed=decisions,
     )
     store.record_decisions(run.slug, run.run_id, plan, dry_run=run.dry_run)
     return plan
@@ -235,10 +263,16 @@ def sync(
     theirs = upstream.theirs
     if theirs is None or isinstance(identity, Fail):
         raise StepError("sync reached without upstream data or a valid identity")
-    if plan.mode is Mode.COLD_START and not run.dry_run and not run.allow_cold_start:
+    never_synced = isinstance(identity, Bound) and identity.new_binding
+    if (
+        plan.mode is Mode.COLD_START
+        and never_synced
+        and not run.dry_run
+        and not run.allow_cold_start
+    ):
         raise ColdStartRefused(
-            f"{run.slug} has no snapshot yet. Existing records go through the reviewed seed; "
-            "a real cold start must be allowed explicitly"
+            f"{run.slug} has never been synced and has no snapshot. Records that predate the "
+            "pipeline go through the reviewed seed; a real cold start must be allowed explicitly"
         )
 
     payload = (
@@ -289,9 +323,9 @@ def resource_key_for(entry: MirrorEntry) -> Callable[[str], str]:
 def _portal_record(raw: Mapping[str, Any] | None) -> PortalRecord | None:
     if raw is None:
         return None
-    extras = cast(list[Mapping[str, Any]], raw.get("extras") or [])
-    source_url = next((e.get("value") for e in extras if e.get("key") == "Source URL"), None)
-    return PortalRecord(id=str(raw["id"]), name=str(raw.get("name", "")), source_url=source_url)
+    return PortalRecord(
+        id=str(raw["id"]), name=str(raw.get("name", "")), source_url=source_url_of(raw)
+    )
 
 
 def _iso(moment: Any) -> str:

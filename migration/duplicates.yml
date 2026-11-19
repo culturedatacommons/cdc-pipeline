@@ -1,0 +1,29 @@
+# Records created by the old harvester after curators renamed the originals.
+#
+# In May 2026 curators renamed six harvested records. The old harvester looked records up
+# by a name derived from the Socrata ID, didn't find them, and created these uncurated
+# copies. The curated originals are the records `datasets.yml` binds to; these are to be
+# soft-deleted once the originals are syncing (`harvester retire-duplicates`).
+#
+# Each copy also holds what upstream said on 2026-05-17, untouched by curators, which the
+# seed report shows as a hint.
+
+duplicates:
+  citywide-marketing-directory:
+    id: 6c17c1df-b06d-4be9-bc56-c3f65da2ef87
+    name: cultureapolicy--gc4z-q69i
+  parks-permit-areas:
+    id: f85f87cc-37ce-462f-949d-048389737d8e
+    name: cultureapolicy--c5vm-g2dk
+  art-in-doe-buildings:
+    id: 5e20151a-3fe7-4566-ba9d-2f740b0f3c1d
+    name: cultureapolicy--8a4n-zmpj
+  parks-permit-areas-map:
+    id: 815eb983-565f-49cc-9079-af1e00d901e1
+    name: cultureapolicy--fc69-ufed
+  outdoor-public-art-inventory:
+    id: 0ccbb29f-6579-4c78-9d61-9f685dd98e2d
+    name: cultureapolicy--2pg3-gcaa
+  nyc-parks-monuments:
+    id: d212faf3-be8d-4699-ae3a-47a38d9024b6
+    name: cultureapolicy--6rrm-vxj9

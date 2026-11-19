@@ -29,6 +29,9 @@ class Settings(dg.ConfigurableResource):  # pyright: ignore[reportMissingTypeArg
     allow_cold_start: bool = False
     # Restricts portal writes to private `zz-test-` records.
     test_mode: bool = False
+    # Apply the reviewed decisions in migration/seed-decisions.yml to the records listed
+    # there, instead of a cold start. Used once, for records that predate the pipeline.
+    seed: bool = False
 
 
 class Services(dg.ConfigurableResource):  # pyright: ignore[reportMissingTypeArgument]
