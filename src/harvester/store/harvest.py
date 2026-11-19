@@ -20,6 +20,7 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
+from harvester.data.tables import TableVersion
 from harvester.merge.normalize import Record, Resource
 from harvester.merge.plan import Plan
 from harvester.staleness import SourceStatus
@@ -222,6 +223,34 @@ class HarvestStore:
                 status.last_checked_at,
                 status.failing_since,
                 status.marked_stale_at,
+            ),
+        )
+
+    # --- Input tables ------------------------------------------------------------------
+
+    def latest_table_version(self, slug: str) -> TableVersion | None:
+        row = self._conn.execute(
+            "select slug, path, content_hash, change_signal, row_count, columns"
+            " from harvest.table_version where slug = %s order by id desc limit 1",
+            (slug,),
+        ).fetchone()
+        if row is None:
+            return None
+        return TableVersion(row[0], row[1], row[2], row[3], row[4], tuple(row[5]))
+
+    def add_table_version(self, version: TableVersion, run_id: str) -> None:
+        self._conn.execute(
+            "insert into harvest.table_version"
+            " (slug, run_id, path, content_hash, change_signal, row_count, columns)"
+            " values (%s, %s, %s, %s, %s, %s, %s)",
+            (
+                version.slug,
+                run_id,
+                version.path,
+                version.content_hash,
+                version.change_signal,
+                version.row_count,
+                list(version.columns),
             ),
         )
 

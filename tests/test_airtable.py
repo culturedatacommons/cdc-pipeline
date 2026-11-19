@@ -8,8 +8,9 @@ import httpx
 import pytest
 
 from harvester.config import AirtableSource
+from harvester.data.tables import rows_hash
 from harvester.http import HttpError
-from harvester.sources.airtable import change_signal, fetch_rows
+from harvester.sources.airtable import fetch_rows
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "airtable"
 FIELDS = ("Org Name", "Venue Spaces", "Founded", "Website", "Latitude", "Longitude")
@@ -106,12 +107,12 @@ def test_unknown_field_name_raises() -> None:
     assert raised.value.status == 422
 
 
-def test_change_signal_ignores_order_of_fetch_but_sees_any_edit() -> None:
+def test_row_hash_ignores_view_order_but_sees_any_edit() -> None:
     rows = fetch(FakeAirtable())
     reordered = {None: {**page("page1")}, "itrPAGE2/recAAAAAAAAAAAAA1": page("page2")}
     reordered[None]["records"] = list(reversed(reordered[None]["records"]))
-    assert change_signal(fetch(FakeAirtable(reordered))) == change_signal(rows)
+    assert rows_hash(fetch(FakeAirtable(reordered))) == rows_hash(rows)
 
     edited = [dict(r) for r in rows]
     edited[0]["Website"] = "https://example.org/new"
-    assert change_signal(edited) != change_signal(rows)
+    assert rows_hash(edited) != rows_hash(rows)

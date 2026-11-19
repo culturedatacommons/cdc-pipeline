@@ -11,8 +11,6 @@ snake_case (design §17.2).
 
 from __future__ import annotations
 
-import hashlib
-import json
 from collections.abc import Mapping, Sequence
 from typing import Any, cast
 
@@ -56,16 +54,6 @@ def fetch_rows(client: httpx.Client, source: AirtableSource, *, token: str) -> l
     rows = [_row(record, source.fields) for record in records]
     # Sorted, so reordering the view in Airtable doesn't read as a change.
     return sorted(rows, key=lambda row: row[ID_COLUMN])
-
-
-def change_signal(rows: Sequence[Mapping[str, Any]]) -> str:
-    """A hash of the rows. Airtable has no table-level modified time to compare instead.
-
-    shortcut: refetches the whole table to detect changes; fine at 138 rows, revisit past
-    a few thousand.
-    """
-    canonical = json.dumps(list(rows), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
-    return hashlib.sha256(canonical.encode()).hexdigest()
 
 
 def _row(record: Mapping[str, Any], names: Sequence[str]) -> dict[str, Any]:

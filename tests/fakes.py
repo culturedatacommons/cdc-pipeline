@@ -11,6 +11,7 @@ from typing import Any
 
 import httpx
 
+from harvester.data.tables import TableVersion
 from harvester.merge.normalize import Record
 from harvester.merge.plan import Plan
 from harvester.staleness import SourceStatus
@@ -29,6 +30,7 @@ class FakeStore:
     snapshots: dict[str, list[Record]] = field(default_factory=dict[str, list[Record]])
     decisions: list[tuple[str, Plan, bool]] = field(default_factory=list[tuple[str, Plan, bool]])
     statuses: dict[str, SourceStatus] = field(default_factory=dict[str, SourceStatus])
+    tables: list[TableVersion] = field(default_factory=list[TableVersion])
 
     def binding(self, slug: str) -> str | None:
         return self.bindings.get(slug)
@@ -69,6 +71,12 @@ class FakeStore:
 
     def save_source_status(self, slug: str, status: SourceStatus) -> None:
         self.statuses[slug] = status
+
+    def latest_table_version(self, slug: str) -> TableVersion | None:
+        return next((t for t in reversed(self.tables) if t.slug == slug), None)
+
+    def add_table_version(self, version: TableVersion, run_id: str) -> None:
+        self.tables.append(version)
 
     def now(self) -> datetime:
         return NOW

@@ -18,6 +18,7 @@ import pytest
 from merge_helpers import rec, res
 
 from harvester import maintenance
+from harvester.data.tables import TableVersion
 from harvester.merge.plan import build_plan
 from harvester.staleness import next_status
 from harvester.store.harvest import HarvestStore
@@ -145,3 +146,16 @@ def test_reset_deletes_a_slugs_snapshots_only(store: HarvestStore) -> None:
     assert store.delete_snapshots(SLUG) == 2
     assert store.latest_snapshot(SLUG) is None
     assert store.latest_snapshot("zz-test-other") is not None
+
+
+def test_table_version_round_trip(store: HarvestStore) -> None:
+    assert store.latest_table_version(SLUG) is None
+    first = TableVersion(
+        SLUG, "s3://harvest-data/tables/zz-test-store/a.parquet", "h1", "s1", 2, ("a", "b")
+    )
+    second = TableVersion(
+        SLUG, "s3://harvest-data/tables/zz-test-store/b.parquet", "h2", "s2", 3, ("a",)
+    )
+    store.add_table_version(first, RUN)
+    store.add_table_version(second, RUN)
+    assert store.latest_table_version(SLUG) == second

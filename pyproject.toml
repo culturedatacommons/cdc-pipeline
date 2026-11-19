@@ -12,6 +12,7 @@ dependencies = [
     # from a known version. dagster-postgres is released in lockstep with dagster.
     "dagster==1.13.30",
     "dagster-postgres==0.29.30",
+    "duckdb>=2.0.0",
     "httpx>=0.28.1",
     "psycopg[binary]>=3.3.9",
     "pydantic>=2.14.3",
