@@ -20,9 +20,8 @@ permissions:
   contents: read
 
 env:
-  # Dry run stays forced on until the existing records have been through the seed review.
-  # Turning it off is a deliberate edit to this line.
-  RUN_CONFIG: '{"resources": {"settings": {"config": {"dry_run": true}}}}'
+  # Dry run set to false as pre-existing datasets have been seeded successfully
+  RUN_CONFIG: '{"resources": {"settings": {"config": {"dry_run": false}}}}'
 
 jobs:
   datasets:
