@@ -1,0 +1,62 @@
+"""The build asset for one derived dataset (design §4.4, §17).
+
+    <input>/table ──┐
+    <input>/table ──┴──► <slug>/build
+
+The build reads each input's current table from the store, so it can run on its own once
+the inputs have been loaded. Building writes only to the private `harvest-data` bucket,
+so it runs in dry runs too. A thin wrapper around `harvester.data.build.build`.
+"""
+
+# No `from __future__ import annotations`: Dagster reads annotations as real types.
+from pathlib import Path
+
+import dagster as dg
+
+from harvester.config import DerivedEntry, group_name
+from harvester.data.build import Build, build
+
+from .resources import Services
+
+REPO = Path(__file__).resolve().parents[3]
+
+
+def derived_definitions(entry: DerivedEntry) -> list[dg.AssetsDefinition]:
+    group = group_name(entry.slug)
+
+    @dg.asset(
+        key=[group, "build"],
+        group_name=group,
+        tags={"harvest/kind": "derived"},
+        kinds={"duckdb", "parquet"},
+        deps=[dg.AssetKey([group_name(slug), "table"]) for slug in entry.inputs],
+    )
+    def build_asset(context: dg.AssetExecutionContext, services: Services) -> Build:
+        """The transform's output, checked and archived. Skipped when nothing changed."""
+        with services.duckdb() as con, services.store() as store:
+            result = build(
+                entry,
+                store=store,
+                con=con,
+                root=services.data_url,
+                repo=REPO,
+                run_id=context.run.run_id,
+            )
+        context.add_output_metadata(
+            {
+                "status": result.status,
+                "skipped": result.skipped,
+                "rows": result.row_count or 0,
+                "fingerprint": result.fingerprint[:12],
+                "checks": "\n".join(
+                    f"{'pass' if c.passed else 'FAIL'} {c.name}: {c.detail}" for c in result.checks
+                ),
+            }
+        )
+        # Raised only now, after the store committed the failed build's record.
+        if result.failures:
+            details = "; ".join(f"{c.name}: {c.detail}" for c in result.failures)
+            raise dg.Failure(f"{entry.slug}: checks failed, nothing published. {details}")
+        return result
+
+    return [build_asset]

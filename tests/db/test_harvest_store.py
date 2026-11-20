@@ -18,6 +18,7 @@ import pytest
 from merge_helpers import rec, res
 
 from harvester import maintenance
+from harvester.data.build import Build, CheckResult
 from harvester.data.tables import TableVersion
 from harvester.merge.plan import build_plan
 from harvester.staleness import next_status
@@ -159,3 +160,15 @@ def test_table_version_round_trip(store: HarvestStore) -> None:
     store.add_table_version(first, RUN)
     store.add_table_version(second, RUN)
     assert store.latest_table_version(SLUG) == second
+
+
+def test_build_round_trip(store: HarvestStore) -> None:
+    checks = (CheckResult("row_count", True, "2 rows"),)
+    failed = Build(SLUG, "fp1", "failed", {"in": "s3://x/a.parquet"}, checks, 2, None)
+    built = Build(SLUG, "fp1", "built", {"in": "s3://x/a.parquet"}, checks, 2, "s3://x/o.parquet")
+    store.add_build(failed, RUN)
+    assert store.passed_build(SLUG, "fp1") is None  # a failure is never reused
+    store.add_build(built, RUN)
+    assert store.passed_build(SLUG, "fp1") == built
+    assert store.passed_build(SLUG, "fp2") is None
+    assert store.published_row_count(SLUG) is None

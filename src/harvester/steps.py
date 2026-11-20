@@ -288,6 +288,7 @@ def sync(
     )
     if isinstance(identity, Create) and payload is not None:
         payload["name"] = identity.name
+        payload["owner_org"] = run.config.create_org(run.entry)
         if run.entry.portal.private:
             payload["private"] = True
 

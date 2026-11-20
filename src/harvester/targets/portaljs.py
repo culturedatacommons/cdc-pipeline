@@ -156,12 +156,12 @@ class PortalJS:
     # --- Writes --------------------------------------------------------------------------
 
     def create(self, package: Mapping[str, Any]) -> Write:
-        """Create a record in the org.
+        """Create a record, in `package["owner_org"]` if given, otherwise in the target org.
 
         A soft-deleted record still holds its name in CKAN, so creating a record with that
         name fails with a `PortalError` ("URL already in use") rather than reusing it.
         """
-        payload = {**package, "owner_org": self.org}
+        payload = {"owner_org": self.org, **package}
         if self.test_mode:
             if not str(payload.get("name", "")).startswith(self.test_name_prefix):
                 raise ProtectedRecordError(

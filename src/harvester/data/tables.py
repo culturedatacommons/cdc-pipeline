@@ -73,7 +73,7 @@ def connect(
             "REGION": region or "us-east-1",
             "URL_STYLE": "path",
         }
-        options = ", ".join(f"{k} {_literal(v)}" for k, v in values.items())
+        options = ", ".join(f"{k} {sql_literal(v)}" for k, v in values.items())
         con.execute(f"create secret harvest_data (type s3, {options})")
     return con
 
@@ -116,8 +116,7 @@ def write_parquet(
 ) -> tuple[str, ...]:
     """Write rows to Parquet with DuckDB's type inference over every row. Returns the
     column names. A column that's null in every row is written as VARCHAR, not NULL."""
-    if "://" not in path:  # a local root, in tests; object storage has no folders to make
-        Path(path).parent.mkdir(parents=True, exist_ok=True)
+    make_parent(path)
     with tempfile.TemporaryDirectory() as scratch:
         ndjson = Path(scratch) / "rows.ndjson"
         ndjson.write_text("\n".join(json.dumps(row, ensure_ascii=False) for row in rows))
@@ -127,9 +126,9 @@ def write_parquet(
             for name, kind in zip(relation.columns, relation.types, strict=True)
         )
         con.execute(
-            f"copy (select {select} from read_json({_literal(str(ndjson))},"
+            f"copy (select {select} from read_json({sql_literal(str(ndjson))},"
             f" format = 'newline_delimited', sample_size = -1))"
-            f" to {_literal(path)} (format parquet)"
+            f" to {sql_literal(path)} (format parquet)"
         )
         return tuple(relation.columns)
 
@@ -142,5 +141,12 @@ def _snake_rows(rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
     return [{new: row.get(old) for old, new in zip(names, snake, strict=True)} for row in rows]
 
 
-def _literal(value: str) -> str:
+def make_parent(path: str) -> None:
+    """Create a local file's folder. Object storage (`s3://`) has no folders to make."""
+    if "://" not in path:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+
+
+def sql_literal(value: str) -> str:
+    """A quoted SQL string literal, for the places DuckDB takes no parameters."""
     return "'" + value.replace("'", "''") + "'"

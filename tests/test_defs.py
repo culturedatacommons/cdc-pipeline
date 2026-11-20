@@ -15,7 +15,7 @@ import httpx
 import pytest
 from fakes import FakeServer, FakeStore, fixture
 
-from harvester.config import InputEntry, MirrorEntry, load_config
+from harvester.config import Config, DerivedEntry, InputEntry, MirrorEntry, load_config
 from harvester.defs import build_definitions
 from harvester.defs.resources import Services, Settings, Store
 
@@ -30,8 +30,14 @@ def test_every_mirror_gets_its_chain_and_blocking_checks() -> None:
     keys = {key.to_user_string() for key in repo.assets_defs_by_key}
     mirrors = [e for e in CONFIG.datasets if isinstance(e, MirrorEntry)]
     inputs = [e for e in CONFIG.datasets if isinstance(e, InputEntry)]
-    assert len(keys) == len(mirrors) * 4 + len(inputs)
+    derived = [e for e in CONFIG.datasets if isinstance(e, DerivedEntry)]
+    assert len(keys) == len(mirrors) * 4 + len(inputs) + len(derived)
     assert "queens_arts_organizations_airtable/table" in keys
+    assert "queens_arts_organizations/build" in keys
+    build_deps = repo.assets_defs_by_key[dg.AssetKey(["queens_arts_organizations", "build"])]
+    assert dg.AssetKey(["queens_arts_organizations_airtable", "table"]) in {
+        dep.asset_key for dep in build_deps.specs_by_key[build_deps.key].deps
+    }
     assert {
         f"{GROUP}/{name}"
         for name in ("upstream_record", "portal_record", "merge_plan", "portal_sync")
@@ -83,9 +89,8 @@ def test_dry_run_of_one_dataset_with_fake_services() -> None:
     assert (slug, plan.mode.value, dry_run) == ("dcla-programs-funding", "cold_start", True)
 
 
-def test_input_table_asset_stores_the_rows_once(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def queens_arts_run(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, config: Config = CONFIG):  # type: ignore[no-untyped-def]
+    """The Queens Arts input and build assets, in-process, with fake Airtable and store."""
     monkeypatch.setenv("AIRTABLE_TOKEN", "pat-test")
     page = json.loads((Path(__file__).parent / "fixtures/airtable/page2.json").read_text())
     fake_store = FakeStore()
@@ -104,18 +109,46 @@ def test_input_table_asset_stores_the_rows_once(
             with httpx.Client(transport=httpx.MockTransport(airtable)) as client:
                 yield client
 
-    defs = build_definitions(
-        CONFIG,
-        services=FakeServices(
-            database_url="unused", portal_api_key="unused", data_url=str(tmp_path)
-        ),
-    )
-    job = defs.resolve_implicit_global_asset_job_def()
-    key = dg.AssetKey(["queens_arts_organizations_airtable", "table"])
-    for _ in range(2):  # the second run finds the same rows and writes nothing new
-        assert job.execute_in_process(asset_selection=[key]).success
+    services = FakeServices(database_url="unused", portal_api_key="unused", data_url=str(tmp_path))
+    job = build_definitions(config, services=services).resolve_implicit_global_asset_job_def()
+    keys = [
+        dg.AssetKey(["queens_arts_organizations_airtable", "table"]),
+        dg.AssetKey(["queens_arts_organizations", "build"]),
+    ]
+
+    def run() -> bool:
+        return job.execute_in_process(asset_selection=keys, raise_on_error=False).success
+
+    return run, fake_store
+
+
+def test_input_and_build_assets_store_once_then_skip(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    run, fake_store = queens_arts_run(tmp_path, monkeypatch)
+    assert run()
+    assert run()  # the same rows again: no new table file, and the build is reused
 
     [version] = fake_store.tables
     assert version.row_count == 1
     assert version.columns[:2] == ("airtable_id", "org_name")
     assert duckdb.execute(f"select org_name from '{version.path}'").fetchall() == [("Demo Studio",)]
+    [built] = fake_store.builds
+    assert (built.status, built.row_count, built.inputs) == (
+        "built",
+        1,
+        {version.slug: version.path},
+    )
+
+
+def test_failed_checks_fail_the_run_but_keep_the_record(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    raw = CONFIG.model_dump(mode="json")
+    for entry in raw["datasets"]:
+        if entry["slug"] == "queens-arts-organizations":
+            entry["checks"] = [{"row_count": {"min": 100}}]
+    run, fake_store = queens_arts_run(tmp_path, monkeypatch, Config.model_validate(raw))
+    assert not run()
+    [failed] = fake_store.builds
+    assert failed.status == "failed"

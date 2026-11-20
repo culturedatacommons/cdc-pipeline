@@ -188,6 +188,14 @@ def test_test_mode_creates_only_private_prefixed_records() -> None:
     ]
 
 
+def test_create_uses_the_target_org_unless_the_package_names_one() -> None:
+    fake = FakeCkan()
+    target = portal(fake)
+    target.create({"name": "org--a"})
+    target.create({"name": "org--b", "owner_org": "org--partner"})
+    assert [body["owner_org"] for _, body in fake.writes] == ["org", "org--partner"]
+
+
 @pytest.mark.parametrize("operation", ["write", "delete"])
 def test_test_mode_refuses_real_records(operation: str) -> None:
     fake = FakeCkan()

@@ -134,12 +134,15 @@ class Metadata(_Strict):
 class PortalRef(_Strict):
     """Which CKAN record an entry writes to.
 
-    `id` binds to an existing record and survives renames. `name` and `private` are used
-    only when the pipeline creates a new record; after that, visibility belongs to curators.
+    `id` binds to an existing record and survives renames. `name`, `org`, and `private`
+    are used only when the pipeline creates a new record; after that, they belong to
+    curators. `org` is the portal organization that publishes the record, and defaults to
+    `target.org`.
     """
 
     id: Uuid | None = None
     name: CkanName | None = None
+    org: CkanName | None = None
     private: bool = False
 
 
@@ -214,12 +217,23 @@ class DerivedEntry(_Strict):
     merge: MergeOverride = MergeOverride()
     collections: tuple[CkanName, ...] = ()
 
-    @model_validator(mode="after")
-    def _license_required(self) -> DerivedEntry:
-        # CAPI chooses a license for every derived dataset; there is no safe default.
+    def license_to_publish(self) -> str:
+        """The license to publish under, required before the record is created or written.
+
+        CAPI chooses a license for every derived dataset and there is no safe default
+        (§14.13). An entry may wait for that choice in datasets.yml, so it can be built and
+        previewed, but nothing is published until `metadata.license_id` is set.
+        """
         if not self.metadata.license_id:
-            raise ValueError("a derived dataset needs `metadata.license_id`")
-        return self
+            raise ValueError(
+                f"{self.slug} has no `metadata.license_id`, so it can't be published;"
+                " CAPI chooses it"
+            )
+        return self.metadata.license_id
+
+    @property
+    def unlicensed(self) -> bool:
+        return not self.metadata.license_id
 
 
 Entry = Annotated[MirrorEntry | InputEntry | DerivedEntry, Field(discriminator="kind")]
@@ -288,6 +302,10 @@ class Config(_Strict):
 
     def pinned_fields(self, entry: WrittenEntry) -> frozenset[str]:
         return frozenset(self.defaults.merge.pin) | frozenset(entry.merge.pin)
+
+    def create_org(self, entry: WrittenEntry) -> str:
+        """The organization the pipeline creates this entry's record in."""
+        return entry.portal.org or self.target.org
 
     def create_name(self, entry: WrittenEntry) -> str:
         """The CKAN name used if the pipeline has to create this entry's record."""

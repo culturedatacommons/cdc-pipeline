@@ -11,6 +11,7 @@ from typing import Any
 
 import httpx
 
+from harvester.data.build import Build
 from harvester.data.tables import TableVersion
 from harvester.merge.normalize import Record
 from harvester.merge.plan import Plan
@@ -31,6 +32,7 @@ class FakeStore:
     decisions: list[tuple[str, Plan, bool]] = field(default_factory=list[tuple[str, Plan, bool]])
     statuses: dict[str, SourceStatus] = field(default_factory=dict[str, SourceStatus])
     tables: list[TableVersion] = field(default_factory=list[TableVersion])
+    builds: list[Build] = field(default_factory=list[Build])
 
     def binding(self, slug: str) -> str | None:
         return self.bindings.get(slug)
@@ -77,6 +79,23 @@ class FakeStore:
 
     def add_table_version(self, version: TableVersion, run_id: str) -> None:
         self.tables.append(version)
+
+    def passed_build(self, slug: str, fingerprint: str) -> Build | None:
+        return next(
+            (
+                b
+                for b in reversed(self.builds)
+                if b.slug == slug and b.fingerprint == fingerprint and b.status != "failed"
+            ),
+            None,
+        )
+
+    def published_row_count(self, slug: str) -> int | None:
+        published = [b for b in self.builds if b.slug == slug and b.status == "published"]
+        return published[-1].row_count if published else None
+
+    def add_build(self, build: Build, run_id: str) -> None:
+        self.builds.append(build)
 
     def now(self) -> datetime:
         return NOW

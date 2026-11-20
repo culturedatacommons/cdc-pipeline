@@ -7,6 +7,7 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
+from harvester import cli
 from harvester.config import (
     Config,
     DerivedEntry,
@@ -132,10 +133,24 @@ def test_file_mirror_requires_metadata() -> None:
         config(entry)
 
 
-def test_derived_requires_license() -> None:
-    entry = derived("d", ["a", "b"], metadata={"title": "d"})
-    with pytest.raises(ValidationError, match="license_id"):
-        config(socrata("a", "aaaa-aaaa"), socrata("b", "bbbb-bbbb"), entry)
+def test_derived_without_license_loads_but_cannot_be_published() -> None:
+    entry = derived("d", ["a"], metadata={"title": "d"})
+    unlicensed = config(socrata("a", "aaaa-aaaa"), entry).entry("d")
+    assert isinstance(unlicensed, DerivedEntry)
+    assert unlicensed.unlicensed
+    with pytest.raises(ValueError, match="can't be published"):
+        unlicensed.license_to_publish()
+
+    licensed = config(socrata("a", "aaaa-aaaa"), derived("d", ["a"])).entry("d")
+    assert isinstance(licensed, DerivedEntry)
+    assert licensed.license_to_publish() == "cc-by"
+
+
+def test_check_config_warns_about_unlicensed_derived_entries(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    assert cli.main(["check-config"]) == 0
+    assert "queens-arts-organizations has no metadata.license_id" in capsys.readouterr().err
 
 
 def test_derived_needs_an_input() -> None:

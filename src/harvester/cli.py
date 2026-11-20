@@ -31,7 +31,7 @@ import httpx
 import psycopg
 
 from harvester import issues, maintenance, preview, retire, seed
-from harvester.config import MirrorEntry, SocrataSource, load_default_config
+from harvester.config import DerivedEntry, MirrorEntry, SocrataSource, load_default_config
 from harvester.identity import source_url_of
 from harvester.steps import Run, fetch_upstream, normalizer, read_portal, resource_key_for
 from harvester.store.harvest import HarvestStore
@@ -83,6 +83,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "check-config":
         config = load_default_config()
         print(f"datasets.yml is valid: {len(config.datasets)} entries")
+        for entry in config.datasets:
+            if isinstance(entry, DerivedEntry) and entry.unlicensed:
+                print(
+                    f"warning: {entry.slug} has no metadata.license_id;"
+                    " it can be built but not published",
+                    file=sys.stderr,
+                )
         return 0
     if args.command == "preview":
         return _preview()

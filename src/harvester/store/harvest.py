@@ -20,6 +20,7 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
+from harvester.data.build import Build, CheckResult
 from harvester.data.tables import TableVersion
 from harvester.merge.normalize import Record, Resource
 from harvester.merge.plan import Plan
@@ -251,6 +252,47 @@ class HarvestStore:
                 version.change_signal,
                 version.row_count,
                 list(version.columns),
+            ),
+        )
+
+    # --- Builds ------------------------------------------------------------------------
+
+    def passed_build(self, slug: str, fingerprint: str) -> Build | None:
+        """The latest build with this fingerprint that passed its checks, if any."""
+        row = self._conn.execute(
+            "select slug, fingerprint, status, inputs, checks, row_count, output_path"
+            " from harvest.build where slug = %s and fingerprint = %s"
+            " and status in ('built', 'published') order by id desc limit 1",
+            (slug, fingerprint),
+        ).fetchone()
+        if row is None:
+            return None
+        checks = tuple(CheckResult(**check) for check in row[4])
+        return Build(row[0], row[1], row[2], row[3], checks, row[5], row[6])
+
+    def published_row_count(self, slug: str) -> int | None:
+        """The row count of the build now on the portal, for `row_count_change`."""
+        row = self._conn.execute(
+            "select row_count from harvest.build where slug = %s and status = 'published'"
+            " order by id desc limit 1",
+            (slug,),
+        ).fetchone()
+        return cast(int | None, row[0]) if row else None
+
+    def add_build(self, build: Build, run_id: str) -> None:
+        self._conn.execute(
+            "insert into harvest.build"
+            " (slug, run_id, fingerprint, status, inputs, checks, row_count, output_path)"
+            " values (%s, %s, %s, %s, %s, %s, %s, %s)",
+            (
+                build.slug,
+                run_id,
+                build.fingerprint,
+                build.status,
+                Jsonb(build.inputs),
+                Jsonb([check.__dict__ for check in build.checks]),
+                build.row_count,
+                build.output_path,
             ),
         )
 
