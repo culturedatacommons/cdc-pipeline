@@ -1,7 +1,10 @@
 """Command line for the GitHub workflows and for operating the pipeline by hand.
 
-    harvester datasets [--only SLUG]   mirrored slugs as JSON, for the workflow's matrix
-    harvester check-config             validate datasets.yml
+    harvester datasets [--kind sources|derived] [--only SLUG]
+                                       slugs for the workflow's matrices, as JSON:
+                                       mirrors and inputs (default), or derived
+    harvester check-config             validate datasets.yml; warns about unlicensed
+                                       derived entries
     harvester preview                  read-only plan of the next run, as Markdown
     harvester issues dataset --slug SLUG --outcome OUTCOME --run-url URL
     harvester issues sync              issues for conflicts and removed sources
