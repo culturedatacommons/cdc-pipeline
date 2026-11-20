@@ -10,7 +10,7 @@ from typing import Any
 
 import httpx
 import pytest
-from fakes import FakeStore
+from fakes import FakeStore, transaction
 from test_build import CONFIG, INPUT, REPO, ROWS, airtable_row, load_input
 
 from harvester.config import Config, DerivedEntry
@@ -18,7 +18,7 @@ from harvester.data.build import Build, build
 from harvester.data.tables import connect
 from harvester.publish import publish, transform_url
 from harvester.steps import Run, StepError, SyncAction
-from harvester.targets.portaljs import PortalJS
+from harvester.targets.portaljs import PortalError, PortalJS
 
 SLUG = "queens-arts-organizations"
 
@@ -30,10 +30,16 @@ class FakePortal:
         self.records: dict[str, dict[str, Any]] = {}
         self.actions: list[str] = []
         self.files: dict[str, bytes] = {}  # object key -> uploaded bytes
+        self.failing_puts: set[int] = set()  # which uploads (1st, 2nd, ...) fail
+        self._puts = 0
         self._ids = (f"id-{n}" for n in itertools.count(1))
+        self._suffixes = itertools.count(0x9BE631)
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
         if request.method == "PUT":
+            self._puts += 1
+            if self._puts in self.failing_puts:
+                return httpx.Response(500, text="storage unavailable")
             self.files[request.url.path.removeprefix("/put/")] = request.content
             return httpx.Response(200)
         action = request.url.path.rsplit("/", 1)[-1]
@@ -77,7 +83,8 @@ class FakePortal:
         self, rid: str, filename: str, result: dict[str, Any] | None = None
     ) -> dict[str, Any]:
         stem, ext = filename.rsplit(".", 1)
-        key = f"resources/{rid}/{stem}-{next(self._ids)}.{ext}"  # a new key for every upload
+        # A new key for every upload, with a six-character suffix as PortalJS makes them.
+        key = f"resources/{rid}/{stem}-{next(self._suffixes):06x}.{ext}"
         return {
             **(result or {}),
             "presigned_url": f"https://r2.example/put/{key}",
@@ -143,7 +150,7 @@ class World:
             run,
             built,
             portal=portal,
-            store=self.store,
+            open_store=lambda: transaction(self.store),
             con=connect(),
             transform="https://github.com/x/blob/abc/t.sql",
         )
@@ -242,8 +249,36 @@ def test_a_resource_the_curator_deleted_stays_deleted(tmp_path: Path) -> None:
     record = world.server.only_record()
     record["resources"] = [r for r in record["resources"] if r["format"] != "GeoJSON"]
 
-    world.publish(world.build([*ROWS, airtable_row("recC", **{"Org Name": "New Org"})]))
-    assert [r["format"] for r in world.server.only_record()["resources"]] == ["CSV", "CSV"]
+    for extra in ("Second Org", "Third Org"):  # every later build, not just the next one
+        world.publish(world.build([*ROWS, airtable_row("recC", **{"Org Name": extra})]))
+        assert [r["format"] for r in world.server.only_record()["resources"]] == ["CSV", "CSV"]
+
+
+@pytest.mark.parametrize("failing_put", [1, 2])
+def test_retry_after_a_failed_first_publish_reuses_the_record_and_resources(
+    tmp_path: Path, failing_put: int
+) -> None:
+    """The first upload fails (a resource created with no file), or the second (one
+    resource finished, one half made). Either way the retry finishes the job with exactly
+    one record and one resource per file."""
+    world = World(tmp_path)
+    built = world.build()
+    world.server.failing_puts = {failing_put}
+    with pytest.raises(PortalError, match="upload PUT"):
+        world.publish(built)
+    record = world.server.only_record()
+    assert world.store.bindings == {SLUG: record["id"]}  # committed before the uploads
+    assert world.store.current_publication(SLUG) is None  # the publish itself rolled back
+
+    result = world.publish(built)
+    record = world.server.only_record()
+    assert not result.created
+    assert [(r["format"], bool(r["url"])) for r in record["resources"]] == [
+        ("CSV", True),
+        ("GeoJSON", True),
+        ("CSV", True),
+    ]
+    assert world.store.current_publication(SLUG) is not None
 
 
 def test_no_license_refuses_before_anything_is_sent(tmp_path: Path) -> None:

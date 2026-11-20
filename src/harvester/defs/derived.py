@@ -73,13 +73,19 @@ def derived_definitions(config: Config, entry: DerivedEntry) -> list[dg.AssetsDe
         context: dg.AssetExecutionContext, settings: Settings, services: Services, built: Build
     ) -> PublishResult:
         """The build on the portal: files uploaded if it's new, metadata merged."""
-        run = Run(config, entry, context.run.run_id, dry_run=settings.dry_run)
-        with services.http() as http, services.duckdb() as con, services.store() as store:
+        run = Run(
+            config,
+            entry,
+            context.run.run_id,
+            dry_run=settings.dry_run,
+            allow_cold_start=settings.allow_cold_start,
+        )
+        with services.http() as http, services.duckdb() as con:
             result = publish(
                 run,
                 built,
                 portal=services.portal(http, config.target, settings),
-                store=store,
+                open_store=services.store,
                 con=con,
                 transform=transform_url(entry),
             )

@@ -5,7 +5,9 @@
    normal merge, so it's made with the entry's name, organization, and visibility.
 3. Upload the build's files, unless this build is already the one on the portal. A file
    that's already a resource on the record is replaced in place: same resource id, new
-   URL. A new output becomes a new resource. A resource a curator deleted stays deleted.
+   URL. A new output becomes a new resource. A resource a curator deleted stays deleted,
+   for every later build. Creating the record commits first, and a retry after a failed
+   upload reuses the resources that attempt left, so nothing is duplicated.
 4. Merge the metadata three ways, as for a mirror. "Theirs" is the entry's `metadata:`,
    the uploaded resources, and the lineage extras. Curators' edits survive.
 5. Mark the build published.
@@ -17,9 +19,11 @@ curator can rename one or edit its description and keep the edit.
 from __future__ import annotations
 
 import os
-from collections.abc import Mapping
+import re
+from collections.abc import Callable, Mapping
+from contextlib import AbstractContextManager
 from dataclasses import dataclass
-from typing import Any, Protocol
+from typing import Any, Protocol, cast
 
 import duckdb
 
@@ -46,7 +50,7 @@ from harvester.steps import (
     read_portal,
     sync,
 )
-from harvester.targets.portaljs import PortalJS
+from harvester.targets.portaljs import UPLOAD_HOST, PortalJS
 
 DERIVED_FROM_EXTRA = "Derived From"
 TRANSFORM_EXTRA = "Transform"
@@ -104,77 +108,112 @@ def publish(
     build: Build,
     *,
     portal: PortalJS,
-    store: PublishStore,
+    open_store: Callable[[], AbstractContextManager[PublishStore]],
     con: duckdb.DuckDBPyConnection,
     transform: str | None,
 ) -> PublishResult:
+    """`open_store` opens a store in its own transaction, committed when the block exits
+    cleanly. Creating the record commits before any file is uploaded, so a failed upload
+    can't roll back the binding to a record that already exists on the portal."""
     entry = run.entry
     if not isinstance(entry, DerivedEntry):
         raise StepError(f"{run.slug} isn't a derived dataset")
     if build.status == "failed" or build.output_path is None:
         raise StepError(f"{run.slug}: a failed build is never published")
     license_id = entry.license_to_publish()
-
     files = output_files(entry)
-    current = store.current_publication(entry.slug)
-    is_current = current is not None and current.fingerprint == build.fingerprint
-    resources = dict(current.resources) if current else {}
 
     def theirs(resources: Mapping[str, Mapping[str, str]]) -> Upstream:
         package = _package(run.config, entry, build, files, resources, license_id, transform)
         return Upstream(200, None, normalizer(run.config, entry)(package), stale_due=False)
 
-    def merge(state: PortalState, upstream: Upstream) -> SyncResult:
+    def merge(store: PublishStore, state: PortalState, upstream: Upstream) -> SyncResult:
         plan = plan_sync(run, upstream, state, store=store)
         return sync(run, upstream, state, plan, portal=portal, store=store)
 
-    state = read_portal(run, portal=portal, store=store)
-    if isinstance(state.identity, Fail):
-        raise StepError(f"{run.slug}: {state.identity.reason}")
-    created = isinstance(state.identity, Create)
+    with open_store() as store:
+        current = store.current_publication(entry.slug)
+        state = read_portal(run, portal=portal, store=store)
+        if isinstance(state.identity, Fail):
+            raise StepError(f"{run.slug}: {state.identity.reason}")
+        created = isinstance(state.identity, Create)
+        if created:
+            # Create the record first, without files, so there's a record to upload to.
+            result = merge(store, state, theirs({}))
+            if run.dry_run:
+                uploads = tuple(f.key for f in files)
+                return PublishResult(None, True, uploads, result)
+
+    is_current = current is not None and current.fingerprint == build.fingerprint
     uploads = () if is_current else tuple(f.key for f in files)
-    if created:
-        # Create the record first, without files, so there's a record to upload them to.
-        result = merge(state, theirs({}))
-        if run.dry_run:
-            return PublishResult(None, True, uploads, result)
+    resources = dict(current.resources) if current else {}
+    with open_store() as store:
         state = read_portal(run, portal=portal, store=store)
-    if not isinstance(state.identity, Bound):
-        raise StepError(f"{run.slug}: the record should exist by now")
-    record_id = state.identity.record_id
-
-    if uploads and not run.dry_run:
-        con.execute("install spatial; load spatial")
-        con.execute(
-            "create or replace table output as"
-            f" select * from read_parquet({sql_literal(build.output_path)})"
-        )
-        on_record = {r.get("id") for r in (state.raw or {}).get("resources") or ()}
-        uploaded: dict[str, dict[str, str]] = {}
-        for file in files:
-            earlier = resources.get(file.key)
-            if earlier and earlier["id"] not in on_record:
-                continue  # a curator deleted this resource: leave it deleted
-            content = (
-                data_dictionary(con, entry) if file.key == DICTIONARY else render(con, file.key)
-            )
-            written = portal.upload(
-                record_id,
-                content,
-                filename=file.filename,
-                name=file.name,
-                format=file.format,
-                resource_id=earlier["id"] if earlier else None,
-            ).result
-            assert written is not None
-            uploaded[file.key] = {"id": str(written["id"]), "url": str(written["url"])}
-        resources = uploaded
-        state = read_portal(run, portal=portal, store=store)
-
-    result = merge(state, theirs(resources))
-    if uploads and not run.dry_run:
-        store.mark_published(entry.slug, build.fingerprint, resources)
+        if not isinstance(state.identity, Bound):
+            raise StepError(f"{run.slug}: the record should exist by now")
+        record_id = state.identity.record_id
+        if uploads and not run.dry_run:
+            resources = _upload(con, entry, build, files, resources, portal, record_id, state.raw)
+            state = read_portal(run, portal=portal, store=store)
+        result = merge(store, state, theirs(resources))
+        if uploads and not run.dry_run:
+            store.mark_published(entry.slug, build.fingerprint, resources)
     return PublishResult(record_id, created, uploads, result)
+
+
+def _upload(
+    con: duckdb.DuckDBPyConnection,
+    entry: DerivedEntry,
+    build: Build,
+    files: list[OutputFile],
+    published: Mapping[str, Mapping[str, str]],
+    portal: PortalJS,
+    record_id: str,
+    live: Mapping[str, Any] | None,
+) -> dict[str, dict[str, str]]:
+    """Upload each file, replacing the resource it went to before. Returns the resources
+    to record as published, including ones a curator deleted, so later builds skip them
+    too."""
+    assert build.output_path is not None
+    con.execute("install spatial; load spatial")
+    con.execute(
+        "create or replace table output as"
+        f" select * from read_parquet({sql_literal(build.output_path)})"
+    )
+    on_record = cast(list[Mapping[str, Any]], (live or {}).get("resources") or [])
+    ids = {r.get("id") for r in on_record}
+    uploaded: dict[str, dict[str, str]] = {}
+    for file in files:
+        earlier = published.get(file.key)
+        if earlier and earlier["id"] not in ids:
+            uploaded[file.key] = dict(earlier)  # a curator deleted it: keep skipping it
+            continue
+        resource_id = earlier["id"] if earlier else _left_by_failed_attempt(on_record, file)
+        content = data_dictionary(con, entry) if file.key == DICTIONARY else render(con, file.key)
+        written = portal.upload(
+            record_id,
+            content,
+            filename=file.filename,
+            name=file.name,
+            format=file.format,
+            resource_id=resource_id,
+        ).result
+        assert written is not None
+        uploaded[file.key] = {"id": str(written["id"]), "url": str(written["url"])}
+    return uploaded
+
+
+def _left_by_failed_attempt(resources: list[Mapping[str, Any]], file: OutputFile) -> str | None:
+    """A resource an earlier, failed publish made for this file, so a retry reuses it
+    instead of adding a duplicate: one whose upload finished (its URL carries the file
+    name), or one created whose file never arrived (no URL yet, same name)."""
+    stem, ext = file.filename.rsplit(".", 1)
+    uploaded = re.compile(rf"{re.escape(UPLOAD_HOST)}resources/[^/]+/{re.escape(stem)}-\w+\.{ext}$")
+    for resource in resources:
+        url = str(resource.get("url") or "")
+        if uploaded.match(url) or (not url and resource.get("name") == file.name):
+            return str(resource["id"])
+    return None
 
 
 def _package(

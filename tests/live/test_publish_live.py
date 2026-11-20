@@ -18,7 +18,7 @@ from typing import Any
 
 import httpx
 import pytest
-from fakes import FakeStore
+from fakes import FakeStore, transaction
 from test_build import REPO, ROWS, airtable_row, load_input
 from test_publish import SLUG, licensed_config
 
@@ -56,10 +56,22 @@ def test_publish_then_republish_a_changed_build(portal: PortalJS, tmp_path: Path
     def build_and_publish(rows: list[dict[str, Any]]) -> Any:
         load_input(store, tmp_path, rows)
         built = build(
-            entry, store=store, con=connect(), root=str(tmp_path), repo=REPO, run_id="live"
+            entry,
+            store=store,
+            con=connect(),
+            root=str(tmp_path),
+            repo=REPO,
+            run_id="live",
         )
         run = Run(config, entry, "live", dry_run=False)
-        return publish(run, built, portal=portal, store=store, con=connect(), transform=None), built
+        return publish(
+            run,
+            built,
+            portal=portal,
+            open_store=lambda: transaction(store),
+            con=connect(),
+            transform=None,
+        ), built
 
     first, _ = build_and_publish(ROWS)
     record_id = first.record_id

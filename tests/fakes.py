@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import copy
 import json
-from collections.abc import Mapping
+from collections.abc import Generator, Mapping
+from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -20,6 +22,18 @@ from harvester.store.harvest import record_hash
 
 FIXTURES = Path(__file__).parent / "fixtures"
 NOW = datetime(2026, 11, 18, 12, 0, tzinfo=UTC)
+
+
+@contextmanager
+def transaction(store: FakeStore) -> Generator[FakeStore]:
+    """Like `Services.store`: changes made inside the block are undone if it raises."""
+    saved = copy.deepcopy(store.__dict__)
+    try:
+        yield store
+    except BaseException:
+        store.__dict__.clear()
+        store.__dict__.update(saved)
+        raise
 
 
 @dataclass
