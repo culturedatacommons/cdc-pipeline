@@ -31,9 +31,9 @@ def test_every_mirror_gets_its_chain_and_blocking_checks() -> None:
     mirrors = [e for e in CONFIG.datasets if isinstance(e, MirrorEntry)]
     inputs = [e for e in CONFIG.datasets if isinstance(e, InputEntry)]
     derived = [e for e in CONFIG.datasets if isinstance(e, DerivedEntry)]
-    assert len(keys) == len(mirrors) * 4 + len(inputs) + len(derived)
+    assert len(keys) == len(mirrors) * 4 + len(inputs) + len(derived) * 2
     assert "queens_arts_organizations_airtable/table" in keys
-    assert "queens_arts_organizations/build" in keys
+    assert {"queens_arts_organizations/build", "queens_arts_organizations/publish"} <= keys
     build_deps = repo.assets_defs_by_key[dg.AssetKey(["queens_arts_organizations", "build"])]
     assert dg.AssetKey(["queens_arts_organizations_airtable", "table"]) in {
         dep.asset_key for dep in build_deps.specs_by_key[build_deps.key].deps

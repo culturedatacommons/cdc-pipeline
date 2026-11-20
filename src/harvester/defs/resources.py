@@ -16,12 +16,12 @@ import psycopg
 from harvester.config import Target
 from harvester.data.build import BuildStore
 from harvester.data.tables import TableStore, connect
-from harvester.steps import StateStore
+from harvester.publish import PublishStore
 from harvester.store.harvest import HarvestStore
 from harvester.targets.portaljs import PortalJS
 
 
-class Store(StateStore, TableStore, BuildStore, Protocol):
+class Store(PublishStore, TableStore, BuildStore, Protocol):
     """Everything the assets ask of the store: `HarvestStore`, or a fake in tests."""
 
     def now(self) -> datetime: ...

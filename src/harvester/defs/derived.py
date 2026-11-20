@@ -1,11 +1,12 @@
-"""The build asset for one derived dataset (design §4.4, §17).
+"""The assets for one derived dataset (design §4.4, §17).
 
     <input>/table ──┐
-    <input>/table ──┴──► <slug>/build
+    <input>/table ──┴──► <slug>/build ──► <slug>/publish
 
 The build reads each input's current table from the store, so it can run on its own once
 the inputs have been loaded. Building writes only to the private `harvest-data` bucket,
-so it runs in dry runs too. A thin wrapper around `harvester.data.build.build`.
+so it runs in dry runs too. Publishing writes to the portal, so a dry run only plans it.
+Thin wrappers around `harvester.data.build.build` and `harvester.publish.publish`.
 """
 
 # No `from __future__ import annotations`: Dagster reads annotations as real types.
@@ -13,15 +14,17 @@ from pathlib import Path
 
 import dagster as dg
 
-from harvester.config import DerivedEntry, group_name
+from harvester.config import Config, DerivedEntry, group_name
 from harvester.data.build import Build, build
+from harvester.publish import PublishResult, publish, transform_url
+from harvester.steps import Run
 
-from .resources import Services
+from .resources import Services, Settings
 
 REPO = Path(__file__).resolve().parents[3]
 
 
-def derived_definitions(entry: DerivedEntry) -> list[dg.AssetsDefinition]:
+def derived_definitions(config: Config, entry: DerivedEntry) -> list[dg.AssetsDefinition]:
     group = group_name(entry.slug)
 
     @dg.asset(
@@ -59,4 +62,35 @@ def derived_definitions(entry: DerivedEntry) -> list[dg.AssetsDefinition]:
             raise dg.Failure(f"{entry.slug}: build failed, nothing published. {details}")
         return result
 
-    return [build_asset]
+    @dg.asset(
+        key=[group, "publish"],
+        group_name=group,
+        tags={"harvest/kind": "derived"},
+        kinds={"ckan"},
+        ins={"built": dg.AssetIn([group, "build"])},
+    )
+    def publish_asset(
+        context: dg.AssetExecutionContext, settings: Settings, services: Services, built: Build
+    ) -> PublishResult:
+        """The build on the portal: files uploaded if it's new, metadata merged."""
+        run = Run(config, entry, context.run.run_id, dry_run=settings.dry_run)
+        with services.http() as http, services.duckdb() as con, services.store() as store:
+            result = publish(
+                run,
+                built,
+                portal=services.portal(http, config.target, settings),
+                store=store,
+                con=con,
+                transform=transform_url(entry),
+            )
+        context.add_output_metadata(
+            {
+                "record_id": result.record_id or "",
+                "created": result.created,
+                "uploads": ", ".join(result.uploads) or "none",
+                "action": result.sync.action.value,
+            }
+        )
+        return result
+
+    return [build_asset, publish_asset]

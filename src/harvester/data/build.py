@@ -73,6 +73,15 @@ class Build:
         return [check for check in self.checks if not check.passed]
 
 
+@dataclass(frozen=True)
+class Publication:
+    """The build that's on the portal now, and the resources its files were uploaded to."""
+
+    fingerprint: str
+    row_count: int | None
+    resources: dict[str, dict[str, str]]  # output key -> {"id": resource id, "url": ...}
+
+
 class BuildStore(Protocol):
     def latest_table_version(self, slug: str) -> TableVersion | None: ...
     def passed_build(self, slug: str, fingerprint: str) -> Build | None: ...

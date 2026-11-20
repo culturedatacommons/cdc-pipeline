@@ -20,6 +20,7 @@ from fakes import FakeStore
 from harvester.config import AirtableSource, Config, DerivedEntry, InputEntry, load_config
 from harvester.data.build import (
     Build,
+    Publication,
     build,
     data_dictionary,
     render,
@@ -257,7 +258,7 @@ def test_failed_build_is_recorded_and_retried(tmp_path: Path) -> None:
 def test_row_count_change_compares_with_the_published_build(tmp_path: Path) -> None:
     store = FakeStore()
     load_input(store, tmp_path)
-    store.builds.append(Build("queens-arts-organizations", "old", "published", {}, (), 100, "x"))
+    store.publications["queens-arts-organizations"] = [Publication("old", 100, {})]
     result = run_build(store, tmp_path)
     assert result.status == "failed"
     assert [c.detail for c in result.failures] == ["100 → 2 rows (98.0%, max 50.0%)"]
@@ -282,7 +283,7 @@ def test_reused_build_is_rechecked_against_what_is_published_now(tmp_path: Path)
     first = run_build(store, tmp_path)  # 2 rows, nothing published: passes
 
     # A close row count published since: still reused, with the comparison updated.
-    store.builds.append(Build("queens-arts-organizations", "other", "published", {}, (), 2, "x"))
+    store.publications["queens-arts-organizations"] = [Publication("other", 2, {})]
     reused = run_build(store, tmp_path)
     assert reused.skipped
     assert {c.name: c.detail for c in reused.checks}["row_count_change"] == (
@@ -290,7 +291,7 @@ def test_reused_build_is_rechecked_against_what_is_published_now(tmp_path: Path)
     )
 
     # A very different row count published since: not reused, and the failure recorded.
-    store.builds.append(Build("queens-arts-organizations", "other", "published", {}, (), 100, "x"))
+    store.publications["queens-arts-organizations"].append(Publication("other2", 100, {}))
     rebuilt = run_build(store, tmp_path)
     assert not rebuilt.skipped
     assert rebuilt.status == "failed"

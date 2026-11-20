@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 import httpx
 
-from harvester.data.build import Build
+from harvester.data.build import Build, Publication
 from harvester.data.tables import TableVersion
 from harvester.merge.normalize import Record
 from harvester.merge.plan import Plan
@@ -33,6 +33,9 @@ class FakeStore:
     statuses: dict[str, SourceStatus] = field(default_factory=dict[str, SourceStatus])
     tables: list[TableVersion] = field(default_factory=list[TableVersion])
     builds: list[Build] = field(default_factory=list[Build])
+    publications: dict[str, list[Publication]] = field(
+        default_factory=dict[str, list[Publication]]
+    )  # slug -> publications in order; the last is current
 
     def binding(self, slug: str) -> str | None:
         return self.bindings.get(slug)
@@ -91,8 +94,23 @@ class FakeStore:
         )
 
     def published_row_count(self, slug: str) -> int | None:
-        published = [b for b in self.builds if b.slug == slug and b.status == "published"]
-        return published[-1].row_count if published else None
+        publication = self.current_publication(slug)
+        return publication.row_count if publication else None
+
+    def current_publication(self, slug: str) -> Publication | None:
+        history = self.publications.get(slug)
+        return history[-1] if history else None
+
+    def mark_published(
+        self, slug: str, fingerprint: str, resources: Mapping[str, Mapping[str, str]]
+    ) -> None:
+        build = self.passed_build(slug, fingerprint)
+        assert build is not None, "no passed build with that fingerprint"
+        self.builds[self.builds.index(build)] = replace(build, status="published")
+        publication = Publication(
+            fingerprint, build.row_count, {k: dict(v) for k, v in resources.items()}
+        )
+        self.publications.setdefault(slug, []).append(publication)
 
     def add_build(self, build: Build, run_id: str) -> None:
         self.builds.append(build)

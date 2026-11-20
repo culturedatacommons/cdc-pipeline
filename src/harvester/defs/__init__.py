@@ -35,7 +35,7 @@ def build_definitions(
         elif isinstance(entry, InputEntry):
             assets += input_definitions(entry)
         else:
-            assets += derived_definitions(entry)
+            assets += derived_definitions(config, entry)
     return dg.Definitions(
         assets=assets,
         asset_checks=checks,

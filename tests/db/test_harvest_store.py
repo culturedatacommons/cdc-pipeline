@@ -172,3 +172,26 @@ def test_build_round_trip(store: HarvestStore) -> None:
     assert store.passed_build(SLUG, "fp1") == built
     assert store.passed_build(SLUG, "fp2") is None
     assert store.published_row_count(SLUG) is None
+
+
+def test_current_publication_is_the_latest_published_not_the_latest_built(
+    store: HarvestStore,
+) -> None:
+    a = Build(SLUG, "fpA", "built", {}, (), 100, "s3://x/a.parquet")
+    b = Build(SLUG, "fpB", "built", {}, (), 10, "s3://x/b.parquet")
+    store.add_build(a, RUN)
+    store.add_build(b, RUN)
+    assert store.current_publication(SLUG) is None
+    store.mark_published(SLUG, "fpB", {"csv": {"id": "r1", "url": "u1"}})
+    assert store.published_row_count(SLUG) == 10
+    # A's inputs come back: the older build is published again and becomes current.
+    store.mark_published(SLUG, "fpA", {"csv": {"id": "r1", "url": "u2"}})
+    current = store.current_publication(SLUG)
+    assert current is not None
+    assert (current.fingerprint, current.row_count, current.resources) == (
+        "fpA",
+        100,
+        {"csv": {"id": "r1", "url": "u2"}},
+    )
+    with pytest.raises(ValueError, match="no passed build"):
+        store.mark_published(SLUG, "missing", {})

@@ -168,6 +168,9 @@ class InputEntry(_Strict):
     kind: Literal["input"]
     slug: Slug
     source: InputSource
+    # A public page for this input, shown in a derived dataset's `Derived From` extra
+    # instead of the source's own URL, which may not open for the public (Airtable).
+    link: Annotated[str, Field(pattern=r"^https?://")] | None = None
 
 
 class RowCountSpec(_Strict):

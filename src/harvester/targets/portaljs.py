@@ -45,6 +45,17 @@ TEST_PREFIX = "zz-test-"
 UPLOAD_HOST = "https://blob.datopian.com/"
 
 
+def upload_key(url: str) -> str:
+    """Resource key for files uploaded to the portal: the CKAN resource id in the URL.
+
+    A re-upload keeps the resource id but gets a new URL, and a curator can rename the
+    resource, so neither the URL nor the name would match across runs (design §14.12).
+    Any other URL is its own key.
+    """
+    prefix = UPLOAD_HOST + "resources/"
+    return "upload:" + url[len(prefix) :].split("/", 1)[0] if url.startswith(prefix) else url
+
+
 class PortalError(Exception):
     def __init__(self, action: str, status: int, error: Any) -> None:
         super().__init__(f"{action} failed (HTTP {status}): {error}")

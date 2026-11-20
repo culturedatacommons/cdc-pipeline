@@ -20,7 +20,7 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
-from harvester.data.build import Build, CheckResult
+from harvester.data.build import Build, CheckResult, Publication
 from harvester.data.tables import TableVersion
 from harvester.merge.normalize import Record, Resource
 from harvester.merge.plan import Plan
@@ -272,12 +272,34 @@ class HarvestStore:
 
     def published_row_count(self, slug: str) -> int | None:
         """The row count of the build now on the portal, for `row_count_change`."""
+        publication = self.current_publication(slug)
+        return publication.row_count if publication else None
+
+    def current_publication(self, slug: str) -> Publication | None:
+        """The build on the portal now: the one published most recently, which isn't
+        always the newest build (an older one can come back when inputs revert)."""
         row = self._conn.execute(
-            "select row_count from harvest.build where slug = %s and status = 'published'"
-            " order by id desc limit 1",
+            "select fingerprint, row_count, resources from harvest.build"
+            " where slug = %s and status = 'published' order by published_at desc limit 1",
             (slug,),
         ).fetchone()
-        return cast(int | None, row[0]) if row else None
+        return Publication(row[0], row[1], row[2] or {}) if row else None
+
+    def mark_published(
+        self, slug: str, fingerprint: str, resources: Mapping[str, Mapping[str, str]]
+    ) -> None:
+        """Record that the build with this fingerprint is now on the portal."""
+        updated = self._conn.execute(
+            # clock_timestamp, not now(): now() is fixed for the transaction, so two
+            # publications in one transaction would tie for "current".
+            "update harvest.build set status = 'published',"
+            " published_at = clock_timestamp(), resources = %s"
+            " where id = (select id from harvest.build where slug = %s and fingerprint = %s"
+            " and status in ('built', 'published') order by id desc limit 1)",
+            (Jsonb(dict(resources)), slug, fingerprint),
+        ).rowcount
+        if updated != 1:
+            raise ValueError(f"{slug}: no passed build with fingerprint {fingerprint}")
 
     def add_build(self, build: Build, run_id: str) -> None:
         self._conn.execute(

@@ -109,6 +109,8 @@ datasets:
   # (contact names, internal notes, photos) never leaves Airtable. Needs AIRTABLE_TOKEN.
   - slug: queens-arts-organizations-airtable
     kind: input
+    # Shown in "Derived From": the public map, since the Airtable base needs an account.
+    link: https://flushingtownhall.github.io/Queens-Arts-Map/
     source:
       type: airtable
       base: appirTxnn4ahpwSuk         # Flushing Town Hall's Queens Arts Map base

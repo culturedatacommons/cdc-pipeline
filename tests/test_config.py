@@ -279,3 +279,8 @@ def test_collections_require_groups_to_be_governed() -> None:
     data["datasets"] = [socrata("a", "aaaa-aaaa")]
     with pytest.raises(ValidationError, match=r"`groups` must be in defaults\.merge\.fields"):
         Config.model_validate(data)
+
+
+def test_input_link_must_be_a_web_address() -> None:
+    with pytest.raises(ValidationError, match="pattern"):
+        config({**airtable("a"), "link": "flushingtownhall.github.io"})
