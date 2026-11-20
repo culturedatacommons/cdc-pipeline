@@ -107,10 +107,6 @@ class FakeStore:
             None,
         )
 
-    def published_row_count(self, slug: str) -> int | None:
-        publication = self.current_publication(slug)
-        return publication.row_count if publication else None
-
     def current_publication(self, slug: str) -> Publication | None:
         history = self.publications.get(slug)
         return history[-1] if history else None

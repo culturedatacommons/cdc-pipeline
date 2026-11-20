@@ -171,7 +171,7 @@ def test_build_round_trip(store: HarvestStore) -> None:
     store.add_build(built, RUN)
     assert store.passed_build(SLUG, "fp1") == built
     assert store.passed_build(SLUG, "fp2") is None
-    assert store.published_row_count(SLUG) is None
+    assert store.current_publication(SLUG) is None
 
 
 def test_current_publication_is_the_latest_published_not_the_latest_built(
@@ -183,7 +183,8 @@ def test_current_publication_is_the_latest_published_not_the_latest_built(
     store.add_build(b, RUN)
     assert store.current_publication(SLUG) is None
     store.mark_published(SLUG, "fpB", {"csv": {"id": "r1", "url": "u1"}})
-    assert store.published_row_count(SLUG) == 10
+    published = store.current_publication(SLUG)
+    assert published is not None and published.row_count == 10
     # A's inputs come back: the older build is published again and becomes current.
     store.mark_published(SLUG, "fpA", {"csv": {"id": "r1", "url": "u2"}})
     current = store.current_publication(SLUG)

@@ -270,11 +270,6 @@ class HarvestStore:
         checks = tuple(CheckResult(**check) for check in row[4])
         return Build(row[0], row[1], row[2], row[3], checks, row[5], row[6])
 
-    def published_row_count(self, slug: str) -> int | None:
-        """The row count of the build now on the portal, for `row_count_change`."""
-        publication = self.current_publication(slug)
-        return publication.row_count if publication else None
-
     def current_publication(self, slug: str) -> Publication | None:
         """The build on the portal now: the one published most recently, which isn't
         always the newest build (an older one can come back when inputs revert)."""
