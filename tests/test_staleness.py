@@ -44,7 +44,7 @@ def test_an_existing_mark_is_kept_while_still_failing() -> None:
     marked = SourceStatus(404, day(14), failing_since=day(0), marked_stale_at=day(14))
     later = next_status(marked, 410, day(15))
     assert later.marked_stale_at == day(14)
-    assert not later.due_for_stale_mark(day(30))  # already marked; don't mark twice
+    assert not later.due_for_stale_mark(day(30))  # already marked, and never marked twice
 
 
 def test_other_client_errors_are_not_removal() -> None:

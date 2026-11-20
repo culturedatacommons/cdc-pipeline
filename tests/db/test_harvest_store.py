@@ -2,7 +2,7 @@
 
     set -a; . ./.env; set +a; uv run pytest -m db
 
-Every test runs inside a transaction that is always rolled back, so nothing is left in
+Every test runs inside a transaction that is always rolled back. Nothing is left in
 the database. Slugs are prefixed `zz-test-` all the same, in case a rollback ever fails.
 """
 
@@ -137,7 +137,7 @@ def test_maintenance_clears_old_payloads_but_keeps_rows(
     rows = conn.execute(
         "select payload from harvest.raw_fetch where slug = %s order by id", (SLUG,)
     ).fetchall()
-    assert rows == [(None,), ({"new": True},)]  # both rows kept; only the old body cleared
+    assert rows == [(None,), ({"new": True},)]  # both rows kept, and only the old body cleared
 
 
 def test_reset_deletes_a_slugs_snapshots_only(store: HarvestStore) -> None:

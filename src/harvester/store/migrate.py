@@ -5,7 +5,7 @@ Run with the admin URL, never the pipeline's:
     uv run python -m harvester.store.migrate            # show pending migrations
     uv run python -m harvester.store.migrate --apply    # apply them
 
-Each file runs in its own transaction, so a failing file changes nothing. Applied files
+Each file runs in its own transaction. A failing file changes nothing. Applied files
 are recorded with a checksum, and the runner refuses to continue if an applied file has
 since been edited: the database would no longer match the repo. Fix it with a new
 migration instead.
@@ -71,7 +71,7 @@ def pending(migrations: Sequence[Migration], applied: Mapping[str, str]) -> list
 def run(url: str, *, apply: bool, directory: Path = SQL_DIR) -> list[str]:
     migrations = load(directory)
     with psycopg.connect(url, connect_timeout=15) as conn:
-        # Listing pending migrations writes nothing; the bookkeeping table is only
+        # Listing pending migrations writes nothing. The bookkeeping table is only
         # created when applying.
         if apply:
             with conn.transaction():
@@ -86,7 +86,7 @@ def run(url: str, *, apply: bool, directory: Path = SQL_DIR) -> list[str]:
         if apply:
             for migration in todo:
                 with conn.transaction():
-                    # The file's contents are the statement; it's trusted repo code.
+                    # The file's contents are the statement. It's trusted repo code.
                     conn.execute(cast(LiteralString, migration.sql))
                     conn.execute(
                         "insert into harvest.schema_migrations (version, checksum) values (%s, %s)",

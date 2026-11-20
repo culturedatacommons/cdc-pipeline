@@ -4,8 +4,8 @@
 
 Creates one private `cultureapolicy--zz-test-...` record, exercises the write path the
 pipeline depends on, and soft-deletes the record even if a step fails. Uses only tags that
-already exist in the portal's vocabulary, so it adds nothing to CAPI's tag list. The write
-mode comes from datasets.yml, so switching it there tests the fallback too.
+already exist in the portal's vocabulary, and adds nothing to CAPI's tag list. The write
+mode comes from datasets.yml. Switching it there tests the fallback too.
 """
 
 from __future__ import annotations
@@ -142,7 +142,7 @@ def test_test_mode_refuses_a_curated_record(portal: PortalJS) -> None:
 
 def test_record_can_be_added_to_a_collection(portal: PortalJS, record: dict[str, Any]) -> None:
     """CKAN only lets a key add a record to a collection its user may edit. The test record
-    is private, so it never shows publicly in the collection, and is deleted afterwards."""
+    is private. It never shows publicly in the collection, and is deleted afterwards."""
     [collection] = sorted(CONFIG.defaults.collections)
     portal.write(record["id"], {"groups": [{"name": collection}]})
     after = portal.get(record["id"])
@@ -151,7 +151,7 @@ def test_record_can_be_added_to_a_collection(portal: PortalJS, record: dict[str,
 
 
 def test_upload_and_replace(portal: PortalJS, record: dict[str, Any]) -> None:
-    """The upload path the derived datasets depend on (design §14.12)."""
+    """The upload path the derived datasets depend on."""
     first = portal.upload(
         record["id"], b"a,b\n1,2\n", filename="probe.csv", name="Probe", format="CSV"
     )

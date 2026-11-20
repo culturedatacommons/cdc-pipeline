@@ -29,7 +29,7 @@ def test_create_writes_everything_from_upstream() -> None:
 
 
 def test_create_leaves_pinned_fields_empty() -> None:
-    """Pinned tags never come from upstream, so a new record doesn't add Socrata's tags to
+    """Pinned tags never come from upstream. A new record doesn't add Socrata's tags to
     the curators' vocabulary."""
     theirs = rec({"title": "T", "tags": ("dpr", "parks")})
     plan = build_plan(base=None, ours=None, theirs=theirs, pinned=frozenset({"tags"}))
@@ -117,7 +117,7 @@ def test_nothing_changed_means_no_write() -> None:
 
 
 def test_curator_edit_is_stable_across_runs() -> None:
-    """The snapshot tracks upstream, so a curated value is kept indefinitely."""
+    """The snapshot tracks upstream. A curated value is kept indefinitely."""
     upstream_v1 = rec({"title": "Upstream"})
     curated = rec({"title": "Curator's title"})
 
@@ -143,7 +143,7 @@ def test_failed_write_does_not_lose_the_upstream_change() -> None:
     assert run1.changes == {"title": "New"}
     assert not should_advance_snapshot(run1, dry_run=False, write_succeeded=False)
 
-    # Base stays put, so the next run computes the same change.
+    # Base stays put. The next run computes the same change.
     run2 = build_plan(base=base, ours=ours, theirs=theirs)
     assert run2.changes == {"title": "New"}
 
@@ -211,7 +211,7 @@ def test_changes_hold_only_what_differs_from_the_portal() -> None:
 
 
 def test_resource_change_sends_the_whole_list() -> None:
-    """CKAN replaces list fields whole, so the full merged list is sent."""
+    """CKAN replaces list fields whole. The full merged list is sent."""
     base = rec(resources={"k": res("u")})
     ours = rec(resources={"k": res("u"), "mine": res("m", "Curator upload")})
     theirs = rec(resources={"k": res("u"), "new": res("n")})

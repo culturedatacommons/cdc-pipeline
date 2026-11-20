@@ -1,10 +1,10 @@
-"""Input tables: a source's rows, stored as Parquet for derived datasets (design §4.4).
+"""Input tables: a source's rows, stored as Parquet for derived datasets.
 
 Files live under `<root>/tables/<slug>/<date>-<hash>.parquet`. The root is
 `s3://harvest-data` in production (Supabase Storage through its S3 endpoint) and a local
-folder in tests; DuckDB writes either. `harvest.table_version` records which file is
-current for each input, so a source whose change signal hasn't moved reuses its last
-file instead of writing a new one.
+folder in tests. DuckDB writes either. `harvest.table_version` records which file is
+current for each input. A source whose change signal hasn't moved reuses its last file
+instead of writing a new one.
 
 No Dagster imports here: `harvester.defs` wraps `load_table` in an asset.
 """
@@ -91,7 +91,7 @@ def load_table(
     """Store `rows` as the input's current table, unless nothing changed.
 
     Returns the current version and whether a new file was written. Column names become
-    snake_case (design §17.2).
+    snake_case.
     """
     latest = store.latest_table_version(slug)
     if latest is not None and latest.change_signal == change_signal:

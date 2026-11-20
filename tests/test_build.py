@@ -1,6 +1,6 @@
 """The transform runner and checks, run on the real Queens Arts transform.
 
-`QUEENS_ARTS` is the entry from datasets.yml, which has no license yet; tests that need
+`QUEENS_ARTS` is the entry from datasets.yml, which has no license yet. Tests that need
 a variation of it change a copy.
 """
 
@@ -270,7 +270,7 @@ def test_build_needs_its_inputs_loaded(tmp_path: Path) -> None:
 
 
 def test_build_works_when_no_row_has_coordinates(tmp_path: Path) -> None:
-    """Empty-everywhere columns arrive as text; the transform must still make numbers."""
+    """Empty-everywhere columns arrive as text. The transform must still make numbers."""
     con, _ = built(tmp_path, [airtable_row("recA", **{"Org Name": "No Location"})])
     assert con.execute(
         "select typeof(latitude), typeof(founded), geom is null from output"

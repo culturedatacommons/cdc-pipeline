@@ -22,9 +22,9 @@ from .resources import Services, Settings
 def build_definitions(
     config: Config, *, settings: Settings | None = None, services: Services | None = None
 ) -> dg.Definitions:
-    """One asset chain per mirrored dataset, a table asset per input, and a build asset
-    per derived dataset. `settings` and `services` default to the real ones, with
-    credentials from the environment; tests pass fakes."""
+    """One asset chain per mirrored dataset, a table asset per input, and build and
+    publish assets per derived dataset. `settings` and `services` default to the real
+    ones, with credentials from the environment. Tests pass fakes."""
     assets: list[dg.AssetsDefinition] = []
     checks: list[dg.AssetChecksDefinition] = []
     for entry in config.datasets:

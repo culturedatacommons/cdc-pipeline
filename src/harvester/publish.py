@@ -1,18 +1,18 @@
-"""Publishing a derived dataset's build to the portal (design §17.5). No Dagster here.
+"""Publishing a derived dataset's build to the portal. No Dagster here.
 
-1. Refuse without a license (§14.13), before anything is created.
+1. Refuse without a license, before anything is created.
 2. Find the record with `steps.read_portal`. If there isn't one yet, create it through the
-   normal merge, so it's made with the entry's name, organization, and visibility.
+   normal merge. It's made with the entry's name, organization, and visibility.
 3. Upload the build's files, unless this build is already the one on the portal. A file
    that's already a resource on the record is replaced in place: same resource id, new
    URL. A new output becomes a new resource. A resource a curator deleted stays deleted,
-   for every later build. Creating the record commits first, and a retry after a failed
-   upload reuses the resources that attempt left, so nothing is duplicated.
+   for every later build. Creating the record commits first. A retry after a failed
+   upload reuses the resources that attempt left, and nothing is duplicated.
 4. Merge the metadata three ways, as for a mirror. "Theirs" is the entry's `metadata:`,
    the uploaded resources, and the lineage extras. Curators' edits survive.
 5. Mark the build published.
 
-Resources are matched by their CKAN resource id (`targets.portaljs.upload_key`), so a
+Resources are matched by their CKAN resource id (`targets.portaljs.upload_key`). A
 curator can rename one or edit its description and keep the edit.
 """
 
@@ -113,7 +113,7 @@ def publish(
     transform: str | None,
 ) -> PublishResult:
     """`open_store` opens a store in its own transaction, committed when the block exits
-    cleanly. Creating the record commits before any file is uploaded, so a failed upload
+    cleanly. Creating the record commits before any file is uploaded. A failed upload
     can't roll back the binding to a record that already exists on the portal."""
     entry = run.entry
     if not isinstance(entry, DerivedEntry):
@@ -138,7 +138,7 @@ def publish(
             raise StepError(f"{run.slug}: {state.identity.reason}")
         created = isinstance(state.identity, Create)
         if created:
-            # Create the record first, without files, so there's a record to upload to.
+            # Create the record first, without files. The uploads need a record.
             result = merge(store, state, theirs({}))
             if run.dry_run:
                 uploads = tuple(f.key for f in files)
@@ -172,7 +172,7 @@ def _upload(
     live: Mapping[str, Any] | None,
 ) -> dict[str, dict[str, str]]:
     """Upload each file, replacing the resource it went to before. Returns the resources
-    to record as published, including ones a curator deleted, so later builds skip them
+    to record as published, including ones a curator deleted. Later builds skip those
     too."""
     assert build.output_path is not None
     con.execute("install spatial; load spatial")
@@ -204,9 +204,9 @@ def _upload(
 
 
 def _left_by_failed_attempt(resources: list[Mapping[str, Any]], file: OutputFile) -> str | None:
-    """A resource an earlier, failed publish made for this file, so a retry reuses it
-    instead of adding a duplicate: one whose upload finished (its URL carries the file
-    name), or one created whose file never arrived (no URL yet, same name)."""
+    """A resource an earlier, failed publish made for this file. A retry reuses it
+    instead of adding a duplicate. It's one whose upload finished (its URL carries the
+    file name), or one created whose file never arrived (no URL yet, same name)."""
     stem, ext = file.filename.rsplit(".", 1)
     uploaded = re.compile(rf"{re.escape(UPLOAD_HOST)}resources/[^/]+/{re.escape(stem)}-\w+\.{ext}$")
     for resource in resources:

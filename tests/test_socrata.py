@@ -14,15 +14,15 @@ from harvester.sources.socrata import fetch_metadata, map_view, resource_key
 REPO = Path(__file__).resolve().parents[1]
 FIXTURES = REPO / "tests" / "fixtures"
 CONFIG = load_config(REPO / "datasets.yml")
-# Baselines exist only for the datasets the old harvester mirrored; datasets added since
-# have no old output to match. Driven by the fixture files, not datasets.yml, so adding a
-# dataset doesn't need a baseline and removing one doesn't drop its check.
+# Baselines exist only for the datasets the old harvester mirrored. Datasets added since
+# have no old output to match. Driven by the fixture files, not datasets.yml: adding a
+# dataset doesn't need a baseline, and removing one doesn't drop its check.
 GOLDEN = sorted(p.stem for p in (FIXTURES / "golden").glob("*.json"))
 SOURCE = SocrataSource(type="socrata", url="https://data.example.org", id="abcd-1234")
 
 
 def drop_none(value: Any) -> Any:
-    """JSON.stringify drops undefined keys; Python keeps None. Compare without them."""
+    """JSON.stringify drops undefined keys. Python keeps None. Compare without them."""
     if isinstance(value, dict):
         return {k: drop_none(v) for k, v in value.items() if v is not None}  # type: ignore[misc]
     if isinstance(value, list):

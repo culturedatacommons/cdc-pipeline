@@ -3,8 +3,8 @@
     harvester datasets [--kind sources|derived] [--only SLUG]
                                        slugs for the workflow's matrices, as JSON:
                                        mirrors and inputs (default), or derived
-    harvester check-config             validate datasets.yml; warns about unlicensed
-                                       derived entries
+    harvester check-config             validate datasets.yml, and warn about
+                                       unlicensed derived entries
     harvester preview                  read-only plan of the next run, as Markdown
     harvester issues dataset --slug SLUG --outcome OUTCOME --run-url URL
     harvester issues sync              issues for conflicts and removed sources
@@ -14,8 +14,8 @@
     harvester find-source URL                 portal records with this Source URL
     harvester retire-duplicates [--apply]     check, then soft-delete, the May duplicates
 
-Credentials come from the environment, and each command uses the least it needs:
-`preview`, `issues sync`, and `seed report` read with DATABASE_URL_READONLY; `maintain`
+Credentials come from the environment, and each command uses the least it needs.
+`preview`, `issues sync`, and `seed report` read with DATABASE_URL_READONLY. `maintain`
 and `reset-snapshot` use DATABASE_URL. Only `retire-duplicates --apply` writes to the
 portal, and only by soft-deleting the duplicates listed in migration/duplicates.yml.
 """
@@ -123,8 +123,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 def _datasets(kind: str, only: str) -> int:
-    """With `--only`, a slug of the other kind gives `[]`, so that list's job is skipped;
-    a slug that isn't in datasets.yml at all is an error."""
+    """With `--only`, a slug of the other kind gives `[]`, and that list's job is skipped.
+    A slug that isn't in datasets.yml at all is an error."""
     config = load_default_config()
     derived = kind == "derived"
     slugs = [e.slug for e in config.datasets if isinstance(e, DerivedEntry) == derived]
@@ -212,7 +212,7 @@ def _seed_report(output: str | None, *, force: bool) -> int:
         psycopg.connect(_env("DATABASE_URL_READONLY"), connect_timeout=15) as conn,
     ):
         store = preview.ReadOnlyStore(HarvestStore(conn))
-        # The key, if set, lets private records be read; the report never writes.
+        # The key, if set, lets private records be read. The report never writes.
         portal = PortalJS.from_config(
             http, config.target, api_key=_optional("PORTALJS_CLOUD_API_KEY"), dry_run=True
         )

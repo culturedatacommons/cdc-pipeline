@@ -27,19 +27,19 @@ class Store(PublishStore, TableStore, BuildStore, Protocol):
     def now(self) -> datetime: ...
 
 
-# Names of the S3 settings for the `harvest-data` bucket, read only by assets that store
-# data, so mirror runs don't need them.
+# Names of the S3 settings for the `harvest-data` bucket. Only assets that store data
+# read them, and mirror runs don't need them.
 S3_ENV = ("HARVEST_S3_ENDPOINT", "HARVEST_S3_REGION", "HARVEST_S3_KEY_ID", "HARVEST_S3_SECRET")
 
 
-# Dagster's docs subclass ConfigurableResource without a type argument; pyright's strict
-# mode wants one, and the right value is internal to Dagster.
+# Pyright's strict mode wants a type argument on ConfigurableResource. The right one is
+# internal to Dagster.
 class Settings(dg.ConfigurableResource):  # pyright: ignore[reportMissingTypeArgument]
-    """How this run behaves. Set with Dagster run config, not environment variables, so the
-    same settings work from GitHub Actions or a hosted Dagster."""
+    """How this run behaves. Set with Dagster run config, not environment variables. The
+    same settings then work from GitHub Actions or a hosted Dagster."""
 
-    # Writes nothing to the portal while true. On by default until the existing records
-    # have been seeded; turning it off is a deliberate config change.
+    # Writes nothing to the portal while true. On by default. Turning it off is a
+    # deliberate config change.
     dry_run: bool = True
     # See `harvester.steps.Run.allow_cold_start`.
     allow_cold_start: bool = False
@@ -72,7 +72,7 @@ class Services(dg.ConfigurableResource):  # pyright: ignore[reportMissingTypeArg
 
     @contextmanager
     def http(self) -> Generator[httpx.Client]:
-        # Sources sometimes move a dataset and redirect; without following, a moved dataset
+        # Sources sometimes move a dataset and redirect. Without following, a moved dataset
         # would fail every day without ever being marked stale.
         with httpx.Client(follow_redirects=True, timeout=30) as client:
             yield client

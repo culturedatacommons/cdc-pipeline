@@ -60,7 +60,7 @@ def config(*entries: dict[str, Any], **overrides: Any) -> Config:
 
 
 # The records that predate the pipeline. Curators renamed six of them, and their old
-# names belong to retired duplicates, so they must stay bound by id, never found by name.
+# names belong to retired duplicates. They must stay bound by id, never found by name.
 LEGACY = (
     "dcla-programs-funding",
     "citywide-marketing-directory",

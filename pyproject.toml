@@ -8,8 +8,8 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    # Pinned exactly: Dagster upgrades are deliberate, so a hosted deployment later starts
-    # from a known version. dagster-postgres is released in lockstep with dagster.
+    # Pinned exactly: Dagster upgrades are deliberate, and a hosted deployment later
+    # starts from a known version. dagster-postgres is released in lockstep with dagster.
     "dagster==1.13.30",
     "dagster-postgres==0.29.30",
     "duckdb>=2.0.0",
@@ -47,15 +47,15 @@ pythonVersion = "3.12"
 typeCheckingMode = "strict"
 venvPath = "."
 venv = ".venv"
-# Listing paths replaces pyright's default of searching src/, so it's listed too.
+# Listing paths replaces pyright's default of searching src/. That's why src is listed.
 extraPaths = ["src", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 # Shared test helpers (tests/merge_helpers.py) are importable from subfolders too.
 pythonpath = ["tests"]
-# Tests that touch real services only run when selected: `-m live` writes to the portal in
-# test mode; `-m db` uses the database inside rolled-back transactions.
+# Tests that touch real services only run when selected. `-m live` writes to the portal in
+# test mode. `-m db` uses the database inside rolled-back transactions.
 addopts = "-ra --strict-markers -m 'not live and not db'"
 markers = [
     "live: writes to the live portal in test mode; needs HARVESTER_LIVE_TESTS=1",

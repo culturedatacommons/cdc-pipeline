@@ -9,7 +9,7 @@ assets in `harvester.defs` call these, and tests call them with fake services.
    every decision, dry runs included.
 4. `sync`: write the plan to the portal, then advance the snapshot.
 
-Each step gets a `StateStore` already inside a transaction; the caller commits.
+Each step gets a `StateStore` already inside a transaction. The caller commits.
 """
 
 from __future__ import annotations
@@ -48,7 +48,7 @@ from harvester.targets.portaljs import (
 
 
 class StateStore(Protocol):
-    """The parts of `HarvestStore` the steps use, so tests can supply a fake."""
+    """The parts of `HarvestStore` the steps use. Tests supply a fake."""
 
     def binding(self, slug: str) -> str | None: ...
     def bind(self, slug: str, record_id: str, run_id: str) -> None: ...
@@ -81,8 +81,8 @@ class Run:
     # A real (not dry) cold start adopts the portal's values as curated, permanently. That's
     # right for a record the pipeline has synced before (after `reset-snapshot`), but not
     # for one it never has: the records that predate the pipeline would lock in months of
-    # stale values. Those go through the reviewed seed, so a real cold start of a record
-    # with no binding must be allowed explicitly.
+    # stale values. Those go through the reviewed seed. A real cold start of a record with
+    # no binding must be allowed explicitly.
     allow_cold_start: bool = False
 
     @property
@@ -132,7 +132,7 @@ class StepError(Exception):
 
 
 def normalizer(config: Config, entry: WrittenEntry) -> Callable[[Mapping[str, Any]], Record]:
-    """The same normalization for theirs and ours; comparing them depends on it."""
+    """The same normalization for theirs and ours. Comparing them depends on it."""
     resource_key = resource_key_for(entry)
 
     def norm(package: Mapping[str, Any]) -> Record:
@@ -214,7 +214,7 @@ def plan_sync(
     seed: ReviewedSeed | None = None,
 ) -> Plan:
     """`seed` applies only before a dataset's first snapshot. A dataset that has already
-    been seeded ignores it and syncs normally, so the seed can safely be run again after a
+    been seeded ignores it and syncs normally. The seed can safely be run again after a
     partial failure."""
     if upstream.theirs is None:
         raise StepError("upstream wasn't fetched; upstream_reachable should have blocked this")

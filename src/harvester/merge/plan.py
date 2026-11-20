@@ -9,8 +9,8 @@ Which rules apply depends on what exists:
 
 - CREATE (no snapshot, no record): create the record from theirs.
 - COLD_START (no snapshot, record exists): adopt the portal as-is and change nothing.
-  Without a snapshot there's no way to tell a curator's edit from a stale value, so
-  every difference is assumed to be intentional.
+  Without a snapshot there's no way to tell a curator's edit from a stale value. Every
+  difference is assumed to be intentional.
 - SEED (no snapshot, record exists, reviewed decisions given): apply only the fields a
   person approved. Used once for records that existed before this pipeline.
 - NORMAL (snapshot and record exist): three-way merge of fields and resources.
@@ -73,18 +73,18 @@ def build_plan(
     seed: SeedDecisions | None = None,
     collections: frozenset[str] = frozenset(),
 ) -> Plan:
-    """`theirs` defines the governed fields; base and ours are read for the same fields.
+    """`theirs` defines the governed fields. Base and ours are read for the same fields.
 
     `retired_extras` are removed whenever the plan writes (e.g. `Last Harvested At`,
     now `Last Updated From Source`), except on cold start, which changes nothing.
 
     `collections` are added to the record's `groups` after the merge, and never removed.
-    They come from config, not upstream, so they never enter theirs or the snapshot. On
+    They come from config, not upstream, and never enter theirs or the snapshot. On
     cold start they wait for the next run, since cold start changes nothing.
     """
     if ours is None:
         if base is not None:
-            # A snapshot without a record means the bound record vanished; identity
+            # A snapshot without a record means the bound record vanished. Identity
             # checks must catch that before planning.
             raise ValueError("snapshot exists but the portal record doesn't")
         if seed is not None:
@@ -170,7 +170,7 @@ def _seed(
         decisions.append(FieldDecision(f, None, o, t, value, decision))
     _ensure_collections(fields, decisions, collections)
 
-    # Nothing is removed without a base; only approved upstream additions are added.
+    # Nothing is removed without a base. Only approved upstream additions are added.
     resources: dict[str, Resource] = dict(ours.resources)
     resource_decisions: list[ResourceDecision] = []
     for key, resource in theirs.resources.items():

@@ -1,12 +1,12 @@
-"""The assets for one derived dataset (design §4.4, §17).
+"""The assets for one derived dataset.
 
     <input>/table ──┐
     <input>/table ──┴──► <slug>/build ──► <slug>/publish
 
-The build reads each input's current table from the store, so it can run on its own once
+The build reads each input's current table from the store. It can run on its own once
 the inputs have been loaded. Building writes only to the private `harvest-data` bucket,
-so it runs in dry runs too. Publishing writes to the portal, so a dry run only plans it,
-and an entry without a license has no publish asset at all.
+and it runs in dry runs too. Publishing writes to the portal, and a dry run only plans
+it. An entry without a license has no publish asset at all.
 Thin wrappers around `harvester.data.build.build` and `harvester.publish.publish`.
 """
 
@@ -100,6 +100,6 @@ def derived_definitions(config: Config, entry: DerivedEntry) -> list[dg.AssetsDe
         )
         return result
 
-    # An entry without a license is built, so its checks run daily, but has no publish
-    # asset until CAPI chooses one (§14.13). Otherwise every daily run would fail on it.
+    # An entry without a license is built, and its checks run daily. It has no publish
+    # asset until CAPI chooses a license. Otherwise every daily run would fail on it.
     return [build_asset] if entry.unlicensed else [build_asset, publish_asset]

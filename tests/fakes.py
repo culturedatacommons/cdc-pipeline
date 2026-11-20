@@ -49,7 +49,7 @@ class FakeStore:
     builds: list[Build] = field(default_factory=list[Build])
     publications: dict[str, list[Publication]] = field(
         default_factory=dict[str, list[Publication]]
-    )  # slug -> publications in order; the last is current
+    )  # slug -> publications in order, the last one current
 
     def binding(self, slug: str) -> str | None:
         return self.bindings.get(slug)
@@ -134,7 +134,7 @@ class FakeServer:
     """Answers Socrata view requests and CKAN actions, and records every portal write.
 
     `views` maps a Socrata 4x4 to a response (a dict, an int status, or an exception to
-    raise); `records` maps a CKAN id or name to a package.
+    raise). `records` maps a CKAN id or name to a package.
     """
 
     views: dict[str, Any] = field(default_factory=dict[str, Any])

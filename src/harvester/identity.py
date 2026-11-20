@@ -16,9 +16,9 @@ from typing import Any, cast
 
 
 def source_url_of(record: Mapping[str, Any] | None) -> str | None:
-    """A portal record's `Source URL` extra, without a trailing slash; None if absent.
+    """A portal record's `Source URL` extra, without a trailing slash, or None if absent.
 
-    Every comparison of source URLs goes through this, so they all agree on trailing
+    Every comparison of source URLs goes through this. They all agree on trailing
     slashes.
     """
     if record is None:
@@ -67,9 +67,9 @@ def resolve_identity(
     binding_id: the id stored in `harvest.binding`, if any.
     configured_id: `portal.id` from datasets.yml, if any.
     record_by_id: the record fetched by `binding_id or configured_id`, if one was given.
-    record_by_name: the record fetched by `create_name`; only consulted when neither id
+    record_by_name: the record fetched by `create_name`. Only consulted when neither id
         is set.
-    expected_source_url: what the record's `Source URL` extra must be; None skips the
+    expected_source_url: what the record's `Source URL` extra must be. None skips the
         check (derived datasets have no single source).
     """
     if binding_id and configured_id and binding_id != configured_id:

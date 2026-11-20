@@ -5,7 +5,7 @@ HARVESTER_LIVE_TESTS=1 PORTALJS_CLOUD_API_KEY=... uv run pytest -m live tests/li
 Builds from made-up rows into a temporary folder, publishes to one private
 `cultureapolicy--zz-test-...` record, publishes a changed build over it, and soft-deletes
 the record even if a step fails. Nothing touches the database or the bucket. The record's
-uploaded files stay online at unguessable URLs after the delete (design §14.12).
+uploaded files stay online at unguessable URLs after the delete.
 """
 
 from __future__ import annotations

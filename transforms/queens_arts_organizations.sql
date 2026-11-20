@@ -1,7 +1,8 @@
 -- Queens arts and cultural organizations, from Flushing Town Hall's Queens Arts Map.
 -- The input already holds only approved records and only the public fields (see
 -- `queens-arts-organizations-airtable` in datasets.yml). This tidies names and values
--- for reuse; it adds and drops nothing else.
+-- for reuse. It drops Airtable's internal record id and adds a point location. It adds
+-- and drops nothing else.
 
 create table output as
 select

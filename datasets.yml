@@ -104,12 +104,13 @@ datasets:
     portal:
       name: cultureapolicy--mome-film-permits
 
-  # Read only, for the Queens Arts organizations derived dataset (not yet added). Only
-  # approved records and only the fields below are ever fetched; the rest of the table
+  # Read only, for the Queens Arts organizations derived dataset below. Only approved
+  # records and only the fields listed here are ever fetched. The rest of the table
   # (contact names, internal notes, photos) never leaves Airtable. Needs AIRTABLE_TOKEN.
   - slug: queens-arts-organizations-airtable
     kind: input
-    # Shown in "Derived From": the public map, since the Airtable base needs an account.
+    # Shown in "Derived From". It's the public map, because the Airtable base needs an
+    # account.
     link: https://flushingtownhall.github.io/Queens-Arts-Map/
     source:
       type: airtable
@@ -148,7 +149,7 @@ datasets:
         - Longitude
 
   # Queens arts and cultural organizations, published from the Airtable input above. No
-  # license yet: CAPI chooses it with Flushing Town Hall (§14.13). Until then the dataset
+  # license yet: CAPI chooses it with Flushing Town Hall. Until then the dataset
   # can be built and previewed, but publishing refuses. Created private when published.
   - slug: queens-arts-organizations
     kind: derived

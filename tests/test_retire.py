@@ -41,7 +41,7 @@ def test_curator_upload_on_the_duplicate_blocks_deletion() -> None:
 
 
 def test_once_copied_the_upload_no_longer_blocks() -> None:
-    """Re-uploading gives the copy a new URL; it's recognized by name."""
+    """Re-uploading gives the copy a new URL. It's recognized by name."""
     copy = {
         "url": "https://blob.datopian.com/resources/new-id/simplified.geojson",
         "name": "simplified",

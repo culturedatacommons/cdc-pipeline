@@ -106,14 +106,14 @@ def test_real_cold_start_is_refused_unless_allowed() -> None:
 
 
 def test_upstream_change_to_an_untouched_field_is_written() -> None:
-    """The record's title matches upstream, so an upstream retitle reaches the portal."""
+    """The record's title matches upstream. An upstream retitle reaches the portal."""
     server, store, client, portal = setup()
     run_all(make_run(False, allow_cold_start=True), server, store, client, portal)  # seed base
 
     server.views["y6fv-k6p7"] = {**VIEW, "name": "DCLA Programs Funding (revised)"}
     _, _, plan, result = run_all(make_run(False), server, store, client, portal)
     assert plan.mode is Mode.NORMAL
-    # The CSV resource is named after the dataset, so it's renamed too. The first normal run
+    # The CSV resource is named after the dataset, and it's renamed too. The first normal run
     # also drops the old harvester's timestamp extra, once.
     assert set(plan.changes) == {"title", "resources", "extras"}
     [(action, body)] = server.writes
@@ -132,7 +132,7 @@ def test_upstream_change_to_an_untouched_field_is_written() -> None:
 
 
 def test_upstream_change_to_curated_notes_is_kept_off_the_portal() -> None:
-    """A curator rewrote this record's notes ("Harvested from NYC Open Data. ..."), so an
+    """A curator rewrote this record's notes ("Harvested from NYC Open Data. ..."). An
     upstream change to the description is a conflict: reported, and the curated text kept."""
     server, store, client, portal = setup()
     run_all(make_run(False, allow_cold_start=True), server, store, client, portal)
@@ -272,10 +272,10 @@ def test_seed_is_refused_if_upstream_changed_after_review() -> None:
 
 
 def test_cold_start_after_reset_snapshot_is_allowed() -> None:
-    """A record the pipeline has synced before keeps its binding, so after a reset (e.g.
-    a portal restore) the next real run adopts it instead of failing every day."""
+    """A record the pipeline has synced before keeps its binding. After a reset (e.g. a
+    portal restore), the next real run adopts it instead of failing every day."""
     server, store, client, portal = setup()
-    store.bindings["dcla-programs-funding"] = RECORD_ID  # synced before; snapshots deleted
+    store.bindings["dcla-programs-funding"] = RECORD_ID  # synced before, with snapshots deleted
     _, _, plan, result = run_all(make_run(False), server, store, client, portal)
     assert plan.mode is Mode.COLD_START
     assert result.action is SyncAction.NONE and server.writes == []

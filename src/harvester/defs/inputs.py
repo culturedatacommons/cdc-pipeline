@@ -1,9 +1,9 @@
-"""The asset for one input dataset: its rows, stored as a Parquet table (design §4.4).
+"""The asset for one input dataset: its rows, stored as a Parquet table.
 
     <slug>/table
 
-Inputs are read, never written to the portal, so dry runs still store the table: it goes
-to the private `harvest-data` bucket, not anywhere the public sees. A thin wrapper around
+Inputs are read, never written to the portal. Dry runs still store the table, because
+it goes to the private `harvest-data` bucket, not anywhere the public sees. A thin wrapper around
 `harvester.data.tables.load_table`.
 """
 
@@ -33,8 +33,9 @@ def input_definitions(entry: InputEntry) -> list[dg.AssetsDefinition]:
         """The source's rows, as the current Parquet file for this input."""
         with services.http() as http:
             rows = airtable.fetch_rows(http, source, token=services.airtable_token())
-        # Airtable has no table-level modified time, so the change signal is the rows' own
-        # hash. shortcut: refetches the whole table each run; fine at 138 rows, revisit
+        # Airtable has no table-level modified time. The change signal is the rows' own
+        # hash instead.
+        # shortcut: refetches the whole table each run. That's fine at 138 rows. Revisit
         # past a few thousand.
         with services.duckdb() as con, services.store() as store:
             version, written = load_table(

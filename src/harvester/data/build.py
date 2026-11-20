@@ -1,17 +1,17 @@
 """Building a derived dataset: run its transform over the input tables, check the result,
-archive it, and render the published files (design §17.2 to §17.4).
+archive it, and render the published files.
 
 `build` is the whole step. A build is skipped when one with the same fingerprint already
-passed its checks: the fingerprint covers the inputs' contents, the transform and check
-SQL, the entry's config, and this module's code, so any of those changing rebuilds.
+passed its checks. The fingerprint covers the inputs' contents, the transform and check
+SQL, the entry's config, and this module's code. A change to any of those rebuilds.
 
 - Each input's current Parquet file is a table named after its slug, hyphens turned into
   underscores. The transform is plain DuckDB SQL with `spatial` loaded, and must create a
   table named `output`.
 - Every check blocks publishing. `columns_documented` always runs: `output` must have
-  exactly the columns listed in the entry's `columns:`, so an undocumented column (say,
-  a new Airtable field) can't reach the portal by accident.
-- `csv` drops geometry; `geojson` and `parquet` keep it. Geometry columns are named `geom`.
+  exactly the columns listed in the entry's `columns:`. An undocumented column (say, a
+  new Airtable field) can't reach the portal by accident.
+- `csv` drops geometry. `geojson` and `parquet` keep it. Geometry columns are named `geom`.
 
 No Dagster imports here.
 """
@@ -65,7 +65,7 @@ class Build:
     inputs: dict[str, str]  # input slug -> table file path
     checks: tuple[CheckResult, ...]
     row_count: int | None
-    output_path: str | None  # the archived output.parquet; None when the build failed
+    output_path: str | None  # the archived output.parquet, or None when the build failed
     skipped: bool = field(default=False, compare=False)  # reused an earlier build
 
     @property
@@ -103,8 +103,8 @@ def build(
     passed with the same fingerprint.
 
     Every attempt is recorded, including one where the transform or a SQL check errors.
-    A failed build comes back with status "failed" rather than raising, so the caller can
-    commit the record before failing the run.
+    A failed build comes back with status "failed" rather than raising. The caller can
+    then commit the record before failing the run.
     """
     inputs: dict[str, TableVersion] = {}
     for slug in entry.inputs:
@@ -129,7 +129,7 @@ def build(
                 next(replaced) if c.name == "row_count_change" else c for c in earlier.checks
             )
             return replace(earlier, checks=checks, skipped=True)
-        # Otherwise build again, so the failure is checked and recorded like any other.
+        # Otherwise build again. The failure is then checked and recorded like any other.
 
     paths = {slug: version.path for slug, version in inputs.items()}
     try:
@@ -160,7 +160,7 @@ def build(
 
 
 def fingerprint(entry: DerivedEntry, inputs: Mapping[str, TableVersion], *, repo: Path) -> str:
-    """What a build depends on, hashed (design §17.4)."""
+    """What a build depends on, hashed."""
     sql_files = [entry.transform, *(c.sql for c in entry.checks if isinstance(c, SqlCheck))]
     parts = {
         "inputs": {slug: inputs[slug].content_hash for slug in entry.inputs},
@@ -228,7 +228,7 @@ def render(con: duckdb.DuckDBPyConnection, fmt: str) -> bytes:
 
 
 def data_dictionary(con: duckdb.DuckDBPyConnection, entry: DerivedEntry) -> bytes:
-    """A CSV of column, type, and description, published beside the data (§17.5)."""
+    """A CSV of column, type, and description, published beside the data."""
     out = io.StringIO()
     writer = csv.writer(out)
     writer.writerow(["column", "type", "description"])
@@ -300,7 +300,7 @@ def _row_count_change(check: RowCountChangeCheck, rows: int, previous: int | Non
 
 def _geojson(con: duckdb.DuckDBPyConnection) -> bytes:
     """A FeatureCollection. Built here rather than through GDAL, which keeps output the
-    same on every machine; a row with no geometry is a feature with `geometry: null`."""
+    same on every machine. A row with no geometry is a feature with `geometry: null`."""
     names = [name for name in _columns(con) if name != GEOM]
     if GEOM not in _columns(con):
         raise ValueError("geojson output needs a `geom` column")

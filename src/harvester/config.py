@@ -1,7 +1,7 @@
 """Load and validate `datasets.yml`.
 
-Everything the pipeline does is driven by this file, so validation is strict: a bad entry
-fails here, before any network call, and unknown keys are rejected so a typo can't be
+Everything the pipeline does is driven by this file, and validation is strict. A bad entry
+fails here, before any network call. Unknown keys are rejected, and a typo can't be
 silently ignored. Rules that span entries (unique slugs, inputs that exist, no cycles)
 live on `Config`, because no single entry can check them.
 """
@@ -37,7 +37,7 @@ class Target(_Strict):
     url: str
     org: str
     # `update` is the fallback if PortalJS lacks package_patch. It is switched by hand in
-    # a PR, never automatically, so a change in how records are written is reviewed.
+    # a PR, never automatically. A change in how records are written is always reviewed.
     write_mode: Literal["patch", "update"] = "patch"
 
 
@@ -95,7 +95,7 @@ class FileSource(_Strict):
 class AirtableSource(_Strict):
     """An Airtable table, read with a token. Input only: Airtable has no catalog metadata.
 
-    `fields` is required and is sent to Airtable as an allowlist, so fields that aren't
+    `fields` is required and is sent to Airtable as an allowlist. Fields that aren't
     listed (contact names, internal notes) are never fetched or stored.
     """
 
@@ -135,7 +135,7 @@ class PortalRef(_Strict):
     """Which CKAN record an entry writes to.
 
     `id` binds to an existing record and survives renames. `name`, `org`, and `private`
-    are used only when the pipeline creates a new record; after that, they belong to
+    are used only when the pipeline creates a new record. After that, they belong to
     curators. `org` is the portal organization that publishes the record, and defaults to
     `target.org`.
     """
@@ -202,7 +202,7 @@ class SqlCheck(_Strict):
     sql: str
 
 
-# Each check type has exactly one key, and extra keys are forbidden, so a mapping matches
+# Each check type has exactly one key, and extra keys are forbidden. A mapping matches
 # exactly one of these models.
 Check = RowCountCheck | NotNullCheck | UniqueCheck | RowCountChangeCheck | SqlCheck
 
@@ -223,9 +223,9 @@ class DerivedEntry(_Strict):
     def license_to_publish(self) -> str:
         """The license to publish under, required before the record is created or written.
 
-        CAPI chooses a license for every derived dataset and there is no safe default
-        (§14.13). An entry may wait for that choice in datasets.yml, so it can be built and
-        previewed, but nothing is published until `metadata.license_id` is set.
+        CAPI chooses a license for every derived dataset, and there is no safe default.
+        An entry may wait for that choice in datasets.yml. It can be built and previewed,
+        but nothing is published until `metadata.license_id` is set.
         """
         if not self.metadata.license_id:
             raise ValueError(
