@@ -2,7 +2,7 @@
 
     set -a; . ./.env; set +a; uv run pytest -m db
 
-Every test runs inside a transaction that is always rolled back, so nothing is left in
+Every test runs inside a transaction that is always rolled back. Nothing is left in
 the database. Slugs are prefixed `zz-test-` all the same, in case a rollback ever fails.
 """
 
@@ -18,6 +18,8 @@ import pytest
 from merge_helpers import rec, res
 
 from harvester import maintenance
+from harvester.data.build import Build, CheckResult
+from harvester.data.tables import TableVersion
 from harvester.merge.plan import build_plan
 from harvester.staleness import next_status
 from harvester.store.harvest import HarvestStore
@@ -135,7 +137,7 @@ def test_maintenance_clears_old_payloads_but_keeps_rows(
     rows = conn.execute(
         "select payload from harvest.raw_fetch where slug = %s order by id", (SLUG,)
     ).fetchall()
-    assert rows == [(None,), ({"new": True},)]  # both rows kept; only the old body cleared
+    assert rows == [(None,), ({"new": True},)]  # both rows kept, and only the old body cleared
 
 
 def test_reset_deletes_a_slugs_snapshots_only(store: HarvestStore) -> None:
@@ -145,3 +147,52 @@ def test_reset_deletes_a_slugs_snapshots_only(store: HarvestStore) -> None:
     assert store.delete_snapshots(SLUG) == 2
     assert store.latest_snapshot(SLUG) is None
     assert store.latest_snapshot("zz-test-other") is not None
+
+
+def test_table_version_round_trip(store: HarvestStore) -> None:
+    assert store.latest_table_version(SLUG) is None
+    first = TableVersion(
+        SLUG, "s3://harvest-data/tables/zz-test-store/a.parquet", "h1", "s1", 2, ("a", "b")
+    )
+    second = TableVersion(
+        SLUG, "s3://harvest-data/tables/zz-test-store/b.parquet", "h2", "s2", 3, ("a",)
+    )
+    store.add_table_version(first, RUN)
+    store.add_table_version(second, RUN)
+    assert store.latest_table_version(SLUG) == second
+
+
+def test_build_round_trip(store: HarvestStore) -> None:
+    checks = (CheckResult("row_count", True, "2 rows"),)
+    failed = Build(SLUG, "fp1", "failed", {"in": "s3://x/a.parquet"}, checks, 2, None)
+    built = Build(SLUG, "fp1", "built", {"in": "s3://x/a.parquet"}, checks, 2, "s3://x/o.parquet")
+    store.add_build(failed, RUN)
+    assert store.passed_build(SLUG, "fp1") is None  # a failure is never reused
+    store.add_build(built, RUN)
+    assert store.passed_build(SLUG, "fp1") == built
+    assert store.passed_build(SLUG, "fp2") is None
+    assert store.current_publication(SLUG) is None
+
+
+def test_current_publication_is_the_latest_published_not_the_latest_built(
+    store: HarvestStore,
+) -> None:
+    a = Build(SLUG, "fpA", "built", {}, (), 100, "s3://x/a.parquet")
+    b = Build(SLUG, "fpB", "built", {}, (), 10, "s3://x/b.parquet")
+    store.add_build(a, RUN)
+    store.add_build(b, RUN)
+    assert store.current_publication(SLUG) is None
+    store.mark_published(SLUG, "fpB", {"csv": {"id": "r1", "url": "u1"}})
+    published = store.current_publication(SLUG)
+    assert published is not None and published.row_count == 10
+    # A's inputs come back: the older build is published again and becomes current.
+    store.mark_published(SLUG, "fpA", {"csv": {"id": "r1", "url": "u2"}})
+    current = store.current_publication(SLUG)
+    assert current is not None
+    assert (current.fingerprint, current.row_count, current.resources) == (
+        "fpA",
+        100,
+        {"csv": {"id": "r1", "url": "u2"}},
+    )
+    with pytest.raises(ValueError, match="no passed build"):
+        store.mark_published(SLUG, "missing", {})

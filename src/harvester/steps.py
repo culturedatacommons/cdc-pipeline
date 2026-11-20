@@ -1,5 +1,6 @@
-"""The four steps that keep one mirrored dataset in sync. No Dagster here: the assets in
-`harvester.defs` call these, and tests call them with fake services.
+"""The four steps that keep one portal record in sync with its upstream: a mirror's
+source, or a derived dataset's build (see `harvester.publish`). No Dagster here: the
+assets in `harvester.defs` call these, and tests call them with fake services.
 
 1. `fetch_upstream`: fetch and normalize the source's metadata ("theirs"), and record the
    response and whether the source is answering.
@@ -8,7 +9,7 @@
    every decision, dry runs included.
 4. `sync`: write the plan to the portal, then advance the snapshot.
 
-Each step gets a `StateStore` already inside a transaction; the caller commits.
+Each step gets a `StateStore` already inside a transaction. The caller commits.
 """
 
 from __future__ import annotations
@@ -21,7 +22,7 @@ from typing import Any, Protocol, cast
 
 import httpx
 
-from harvester.config import Config, MirrorEntry, SocrataSource
+from harvester.config import Config, DerivedEntry, MirrorEntry, SocrataSource, WrittenEntry
 from harvester.http import HttpError
 from harvester.identity import (
     Bound,
@@ -42,11 +43,12 @@ from harvester.targets.portaljs import (
     RETIRED_EXTRAS,
     PortalJS,
     build_payload,
+    upload_key,
 )
 
 
 class StateStore(Protocol):
-    """The parts of `HarvestStore` the steps use, so tests can supply a fake."""
+    """The parts of `HarvestStore` the steps use. Tests supply a fake."""
 
     def binding(self, slug: str) -> str | None: ...
     def bind(self, slug: str, record_id: str, run_id: str) -> None: ...
@@ -73,14 +75,14 @@ class Run:
     """What every step needs to know about the run and the dataset."""
 
     config: Config
-    entry: MirrorEntry
+    entry: WrittenEntry  # a mirror, or a derived dataset being published
     run_id: str
     dry_run: bool
     # A real (not dry) cold start adopts the portal's values as curated, permanently. That's
     # right for a record the pipeline has synced before (after `reset-snapshot`), but not
     # for one it never has: the records that predate the pipeline would lock in months of
-    # stale values. Those go through the reviewed seed, so a real cold start of a record
-    # with no binding must be allowed explicitly.
+    # stale values. Those go through the reviewed seed. A real cold start of a record with
+    # no binding must be allowed explicitly.
     allow_cold_start: bool = False
 
     @property
@@ -129,8 +131,8 @@ class StepError(Exception):
 # --- Normalization -----------------------------------------------------------------------
 
 
-def normalizer(config: Config, entry: MirrorEntry) -> Callable[[Mapping[str, Any]], Record]:
-    """The same normalization for theirs and ours; comparing them depends on it."""
+def normalizer(config: Config, entry: WrittenEntry) -> Callable[[Mapping[str, Any]], Record]:
+    """The same normalization for theirs and ours. Comparing them depends on it."""
     resource_key = resource_key_for(entry)
 
     def norm(package: Mapping[str, Any]) -> Record:
@@ -151,9 +153,10 @@ def normalizer(config: Config, entry: MirrorEntry) -> Callable[[Mapping[str, Any
 def fetch_upstream(
     run: Run, *, http: httpx.Client, store: StateStore, app_token: str | None
 ) -> Upstream:
-    source = run.entry.source
-    if not isinstance(source, SocrataSource):
-        raise NotImplementedError(f"{source.type} sources aren't supported yet")
+    entry = run.entry
+    if not isinstance(entry, MirrorEntry) or not isinstance(entry.source, SocrataSource):
+        raise NotImplementedError(f"{run.slug}: only Socrata mirrors fetch upstream metadata")
+    source = entry.source
 
     started = time.monotonic()
     raw: dict[str, Any] | None = None
@@ -175,7 +178,7 @@ def fetch_upstream(
     source_status = next_status(store.source_status(run.slug), status, now)
     store.save_source_status(run.slug, source_status)
 
-    theirs = normalizer(run.config, run.entry)(socrata.map_view(raw, source)) if raw else None
+    theirs = normalizer(run.config, entry)(socrata.map_view(raw, source)) if raw else None
     return Upstream(status, error, theirs, source_status.due_for_stale_mark(now))
 
 
@@ -187,7 +190,8 @@ def read_portal(run: Run, *, portal: PortalJS, store: StateStore) -> PortalState
     by_id = portal.get(wanted) if wanted else None
     by_name = None if wanted else portal.get(create_name)
 
-    source = run.entry.source
+    entry = run.entry
+    source = entry.source if isinstance(entry, MirrorEntry) else None
     identity = resolve_identity(
         binding_id=binding,
         configured_id=configured,
@@ -210,7 +214,7 @@ def plan_sync(
     seed: ReviewedSeed | None = None,
 ) -> Plan:
     """`seed` applies only before a dataset's first snapshot. A dataset that has already
-    been seeded ignores it and syncs normally, so the seed can safely be run again after a
+    been seeded ignores it and syncs normally. The seed can safely be run again after a
     partial failure."""
     if upstream.theirs is None:
         raise StepError("upstream wasn't fetched; upstream_reachable should have blocked this")
@@ -288,6 +292,9 @@ def sync(
     )
     if isinstance(identity, Create) and payload is not None:
         payload["name"] = identity.name
+        payload["owner_org"] = run.config.create_org(run.entry)
+        if run.entry.portal.private:
+            payload["private"] = True
 
     if run.dry_run:
         record_id = identity.record_id if isinstance(identity, Bound) else None
@@ -316,8 +323,10 @@ def sync(
 # --- Helpers -----------------------------------------------------------------------------
 
 
-def resource_key_for(entry: MirrorEntry) -> Callable[[str], str]:
-    """How this source's resources are matched across runs."""
+def resource_key_for(entry: WrittenEntry) -> Callable[[str], str]:
+    """How this entry's resources are matched across runs."""
+    if isinstance(entry, DerivedEntry):
+        return upload_key  # its resources are files it uploads to the portal
     return socrata.resource_key if isinstance(entry.source, SocrataSource) else full_url_key
 
 

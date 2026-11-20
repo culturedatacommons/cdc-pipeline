@@ -1,7 +1,10 @@
 """Command line for the GitHub workflows and for operating the pipeline by hand.
 
-    harvester datasets [--only SLUG]   mirrored slugs as JSON, for the workflow's matrix
-    harvester check-config             validate datasets.yml
+    harvester datasets [--kind sources|derived] [--only SLUG]
+                                       slugs for the workflow's matrices, as JSON:
+                                       mirrors and inputs (default), or derived
+    harvester check-config             validate datasets.yml, and warn about
+                                       unlicensed derived entries
     harvester preview                  read-only plan of the next run, as Markdown
     harvester issues dataset --slug SLUG --outcome OUTCOME --run-url URL
     harvester issues sync              issues for conflicts and removed sources
@@ -11,8 +14,8 @@
     harvester find-source URL                 portal records with this Source URL
     harvester retire-duplicates [--apply]     check, then soft-delete, the May duplicates
 
-Credentials come from the environment, and each command uses the least it needs:
-`preview`, `issues sync`, and `seed report` read with DATABASE_URL_READONLY; `maintain`
+Credentials come from the environment, and each command uses the least it needs.
+`preview`, `issues sync`, and `seed report` read with DATABASE_URL_READONLY. `maintain`
 and `reset-snapshot` use DATABASE_URL. Only `retire-duplicates --apply` writes to the
 portal, and only by soft-deleting the duplicates listed in migration/duplicates.yml.
 """
@@ -31,7 +34,12 @@ import httpx
 import psycopg
 
 from harvester import issues, maintenance, preview, retire, seed
-from harvester.config import MirrorEntry, SocrataSource, load_default_config
+from harvester.config import (
+    DerivedEntry,
+    MirrorEntry,
+    SocrataSource,
+    load_default_config,
+)
 from harvester.identity import source_url_of
 from harvester.steps import Run, fetch_upstream, normalizer, read_portal, resource_key_for
 from harvester.store.harvest import HarvestStore
@@ -42,7 +50,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="harvester")
     commands = parser.add_subparsers(dest="command", required=True)
 
-    datasets = commands.add_parser("datasets", help="mirrored slugs as JSON")
+    datasets = commands.add_parser("datasets", help="slugs for the harvest matrix, as JSON")
+    datasets.add_argument(
+        "--kind",
+        choices=["sources", "derived"],
+        default="sources",
+        help="sources: mirrors and inputs, one job each; derived: built after them",
+    )
     datasets.add_argument("--only", default="", help="a single slug; blank means all")
     commands.add_parser("check-config", help="validate datasets.yml")
     commands.add_parser("preview", help="read-only plan of the next run, as Markdown")
@@ -79,10 +93,17 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     if args.command == "datasets":
-        return _datasets(args.only)
+        return _datasets(args.kind, args.only)
     if args.command == "check-config":
         config = load_default_config()
         print(f"datasets.yml is valid: {len(config.datasets)} entries")
+        for entry in config.datasets:
+            if isinstance(entry, DerivedEntry) and entry.unlicensed:
+                print(
+                    f"warning: {entry.slug} has no metadata.license_id;"
+                    " it can be built but not published",
+                    file=sys.stderr,
+                )
         return 0
     if args.command == "preview":
         return _preview()
@@ -101,13 +122,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     return _maintain()
 
 
-def _datasets(only: str) -> int:
-    slugs = [e.slug for e in load_default_config().datasets if isinstance(e, MirrorEntry)]
+def _datasets(kind: str, only: str) -> int:
+    """With `--only`, a slug of the other kind gives `[]`, and that list's job is skipped.
+    A slug that isn't in datasets.yml at all is an error."""
+    config = load_default_config()
+    derived = kind == "derived"
+    slugs = [e.slug for e in config.datasets if isinstance(e, DerivedEntry) == derived]
     if only:
-        if only not in slugs:
-            print(f"{only!r} is not a mirrored dataset in datasets.yml", file=sys.stderr)
+        if only not in {e.slug for e in config.datasets}:
+            print(f"{only!r} is not a dataset in datasets.yml", file=sys.stderr)
             return 2
-        slugs = [only]
+        slugs = [only] if only in slugs else []
     print(json.dumps(slugs))
     return 0
 
@@ -187,7 +212,7 @@ def _seed_report(output: str | None, *, force: bool) -> int:
         psycopg.connect(_env("DATABASE_URL_READONLY"), connect_timeout=15) as conn,
     ):
         store = preview.ReadOnlyStore(HarvestStore(conn))
-        # The key, if set, lets private records be read; the report never writes.
+        # The key, if set, lets private records be read. The report never writes.
         portal = PortalJS.from_config(
             http, config.target, api_key=_optional("PORTALJS_CLOUD_API_KEY"), dry_run=True
         )

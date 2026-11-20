@@ -4,8 +4,8 @@
                       ├──► merge_plan ──► portal_sync
     portal_record ────┘
 
-Each dataset gets its own copy, grouped under its slug, so the lineage graph shows each
-dataset separately and each can be run and re-run on its own. Each asset is a thin
+Each dataset gets its own copy, grouped under its slug. The lineage graph shows each
+dataset separately, and each can be run and re-run on its own. Each asset is a thin
 wrapper around a function in `harvester.steps`.
 
 Blocking checks stop the chain before anything is planned or written:

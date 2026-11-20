@@ -8,3 +8,5 @@ __pycache__/
 # Dagster writes local artifacts next to its settings; only the settings are tracked.
 dagster_home/*
 !dagster_home/dagster.yaml
+# roborev snapshots
+/.roborev/

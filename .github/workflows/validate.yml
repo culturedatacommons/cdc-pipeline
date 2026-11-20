@@ -1,6 +1,6 @@
 name: Validate
 
-# Runs the pull request's own code, so it gets only read-only credentials: the database
+# Runs the pull request's own code. It gets only read-only credentials: the database
 # role that can't write, and no portal API key. It can show what would change but can't
 # change anything.
 on:
@@ -19,7 +19,7 @@ jobs:
       - run: uv sync --locked
       - run: uv run harvester check-config
 
-      # Pull requests from forks get no secrets at all, so they stop at the config check.
+      # Pull requests from forks get no secrets at all. They stop at the config check.
       - name: Preview the next harvest
         if: github.event.pull_request.head.repo.full_name == github.repository
         run: uv run harvester preview > preview.md
@@ -28,7 +28,7 @@ jobs:
           SOURCE_API_KEY: ${{ secrets.SOURCE_API_KEY }}
       - name: Comment the preview
         if: github.event.pull_request.head.repo.full_name == github.repository
-        # Edit this workflow's earlier comment if there is one, so a busy PR gets one comment.
+        # Edit this workflow's earlier comment if there is one. A busy PR keeps one comment.
         run: >
           gh pr comment "$PR" --body-file preview.md --edit-last
           || gh pr comment "$PR" --body-file preview.md

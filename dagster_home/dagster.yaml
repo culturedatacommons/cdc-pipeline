@@ -1,8 +1,8 @@
 # Dagster's instance settings. Point DAGSTER_HOME at this folder.
 #
 # Run history, event logs, and check results go to Supabase, in the `dagster` schema
-# (the harvester role's search_path), so they outlive each GitHub Actions runner and can
-# be browsed with `dagster dev` from any machine with DATABASE_URL.
+# (the harvester role's search_path). They outlive each GitHub Actions runner and can be
+# browsed with `dagster dev` from any machine with DATABASE_URL.
 storage:
   postgres:
     postgres_url:

@@ -2,7 +2,7 @@
 
 Runs the real sync steps with a store whose writes do nothing, read-only database
 credentials, and no portal API key. It reports what the next run would change without
-being able to change anything, so it's safe to run on code that hasn't been reviewed yet.
+being able to change anything. It's safe to run on code that hasn't been reviewed yet.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from harvester.targets.portaljs import PortalJS
 
 
 class ReadOnlyStore:
-    """Reads from the real store; every write is dropped."""
+    """Reads from the real store and drops every write."""
 
     def __init__(self, store: HarvestStore) -> None:
         self._store = store

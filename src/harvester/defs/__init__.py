@@ -11,8 +11,10 @@ from __future__ import annotations
 
 import dagster as dg
 
-from harvester.config import Config, MirrorEntry, load_default_config
+from harvester.config import Config, InputEntry, MirrorEntry, load_default_config
 
+from .derived import derived_definitions
+from .inputs import input_definitions
 from .mirror import mirror_definitions
 from .resources import Services, Settings
 
@@ -20,8 +22,9 @@ from .resources import Services, Settings
 def build_definitions(
     config: Config, *, settings: Settings | None = None, services: Services | None = None
 ) -> dg.Definitions:
-    """One asset chain per mirrored dataset. `settings` and `services` default to the real
-    ones, with credentials from the environment; tests pass fakes."""
+    """One asset chain per mirrored dataset, a table asset per input, and build and
+    publish assets per derived dataset. `settings` and `services` default to the real
+    ones, with credentials from the environment. Tests pass fakes."""
     assets: list[dg.AssetsDefinition] = []
     checks: list[dg.AssetChecksDefinition] = []
     for entry in config.datasets:
@@ -29,6 +32,10 @@ def build_definitions(
             entry_assets, entry_checks = mirror_definitions(config, entry)
             assets += entry_assets
             checks += entry_checks
+        elif isinstance(entry, InputEntry):
+            assets += input_definitions(entry)
+        else:
+            assets += derived_definitions(config, entry)
     return dg.Definitions(
         assets=assets,
         asset_checks=checks,

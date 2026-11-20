@@ -4,11 +4,11 @@
 tests/fixtures/golden holds that code's actual output to check against. It differs on
 purpose in three ways:
 
-- `language` is not set. The old code hardcoded "EN"; curators set it on the portal.
+- `language` is not set. The old code hardcoded "EN". Curators set it on the portal.
 - No harvest timestamp. It's added when a write happens, since the mapping runs on every
   check and the timestamp would make every run look like a change.
-- No `name` or `owner_org`. They only matter when creating a record and come from config;
-  an existing record's name belongs to curators.
+- No `name` or `owner_org`. They only matter when creating a record and come from config.
+  An existing record's name belongs to curators.
 """
 
 from __future__ import annotations

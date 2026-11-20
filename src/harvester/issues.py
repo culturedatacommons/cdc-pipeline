@@ -6,7 +6,7 @@ which issues should be open, compares that with what is open, and creates, updat
 closes to match. Running twice changes nothing, and an issue closes on its own once the
 problem is gone.
 
-Each issue carries a hidden key in its body (`<!-- harvest-key: ... -->`), so issues are
+Each issue carries a hidden key in its body (`<!-- harvest-key: ... -->`). Issues are
 matched by key, not title: a curator can retitle one without the pipeline opening a
 duplicate.
 """
@@ -86,9 +86,9 @@ def plan_sync(
 ) -> list[Action]:
     """Actions that make the open issues in `scope` match `desired`.
 
-    A scope ending in ":" covers every key with that prefix ("conflict:"); any other scope
-    is one exact key ("failure:parks-permit-areas"), so it can't also match
-    "failure:parks-permit-areas-map". Issues outside the scope are left alone, so a run for
+    A scope ending in ":" covers every key with that prefix ("conflict:"). Any other scope
+    is one exact key ("failure:parks-permit-areas"). It can't also match
+    "failure:parks-permit-areas-map". Issues outside the scope are left alone. A run for
     one dataset never closes another dataset's issue.
     """
     wanted = {issue.key: issue for issue in desired}

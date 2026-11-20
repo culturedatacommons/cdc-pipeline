@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "id": "recZZZZZZZZZZZZZ2",
+      "createdTime": "2026-01-02T00:00:00.000Z",
+      "fields": {
+        "Org Name": "Example Arts Center",
+        "Tags": "Cultural Arts Center",
+        "Venue Spaces": ["Gallery", "Theater"],
+        "Founded": 1979,
+        "Latitude": 40.7,
+        "Longitude": -73.8
+      }
+    },
+    {
+      "id": "recAAAAAAAAAAAAA1",
+      "createdTime": "2026-01-01T00:00:00.000Z",
+      "fields": {
+        "Org Name": "Sample Garden",
+        "Website": "https://example.org"
+      }
+    }
+  ],
+  "offset": "itrPAGE2/recAAAAAAAAAAAAA1"
+}

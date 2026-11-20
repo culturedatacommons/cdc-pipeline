@@ -1,7 +1,7 @@
 """Merge the resource list three ways.
 
 "On the portal but not upstream" is ambiguous on its own: upstream may have removed it, or
-a curator may have added it. Only base can tell them apart, so membership is decided from
+a curator may have added it. Only base can tell them apart. Membership is decided from
 all three sides, and fields of resources present on both sides are merged like any other
 field.
 """
@@ -18,10 +18,10 @@ from harvester.merge.three_way import FieldDecision, three_way
 
 class Action(StrEnum):
     ADD = "add"  # added upstream
-    REMOVE = "remove"  # removed upstream; points at data that no longer exists
+    REMOVE = "remove"  # removed upstream, and points at data that no longer exists
     KEEP = "keep"  # added by a curator
     LEAVE_REMOVED = "leave_removed"  # removed by a curator
-    MERGE = "merge"  # on both sides; fields merged
+    MERGE = "merge"  # on both sides, with fields merged
     GONE = "gone"  # removed on both sides
 
 
@@ -42,7 +42,7 @@ def merge_resources(
     result: dict[str, Resource] = {}
     decisions: list[ResourceDecision] = []
 
-    # Ours first, then upstream additions, so the portal's ordering is kept.
+    # Ours first, then upstream additions. That keeps the portal's ordering.
     keys = [*ours, *(k for k in theirs if k not in ours), *(k for k in base if k not in ours)]
     for key in dict.fromkeys(keys):
         in_base, in_ours, in_theirs = key in base, key in ours, key in theirs

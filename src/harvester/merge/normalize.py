@@ -2,7 +2,7 @@
 
 CKAN doesn't return exactly what it was sent: tags come back as objects, absent values as
 `""` or `null`, strings may gain or lose surrounding whitespace. Every comparison in the
-merge runs on `Record`s, never on raw packages, so these differences can't make an
+merge runs on `Record`s, never on raw packages. These differences can't make an
 untouched field look edited.
 
 `normalize(normalize(x))` must equal `normalize(x)`: snapshots store normalized records,
@@ -15,7 +15,8 @@ from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any, cast
 
-# Scalar fields normalize to a string or None; name-list fields to a sorted tuple of names.
+# Scalar fields normalize to a string or None. Name-list fields normalize to a sorted tuple
+# of names.
 Value = str | tuple[str, ...] | None
 
 NAME_LIST_FIELDS = frozenset({"tags", "groups"})
@@ -67,7 +68,7 @@ def scalar(raw: Any) -> str | None:
 
 
 def names(raw: Any) -> tuple[str, ...] | None:
-    """`[{"name": "a", ...}, "b"]` -> `("a", "b")`; empty -> None."""
+    """`[{"name": "a", ...}, "b"]` -> `("a", "b")`, and empty -> None."""
     if not raw:
         return None
     found: set[str] = set()
@@ -88,7 +89,7 @@ def full_url_key(url: str) -> str:
     """Default resource key: the whole URL.
 
     Sources can supply a looser key, e.g. one that ignores a query string that changes
-    when a file is renamed, so the resource keeps its curated description.
+    when a file is renamed. The resource then keeps its curated description.
     """
     return url
 
@@ -98,7 +99,7 @@ def keyed_resources(
 ) -> dict[str, Mapping[str, Any]]:
     """A package's raw resources by resource key, in order.
 
-    The target connector uses this to find each merged resource's CKAN `id`, so it must
+    The target connector uses this to find each merged resource's CKAN `id`. It must
     assign keys exactly as `normalize` does. Two resources with the same key are both kept,
     the second as `key#2`.
     """
@@ -144,7 +145,8 @@ def normalize(
 
 
 def to_package(record: Record) -> dict[str, Any]:
-    """A plain CKAN-shaped dict for a record. Doesn't carry CKAN ids; not for writing."""
+    """A plain CKAN-shaped dict for a record. It doesn't carry CKAN ids, and isn't for
+    writing."""
     package: dict[str, Any] = {}
     for field, v in record.fields.items():
         if isinstance(v, tuple):

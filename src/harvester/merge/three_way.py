@@ -38,7 +38,7 @@ class FieldDecision:
 
 
 def three_way[T](base: T, ours: T, theirs: T) -> tuple[T, Decision]:
-    """Inputs must already be normalized; equality is the only comparison."""
+    """Inputs must already be normalized. Equality is the only comparison."""
     if ours == base:
         return theirs, (Decision.UNCHANGED if theirs == base else Decision.TAKE_THEIRS)
     if theirs == base:

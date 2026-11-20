@@ -7,17 +7,24 @@ Two write modes, set by `target.write_mode` in datasets.yml:
   `package_update`. Same result, but a curator edit saved between the read and the write
   is overwritten. This is the fallback if PortalJS doesn't support `package_patch`.
 
-The mode is never switched automatically, so a change in how records are written is
-always a reviewed config change.
+The mode is never switched automatically. A change in how records are written is always
+a reviewed config change.
 
 Test mode exists because PortalJS has no sandbox: tests that write run against the live
 organization. In test mode the connector only creates private records named
 `{org}--zz-test-...`, and refuses to write to or delete any record without that prefix,
 checking the live record's name before every write.
+
+Uploads (checked live 2026-11-19): `resource_create` or `resource_upload` returns a
+presigned URL and an `object_key`. The file is PUT to the presigned URL, and then the
+resource's `url` must be set to the public copy, or it stays empty. Every upload gets a
+new key. A re-uploaded file has a new URL while the resource id stays the same. Old
+files stay downloadable. Files are public even when their record is private.
 """
 
 from __future__ import annotations
 
+import mimetypes
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any, Literal, cast
@@ -33,6 +40,20 @@ LAST_UPDATED_EXTRA = "Last Updated From Source"
 # The old harvester's timestamp, removed from records as they're next written.
 RETIRED_EXTRAS = frozenset({"Last Harvested At"})
 TEST_PREFIX = "zz-test-"
+# Where PortalJS Cloud serves uploaded files: this host plus the upload's `object_key`.
+# The upload response gives no public URL. This is the one fact taken from observation.
+UPLOAD_HOST = "https://blob.datopian.com/"
+
+
+def upload_key(url: str) -> str:
+    """Resource key for files uploaded to the portal: the CKAN resource id in the URL.
+
+    A re-upload keeps the resource id but gets a new URL, and a curator can rename the
+    resource. Neither the URL nor the name would match across runs. Any other URL is its
+    own key.
+    """
+    prefix = UPLOAD_HOST + "resources/"
+    return "upload:" + url[len(prefix) :].split("/", 1)[0] if url.startswith(prefix) else url
 
 
 class PortalError(Exception):
@@ -102,7 +123,7 @@ class PortalJS:
 
     def get(self, id_or_name: str, *, include_deleted: bool = False) -> dict[str, Any] | None:
         """The live record, or None if there's no such record. A soft-deleted record counts
-        as absent unless `include_deleted`; seeing one needs an API key with access."""
+        as absent unless `include_deleted`. Seeing one needs an API key with access."""
         try:
             body = get_json(
                 self._client,
@@ -132,7 +153,7 @@ class PortalJS:
                     "rows": "100",
                     "start": str(len(records)),
                     "include_private": "true",
-                    # A fixed order, so a record updated while paging can't shift the
+                    # A fixed order. A record updated while paging can't shift the
                     # offsets and be skipped.
                     "sort": "id asc",
                 },
@@ -146,12 +167,12 @@ class PortalJS:
     # --- Writes --------------------------------------------------------------------------
 
     def create(self, package: Mapping[str, Any]) -> Write:
-        """Create a record in the org.
+        """Create a record, in `package["owner_org"]` if given, otherwise in the target org.
 
-        A soft-deleted record still holds its name in CKAN, so creating a record with that
+        A soft-deleted record still holds its name in CKAN. Creating a record with that
         name fails with a `PortalError` ("URL already in use") rather than reusing it.
         """
-        payload = {**package, "owner_org": self.org}
+        payload = {"owner_org": self.org, **package}
         if self.test_mode:
             if not str(payload.get("name", "")).startswith(self.test_name_prefix):
                 raise ProtectedRecordError(
@@ -178,10 +199,58 @@ class PortalJS:
         self._guard(record_id)
         return self._post("package_delete", {"id": record_id})
 
+    def upload(
+        self,
+        record_id: str,
+        content: bytes,
+        *,
+        filename: str,
+        name: str,
+        format: str,
+        resource_id: str | None = None,
+    ) -> Write:
+        """Upload a file as a resource of `record_id` and point the resource at it.
+
+        Without `resource_id` a new resource is created. With it, that resource's file is
+        replaced in place (same id, new URL). Returns the final `resource_patch`, whose
+        result is the resource with its new `url`.
+        """
+        live = self._guard(record_id)
+        on_record = {r.get("id") for r in (live or {}).get("resources") or ()}
+        if live is not None and resource_id is not None and resource_id not in on_record:
+            raise ProtectedRecordError(f"resource {resource_id} isn't on {live['name']}")
+        if self.dry_run:
+            payload = {"id": resource_id, "package_id": record_id, "filename": filename}
+            return Write("resource_upload", payload, None)
+
+        if resource_id is None:
+            start = self._post(
+                "resource_create",
+                {"package_id": record_id, "name": name, "format": format, "filename": filename},
+            )
+        else:
+            start = self._post("resource_upload", {"id": resource_id, "filename": filename})
+        result = start.result or {}
+        resource_id = cast(str, result.get("id") or resource_id)
+        content_type = mimetypes.guess_type(filename)[0] or "application/octet-stream"
+        # No API key here: the presigned URL carries its own signature, and the key
+        # shouldn't be sent to the storage host.
+        response = self._client.put(
+            cast(str, result["presigned_url"]),
+            content=content,
+            headers={"Content-Type": content_type},
+        )
+        if response.is_error:
+            raise PortalError("upload PUT", response.status_code, response.text[:500])
+        return self._post(
+            "resource_patch",
+            {"id": resource_id, "url": UPLOAD_HOST + cast(str, result["object_key"])},
+        )
+
     def _guard(self, record_id: str) -> dict[str, Any] | None:
         """In test mode, refuse any record without the test prefix.
 
-        Returns the live record it read, so callers needn't read it again; outside test
+        Returns the live record it read, and callers needn't read it again. Outside test
         mode it reads nothing and returns None.
         """
         if not self.test_mode:

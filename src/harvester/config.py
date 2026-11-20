@@ -1,7 +1,7 @@
 """Load and validate `datasets.yml`.
 
-Everything the pipeline does is driven by this file, so validation is strict: a bad entry
-fails here, before any network call, and unknown keys are rejected so a typo can't be
+Everything the pipeline does is driven by this file, and validation is strict. A bad entry
+fails here, before any network call. Unknown keys are rejected, and a typo can't be
 silently ignored. Rules that span entries (unique slugs, inputs that exist, no cycles)
 live on `Config`, because no single entry can check them.
 """
@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 SLUG_PATTERN = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
 SOCRATA_ID_PATTERN = r"^[a-z0-9]{4}-[a-z0-9]{4}$"
+AIRTABLE_BASE_PATTERN = r"^app[A-Za-z0-9]{14}$"
 UUID_PATTERN = r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
 # CKAN dataset names: lowercase alphanumerics, '-' and '_', 2-100 characters.
 CKAN_NAME_PATTERN = r"^[a-z0-9_-]{2,100}$"
@@ -36,7 +37,7 @@ class Target(_Strict):
     url: str
     org: str
     # `update` is the fallback if PortalJS lacks package_patch. It is switched by hand in
-    # a PR, never automatically, so a change in how records are written is reviewed.
+    # a PR, never automatically. A change in how records are written is always reviewed.
     write_mode: Literal["patch", "update"] = "patch"
 
 
@@ -91,8 +92,31 @@ class FileSource(_Strict):
     url: str
 
 
+class AirtableSource(_Strict):
+    """An Airtable table, read with a token. Input only: Airtable has no catalog metadata.
+
+    `fields` is required and is sent to Airtable as an allowlist. Fields that aren't
+    listed (contact names, internal notes) are never fetched or stored.
+    """
+
+    type: Literal["airtable"]
+    base: Annotated[str, Field(pattern=AIRTABLE_BASE_PATTERN)]
+    table: str
+    view: str | None = None
+    filter: str | None = None
+    fields: Annotated[tuple[str, ...], Field(min_length=1)]
+
+    @model_validator(mode="after")
+    def _unique_fields(self) -> AirtableSource:
+        if len(set(self.fields)) != len(self.fields):
+            raise ValueError("`fields` lists a field more than once")
+        return self
+
+
 MirrorSource = Annotated[SocrataSource | FileSource, Field(discriminator="type")]
-InputSource = Annotated[SocrataSource | PortalSource | FileSource, Field(discriminator="type")]
+InputSource = Annotated[
+    SocrataSource | PortalSource | FileSource | AirtableSource, Field(discriminator="type")
+]
 
 
 # --- Entries -------------------------------------------------------------------------
@@ -110,12 +134,16 @@ class Metadata(_Strict):
 class PortalRef(_Strict):
     """Which CKAN record an entry writes to.
 
-    `id` binds to an existing record and survives renames. `name` is used only when the
-    pipeline creates a new record.
+    `id` binds to an existing record and survives renames. `name`, `org`, and `private`
+    are used only when the pipeline creates a new record. After that, they belong to
+    curators. `org` is the portal organization that publishes the record, and defaults to
+    `target.org`.
     """
 
     id: Uuid | None = None
     name: CkanName | None = None
+    org: CkanName | None = None
+    private: bool = False
 
 
 class MirrorEntry(_Strict):
@@ -140,6 +168,9 @@ class InputEntry(_Strict):
     kind: Literal["input"]
     slug: Slug
     source: InputSource
+    # A public page for this input, shown in a derived dataset's `Derived From` extra
+    # instead of the source's own URL, which may not open for the public (Airtable).
+    link: Annotated[str, Field(pattern=r"^https?://")] | None = None
 
 
 class RowCountSpec(_Strict):
@@ -171,7 +202,7 @@ class SqlCheck(_Strict):
     sql: str
 
 
-# Each check type has exactly one key, and extra keys are forbidden, so a mapping matches
+# Each check type has exactly one key, and extra keys are forbidden. A mapping matches
 # exactly one of these models.
 Check = RowCountCheck | NotNullCheck | UniqueCheck | RowCountChangeCheck | SqlCheck
 
@@ -179,7 +210,7 @@ Check = RowCountCheck | NotNullCheck | UniqueCheck | RowCountChangeCheck | SqlCh
 class DerivedEntry(_Strict):
     kind: Literal["derived"]
     slug: Slug
-    inputs: Annotated[tuple[Slug, ...], Field(min_length=2)]
+    inputs: Annotated[tuple[Slug, ...], Field(min_length=1)]
     transform: str
     outputs: Annotated[tuple[Literal["csv", "geojson", "parquet"], ...], Field(min_length=1)]
     columns: Annotated[dict[str, str], Field(min_length=1)]
@@ -189,12 +220,23 @@ class DerivedEntry(_Strict):
     merge: MergeOverride = MergeOverride()
     collections: tuple[CkanName, ...] = ()
 
-    @model_validator(mode="after")
-    def _license_required(self) -> DerivedEntry:
-        # CAPI chooses a license for every derived dataset; there is no safe default.
+    def license_to_publish(self) -> str:
+        """The license to publish under, required before the record is created or written.
+
+        CAPI chooses a license for every derived dataset, and there is no safe default.
+        An entry may wait for that choice in datasets.yml. It can be built and previewed,
+        but nothing is published until `metadata.license_id` is set.
+        """
         if not self.metadata.license_id:
-            raise ValueError("a derived dataset needs `metadata.license_id`")
-        return self
+            raise ValueError(
+                f"{self.slug} has no `metadata.license_id`, so it can't be published;"
+                " CAPI chooses it"
+            )
+        return self.metadata.license_id
+
+    @property
+    def unlicensed(self) -> bool:
+        return not self.metadata.license_id
 
 
 Entry = Annotated[MirrorEntry | InputEntry | DerivedEntry, Field(discriminator="kind")]
@@ -263,6 +305,10 @@ class Config(_Strict):
 
     def pinned_fields(self, entry: WrittenEntry) -> frozenset[str]:
         return frozenset(self.defaults.merge.pin) | frozenset(entry.merge.pin)
+
+    def create_org(self, entry: WrittenEntry) -> str:
+        """The organization the pipeline creates this entry's record in."""
+        return entry.portal.org or self.target.org
 
     def create_name(self, entry: WrittenEntry) -> str:
         """The CKAN name used if the pipeline has to create this entry's record."""

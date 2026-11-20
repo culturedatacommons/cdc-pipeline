@@ -7,8 +7,8 @@ deleting it would lose the only link to that file. So a duplicate with a resourc
 canonical record doesn't have is refused until the resource has been copied over.
 
 A resource counts as present if the canonical record has one with the same resource key
-(upstream files, whose URLs are stable) or the same name (uploaded files: re-uploading a
-file to another record gives it a new URL, so only its name carries over).
+(upstream files, whose URLs are stable) or the same name (uploaded files). Re-uploading a
+file to another record gives it a new URL. Only its name carries over.
 """
 
 from __future__ import annotations

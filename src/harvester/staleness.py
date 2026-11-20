@@ -7,7 +7,7 @@ dataset exists: they neither start the 14 days nor reset them. A successful resp
 clears everything, including an existing stale mark.
 
 The pipeline never deletes a stale record. Marking it adds a note on the portal and opens
-an issue; curators decide what happens next.
+an issue. Curators decide what happens next.
 """
 
 from __future__ import annotations

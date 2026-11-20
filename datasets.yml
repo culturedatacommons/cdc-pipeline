@@ -103,3 +103,107 @@ datasets:
       id: tg4x-b46p
     portal:
       name: cultureapolicy--mome-film-permits
+
+  # Read only, for the Queens Arts organizations derived dataset below. Only approved
+  # records and only the fields listed here are ever fetched. The rest of the table
+  # (contact names, internal notes, photos) never leaves Airtable. Needs AIRTABLE_TOKEN.
+  - slug: queens-arts-organizations-airtable
+    kind: input
+    # Shown in "Derived From". It's the public map, because the Airtable base needs an
+    # account.
+    link: https://flushingtownhall.github.io/Queens-Arts-Map/
+    source:
+      type: airtable
+      base: appirTxnn4ahpwSuk         # Flushing Town Hall's Queens Arts Map base
+      table: tblgqyoE5TZUzQDKw        # Organizations
+      view: main
+      filter: "{Approved}=TRUE()"
+      fields:
+        - Org Name
+        - Tags
+        - Description
+        - Tagline
+        - Venue Spaces
+        - Describe Venue Space
+        - Founded
+        - Physical Address
+        - Street
+        - Unit
+        - City
+        - State
+        - Zip Code
+        - Neighborhood
+        - Does your venue accept booking requests?
+        - Booking Request Form
+        - Email
+        - Phone
+        - Extension
+        - Online Presence
+        - Website
+        - Instagram
+        - Facebook
+        - LinkedIn
+        - Other
+        - Additional Information
+        - Latitude
+        - Longitude
+
+  # Queens arts and cultural organizations, published from the Airtable input above. No
+  # license yet: CAPI chooses it with Flushing Town Hall. Until then the dataset
+  # can be built and previewed, but publishing refuses. Created private when published.
+  - slug: queens-arts-organizations
+    kind: derived
+    inputs: [queens-arts-organizations-airtable]
+    transform: transforms/queens_arts_organizations.sql
+    outputs: [csv, geojson]
+    columns:
+      org_name: Organization name.
+      category: >
+        Organization category: Art Center-Studio, Community Center, Community Garden, Cultural Arts Center,
+        Dance Company, Gallery, Historical Society-Preservation Group, Multidisciplinary Arts Center, Museum/Cultural Institution,
+        Music Group/Vocal Ensembles, Theatre, Video-Film Company
+      tagline: A one-line organization summary.
+      description: A longer organization description.
+      venue_spaces: >
+        Kinds of space available at the venue. Multiple kinds are semicolon-separated.
+      venue_space_description: The organization's description of its venue spaces.
+      founded: Year the organization was founded.
+      has_physical_address: >
+        Whether the organization has a physical venue (true/false).
+      street: Street address.
+      unit: Suite, floor, or unit.
+      city: City or neighborhood name used in the mailing address.
+      state: State.
+      zip_code: ZIP code.
+      neighborhood: Queens neighborhood.
+      accepts_booking_requests: Whether the venue accepts booking requests.
+      booking_request_form: Link to the venue's booking request form.
+      email: Public contact email for the organization.
+      phone: Public contact phone number.
+      phone_extension: Phone extension.
+      online_presence: >
+        Organization's online profiles. Profiles are separated by semicolons.
+      website: Website.
+      instagram: Instagram profile.
+      facebook: Facebook page.
+      linkedin: LinkedIn page.
+      other_link: Another link the organization listed.
+      additional_information: Anything else the organization added.
+      latitude: Latitude (WGS 84), if available.
+      longitude: Longitude (WGS 84), if available.
+      geom: >
+        GeoJSON only. Point location built from latitude and longitude. null where missing.
+    checks:
+      - row_count: { min: 1 }
+      - not_null: [org_name]
+      - unique: [org_name, street]     # one organization may have several venues
+      - row_count_change: { max_pct: 50 }
+    metadata:
+      title: Queens Arts and Cultural Organizations
+    portal:
+      name: cultureapolicy--queens-arts-organizations
+      # Published by Flushing Town Hall, not CAPI. This organization doesn't exist yet: a
+      # CAPI admin creates it in PortalJS under the same name, with the pipeline's user
+      # as an editor, before the first publish.
+      org: cultureapolicy--flushing-town-hall
+      private: true

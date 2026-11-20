@@ -7,6 +7,7 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
+from harvester import cli
 from harvester.config import (
     Config,
     DerivedEntry,
@@ -59,7 +60,7 @@ def config(*entries: dict[str, Any], **overrides: Any) -> Config:
 
 
 # The records that predate the pipeline. Curators renamed six of them, and their old
-# names belong to retired duplicates, so they must stay bound by id, never found by name.
+# names belong to retired duplicates. They must stay bound by id, never found by name.
 LEGACY = (
     "dcla-programs-funding",
     "citywide-marketing-directory",
@@ -132,15 +133,68 @@ def test_file_mirror_requires_metadata() -> None:
         config(entry)
 
 
-def test_derived_requires_license() -> None:
-    entry = derived("d", ["a", "b"], metadata={"title": "d"})
-    with pytest.raises(ValidationError, match="license_id"):
-        config(socrata("a", "aaaa-aaaa"), socrata("b", "bbbb-bbbb"), entry)
+def test_derived_without_license_loads_but_cannot_be_published() -> None:
+    entry = derived("d", ["a"], metadata={"title": "d"})
+    unlicensed = config(socrata("a", "aaaa-aaaa"), entry).entry("d")
+    assert isinstance(unlicensed, DerivedEntry)
+    assert unlicensed.unlicensed
+    with pytest.raises(ValueError, match="can't be published"):
+        unlicensed.license_to_publish()
+
+    licensed = config(socrata("a", "aaaa-aaaa"), derived("d", ["a"])).entry("d")
+    assert isinstance(licensed, DerivedEntry)
+    assert licensed.license_to_publish() == "cc-by"
 
 
-def test_derived_needs_two_inputs() -> None:
-    with pytest.raises(ValidationError, match="at least 2"):
-        config(socrata("a", "aaaa-aaaa"), derived("d", ["a"]))
+def test_check_config_warns_about_unlicensed_derived_entries(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    assert cli.main(["check-config"]) == 0
+    assert "queens-arts-organizations has no metadata.license_id" in capsys.readouterr().err
+
+
+def test_derived_needs_an_input() -> None:
+    with pytest.raises(ValidationError, match="at least 1"):
+        config(derived("d", []))
+
+
+def airtable(slug: str, **source: Any) -> dict[str, Any]:
+    return {
+        "kind": "input",
+        "slug": slug,
+        "source": {
+            "type": "airtable",
+            "base": "appAAAAAAAAAAAAAA",
+            "table": "tblBBBBBBBBBBBBBB",
+            "fields": ["Name"],
+            **source,
+        },
+    }
+
+
+def test_derived_from_one_airtable_input_is_accepted() -> None:
+    cfg = config(airtable("a", view="main", filter="{Approved}=TRUE()"), derived("d", ["a"]))
+    assert isinstance(cfg.entry("d"), DerivedEntry)
+
+
+@pytest.mark.parametrize(
+    ("source", "message"),
+    [
+        ({"fields": []}, "at least 1"),
+        ({"fields": ["Name", "Name"]}, "more than once"),
+        ({"base": "notabase"}, "pattern"),
+    ],
+)
+def test_airtable_source_is_validated(source: dict[str, Any], message: str) -> None:
+    with pytest.raises(ValidationError, match=message):
+        config(airtable("a", **source))
+
+
+def test_airtable_cannot_be_a_mirror() -> None:
+    entry = airtable("a")
+    del entry["kind"]  # defaults to mirror
+    with pytest.raises(ValidationError):
+        config(entry)
 
 
 def test_derived_unknown_input_is_rejected() -> None:
@@ -225,3 +279,29 @@ def test_collections_require_groups_to_be_governed() -> None:
     data["datasets"] = [socrata("a", "aaaa-aaaa")]
     with pytest.raises(ValidationError, match=r"`groups` must be in defaults\.merge\.fields"):
         Config.model_validate(data)
+
+
+def test_input_link_must_be_a_web_address() -> None:
+    with pytest.raises(ValidationError, match="pattern"):
+        config({**airtable("a"), "link": "flushingtownhall.github.io"})
+
+
+@pytest.mark.parametrize(
+    ("args", "expected"),
+    [
+        (["datasets"], "mome-film-permits"),  # mirrors and inputs, by default
+        (["datasets"], "queens-arts-organizations-airtable"),
+        (["datasets", "--kind", "derived"], '["queens-arts-organizations"]'),
+        (["datasets", "--kind", "derived", "--only", "mome-film-permits"], "[]"),
+        (["datasets", "--only", "queens-arts-organizations"], "[]"),
+    ],
+)
+def test_datasets_lists_each_kind_for_its_job(
+    args: list[str], expected: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert cli.main(args) == 0
+    assert expected in capsys.readouterr().out
+
+
+def test_datasets_rejects_an_unknown_slug(capsys: pytest.CaptureFixture[str]) -> None:
+    assert cli.main(["datasets", "--only", "no-such-dataset"]) == 2
