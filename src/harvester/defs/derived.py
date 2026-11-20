@@ -56,7 +56,7 @@ def derived_definitions(entry: DerivedEntry) -> list[dg.AssetsDefinition]:
         # Raised only now, after the store committed the failed build's record.
         if result.failures:
             details = "; ".join(f"{c.name}: {c.detail}" for c in result.failures)
-            raise dg.Failure(f"{entry.slug}: checks failed, nothing published. {details}")
+            raise dg.Failure(f"{entry.slug}: build failed, nothing published. {details}")
         return result
 
     return [build_asset]

@@ -93,8 +93,9 @@ def build(
     """Build `entry` from its inputs' current tables, or reuse the build that already
     passed with the same fingerprint.
 
-    Every attempt is recorded. A failed build comes back with status "failed" rather
-    than raising, so the caller can commit the record before failing the run.
+    Every attempt is recorded, including one where the transform or a SQL check errors.
+    A failed build comes back with status "failed" rather than raising, so the caller can
+    commit the record before failing the run.
     """
     inputs: dict[str, TableVersion] = {}
     for slug in entry.inputs:
@@ -103,15 +104,37 @@ def build(
             raise ValueError(f"{entry.slug}: input {slug} has no table yet; load it first")
         inputs[slug] = version
     fp = fingerprint(entry, inputs, repo=repo)
+    previous = store.published_row_count(entry.slug)
     if (earlier := store.passed_build(entry.slug, fp)) is not None:
-        return replace(earlier, skipped=True)
+        # The fingerprint fixes every check but row_count_change, which compares with
+        # whatever is published now, and that can change after this build passed.
+        fresh = [
+            _row_count_change(check, earlier.row_count or 0, previous)
+            for check in entry.checks
+            if isinstance(check, RowCountChangeCheck)
+        ]
+        if all(check.passed for check in fresh):
+            replaced = iter(fresh)
+            checks = tuple(
+                next(replaced) if c.name == "row_count_change" else c for c in earlier.checks
+            )
+            return replace(earlier, checks=checks, skipped=True)
+        # Otherwise build again, so the failure is checked and recorded like any other.
 
-    run_transform(con, entry, inputs, repo=repo)
-    checks = tuple(
-        run_checks(con, entry, repo=repo, previous_row_count=store.published_row_count(entry.slug))
-    )
-    row_count = _scalar(con, "select count(*) from output")
     paths = {slug: version.path for slug, version in inputs.items()}
+    try:
+        run_transform(con, entry, inputs, repo=repo)
+        checks = tuple(run_checks(con, entry, repo=repo, previous_row_count=previous))
+        row_count = _scalar(con, "select count(*) from output")
+    except (duckdb.Error, ValueError, OSError) as error:
+        # Bad SQL, a value the transform can't cast, a missing `output`: a failed build,
+        # recorded like failed checks. Bugs in this code still raise.
+        detail = f"{type(error).__name__}: {error}"
+        failed = Build(
+            entry.slug, fp, "failed", paths, (CheckResult("build", False, detail),), None, None
+        )
+        store.add_build(failed, run_id)
+        return failed
     if not all(check.passed for check in checks):
         failed = Build(entry.slug, fp, "failed", paths, checks, row_count, None)
         store.add_build(failed, run_id)
@@ -246,16 +269,20 @@ def _check(
         )
         return CheckResult("unique", not repeats, f"{repeats} repeated values" if repeats else "ok")
     if isinstance(check, RowCountChangeCheck):
-        if not previous:
-            return CheckResult("row_count_change", True, "no published build to compare with")
-        change = abs(rows - previous) / previous * 100
-        passed = change <= check.row_count_change.max_pct
-        detail = f"{previous} → {rows} rows ({change:.1f}%, max {check.row_count_change.max_pct}%)"
-        return CheckResult("row_count_change", passed, detail)
+        return _row_count_change(check, rows, previous)
     # The only check type left is SqlCheck: a query that returns rows has found a problem.
     found = con.execute((repo / check.sql).read_text()).fetchmany(5)
     detail = f"returned rows, e.g. {found}" if found else "ok"
     return CheckResult(f"sql: {check.sql}", not found, detail)
+
+
+def _row_count_change(check: RowCountChangeCheck, rows: int, previous: int | None) -> CheckResult:
+    if not previous:
+        return CheckResult("row_count_change", True, "no published build to compare with")
+    change = abs(rows - previous) / previous * 100
+    passed = change <= check.row_count_change.max_pct
+    detail = f"{previous} → {rows} rows ({change:.1f}%, max {check.row_count_change.max_pct}%)"
+    return CheckResult("row_count_change", passed, detail)
 
 
 # --- Helpers ------------------------------------------------------------------------------

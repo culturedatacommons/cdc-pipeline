@@ -274,3 +274,49 @@ def test_build_works_when_no_row_has_coordinates(tmp_path: Path) -> None:
     assert con.execute(
         "select typeof(latitude), typeof(founded), geom is null from output"
     ).fetchone() == ("DOUBLE", "INTEGER", True)
+
+
+def test_reused_build_is_rechecked_against_what_is_published_now(tmp_path: Path) -> None:
+    store = FakeStore()
+    load_input(store, tmp_path)
+    first = run_build(store, tmp_path)  # 2 rows, nothing published: passes
+
+    # A close row count published since: still reused, with the comparison updated.
+    store.builds.append(Build("queens-arts-organizations", "other", "published", {}, (), 2, "x"))
+    reused = run_build(store, tmp_path)
+    assert reused.skipped
+    assert {c.name: c.detail for c in reused.checks}["row_count_change"] == (
+        "2 → 2 rows (0.0%, max 50.0%)"
+    )
+
+    # A very different row count published since: not reused, and the failure recorded.
+    store.builds.append(Build("queens-arts-organizations", "other", "published", {}, (), 100, "x"))
+    rebuilt = run_build(store, tmp_path)
+    assert not rebuilt.skipped
+    assert rebuilt.status == "failed"
+    assert [c.name for c in rebuilt.failures] == ["row_count_change"]
+    assert store.builds[-1] == rebuilt
+    assert first.fingerprint == rebuilt.fingerprint
+
+
+def test_transform_error_is_recorded_as_a_failed_build(tmp_path: Path) -> None:
+    store = FakeStore()
+    # Text where the transform expects a year: `founded::integer` can't cast it.
+    load_input(store, tmp_path, [airtable_row("recA", **{"Org Name": "X", "Founded": "unknown"})])
+    failed = run_build(store, tmp_path)
+    assert (failed.status, failed.output_path, failed.row_count) == ("failed", None, None)
+    [error] = failed.failures
+    assert error.name == "build"
+    assert error.detail.startswith("ConversionException:")
+    assert store.builds == [failed]
+
+
+def test_sql_check_error_is_recorded_as_a_failed_build(tmp_path: Path) -> None:
+    store = FakeStore()
+    load_input(store, tmp_path)
+    broken = tmp_path / "broken.sql"
+    broken.write_text("select no_such_column from output")
+    failed = run_build(store, tmp_path, derived(checks=[{"sql": str(broken)}]))
+    assert failed.status == "failed"
+    assert failed.failures[0].detail.startswith("BinderException:")
+    assert store.builds == [failed]
