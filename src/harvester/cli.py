@@ -31,7 +31,12 @@ import httpx
 import psycopg
 
 from harvester import issues, maintenance, preview, retire, seed
-from harvester.config import DerivedEntry, MirrorEntry, SocrataSource, load_default_config
+from harvester.config import (
+    DerivedEntry,
+    MirrorEntry,
+    SocrataSource,
+    load_default_config,
+)
 from harvester.identity import source_url_of
 from harvester.steps import Run, fetch_upstream, normalizer, read_portal, resource_key_for
 from harvester.store.harvest import HarvestStore
@@ -42,7 +47,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="harvester")
     commands = parser.add_subparsers(dest="command", required=True)
 
-    datasets = commands.add_parser("datasets", help="mirrored slugs as JSON")
+    datasets = commands.add_parser("datasets", help="slugs for the harvest matrix, as JSON")
+    datasets.add_argument(
+        "--kind",
+        choices=["sources", "derived"],
+        default="sources",
+        help="sources: mirrors and inputs, one job each; derived: built after them",
+    )
     datasets.add_argument("--only", default="", help="a single slug; blank means all")
     commands.add_parser("check-config", help="validate datasets.yml")
     commands.add_parser("preview", help="read-only plan of the next run, as Markdown")
@@ -79,7 +90,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     if args.command == "datasets":
-        return _datasets(args.only)
+        return _datasets(args.kind, args.only)
     if args.command == "check-config":
         config = load_default_config()
         print(f"datasets.yml is valid: {len(config.datasets)} entries")
@@ -108,13 +119,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     return _maintain()
 
 
-def _datasets(only: str) -> int:
-    slugs = [e.slug for e in load_default_config().datasets if isinstance(e, MirrorEntry)]
+def _datasets(kind: str, only: str) -> int:
+    """With `--only`, a slug of the other kind gives `[]`, so that list's job is skipped;
+    a slug that isn't in datasets.yml at all is an error."""
+    config = load_default_config()
+    derived = kind == "derived"
+    slugs = [e.slug for e in config.datasets if isinstance(e, DerivedEntry) == derived]
     if only:
-        if only not in slugs:
-            print(f"{only!r} is not a mirrored dataset in datasets.yml", file=sys.stderr)
+        if only not in {e.slug for e in config.datasets}:
+            print(f"{only!r} is not a dataset in datasets.yml", file=sys.stderr)
             return 2
-        slugs = [only]
+        slugs = [only] if only in slugs else []
     print(json.dumps(slugs))
     return 0
 

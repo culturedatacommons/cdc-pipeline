@@ -31,9 +31,11 @@ def test_every_mirror_gets_its_chain_and_blocking_checks() -> None:
     mirrors = [e for e in CONFIG.datasets if isinstance(e, MirrorEntry)]
     inputs = [e for e in CONFIG.datasets if isinstance(e, InputEntry)]
     derived = [e for e in CONFIG.datasets if isinstance(e, DerivedEntry)]
-    assert len(keys) == len(mirrors) * 4 + len(inputs) + len(derived) * 2
+    licensed = [e for e in derived if not e.unlicensed]
+    assert len(keys) == len(mirrors) * 4 + len(inputs) + len(derived) + len(licensed)
     assert "queens_arts_organizations_airtable/table" in keys
-    assert {"queens_arts_organizations/build", "queens_arts_organizations/publish"} <= keys
+    assert "queens_arts_organizations/build" in keys
+    assert "queens_arts_organizations/publish" not in keys  # no license yet
     build_deps = repo.assets_defs_by_key[dg.AssetKey(["queens_arts_organizations", "build"])]
     assert dg.AssetKey(["queens_arts_organizations_airtable", "table"]) in {
         dep.asset_key for dep in build_deps.specs_by_key[build_deps.key].deps
@@ -152,3 +154,15 @@ def test_failed_checks_fail_the_run_but_keep_the_record(
     assert not run()
     [failed] = fake_store.builds
     assert failed.status == "failed"
+
+
+def test_a_licensed_derived_dataset_gets_a_publish_asset() -> None:
+    raw = CONFIG.model_dump(mode="json")
+    for entry in raw["datasets"]:
+        if entry["slug"] == "queens-arts-organizations":
+            entry["metadata"]["license_id"] = "cc-by"
+    repo = build_definitions(Config.model_validate(raw)).get_repository_def()
+    publish = repo.assets_defs_by_key[dg.AssetKey(["queens_arts_organizations", "publish"])]
+    assert dg.AssetKey(["queens_arts_organizations", "build"]) in {
+        dep.asset_key for dep in publish.specs_by_key[publish.key].deps
+    }

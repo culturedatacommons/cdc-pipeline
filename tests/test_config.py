@@ -284,3 +284,24 @@ def test_collections_require_groups_to_be_governed() -> None:
 def test_input_link_must_be_a_web_address() -> None:
     with pytest.raises(ValidationError, match="pattern"):
         config({**airtable("a"), "link": "flushingtownhall.github.io"})
+
+
+@pytest.mark.parametrize(
+    ("args", "expected"),
+    [
+        (["datasets"], "mome-film-permits"),  # mirrors and inputs, by default
+        (["datasets"], "queens-arts-organizations-airtable"),
+        (["datasets", "--kind", "derived"], '["queens-arts-organizations"]'),
+        (["datasets", "--kind", "derived", "--only", "mome-film-permits"], "[]"),
+        (["datasets", "--only", "queens-arts-organizations"], "[]"),
+    ],
+)
+def test_datasets_lists_each_kind_for_its_job(
+    args: list[str], expected: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert cli.main(args) == 0
+    assert expected in capsys.readouterr().out
+
+
+def test_datasets_rejects_an_unknown_slug(capsys: pytest.CaptureFixture[str]) -> None:
+    assert cli.main(["datasets", "--only", "no-such-dataset"]) == 2
