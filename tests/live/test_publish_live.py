@@ -48,8 +48,7 @@ def portal() -> Iterator[PortalJS]:
 
 def test_publish_then_republish_a_changed_build(portal: PortalJS, tmp_path: Path) -> None:
     stamp = datetime.now(UTC).strftime("%Y%m%d%H%M%S")
-    # The default organization: Flushing Town Hall's, which datasets.yml names, doesn't
-    # exist on the portal yet.
+    # Test records go in the target organization, not the one datasets.yml names.
     config, entry = licensed_config(name=f"{portal.test_name_prefix}publish-{stamp}", org=None)
     store = FakeStore()
 

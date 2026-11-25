@@ -170,14 +170,14 @@ def test_dry_run_with_no_record_sends_nothing(tmp_path: Path) -> None:
 
 
 def test_first_publish_creates_the_record_and_uploads_every_file(tmp_path: Path) -> None:
-    world = World(tmp_path, org="cultureapolicy--flushing-town-hall")
+    world = World(tmp_path, org="flushingtownhall")
     built = world.build()
     result = world.publish(built)
 
     record = world.server.only_record()
     assert result.created and result.record_id == record["id"]
     assert record["name"] == "cultureapolicy--queens-arts-organizations"
-    assert record["owner_org"] == "cultureapolicy--flushing-town-hall"
+    assert record["owner_org"] == "flushingtownhall"
     assert record["private"] is True
     assert (record["title"], record["notes"], record["license_id"]) == (
         "Queens Arts",

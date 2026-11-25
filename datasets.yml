@@ -196,14 +196,11 @@ datasets:
     checks:
       - row_count: { min: 1 }
       - not_null: [org_name]
-      - unique: [org_name, street]     # one organization may have several venues
+      - unique: [org_name, street]
       - row_count_change: { max_pct: 50 }
     metadata:
       title: Queens Arts and Cultural Organizations
     portal:
-      name: cultureapolicy--queens-arts-organizations
-      # Published by Flushing Town Hall, not CAPI. This organization doesn't exist yet: a
-      # CAPI admin creates it in PortalJS under the same name, with the pipeline's user
-      # as an editor, before the first publish.
-      org: cultureapolicy--flushing-town-hall
+      name: flushingtownhall--queens-arts-organizations
+      org: flushingtownhall
       private: true

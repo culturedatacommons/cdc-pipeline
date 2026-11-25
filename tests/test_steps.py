@@ -177,7 +177,7 @@ def test_timeout_is_recorded_without_a_status() -> None:
     ("private", "org", "owner_org"),
     [
         (False, None, "cultureapolicy"),  # the default: Culture and Arts Policy Institute
-        (True, "cultureapolicy--flushing-town-hall", "cultureapolicy--flushing-town-hall"),
+        (True, "flushingtownhall", "flushingtownhall"),
     ],
 )
 def test_new_dataset_is_created_and_bound(private: bool, org: str | None, owner_org: str) -> None:
