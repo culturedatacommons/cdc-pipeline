@@ -1,7 +1,7 @@
 """The asset chain for one mirrored dataset, generated from its `datasets.yml` entry.
 
     upstream_record ──┐
-                      ├──► merge_plan ──► portal_sync
+                      ├──► merge_plan ──► portal_sync ──► portal_files
     portal_record ────┘
 
 Each dataset gets its own copy, grouped under its slug. The lineage graph shows each
@@ -21,6 +21,7 @@ import dagster as dg
 from harvester.config import Config, MirrorEntry, group_name
 from harvester.identity import Bound, Create, Fail
 from harvester.merge.plan import Mode, Plan
+from harvester.mirror_files import CopyAction, FileCopy, copy_files
 from harvester.seed import load_seed_decisions
 from harvester.steps import (
     PortalState,
@@ -157,6 +158,38 @@ def mirror_definitions(
         )
         return result
 
+    @dg.asset(
+        key=[group, "portal_files"],
+        group_name=group,
+        tags=tags,
+        kinds={"ckan"},
+        ins={"upstream": dg.AssetIn([group, "upstream_record"])},
+        deps=[portal_sync],
+    )
+    def portal_files(
+        context: dg.AssetExecutionContext,
+        settings: Settings,
+        services: Services,
+        upstream: Upstream,
+    ) -> list[FileCopy]:
+        """The portal's copies of upstream's files, uploaded when they change."""
+        with services.http() as http, services.store() as store:
+            portal = services.portal(http, config.target, settings)
+            copies = copy_files(
+                run_for(context, settings),
+                upstream,
+                http=http,
+                portal=portal,
+                store=store,
+                app_token=services.source_app_token(),
+            )
+        context.add_output_metadata({c.key: f"{c.action.value} {c.detail}".strip() for c in copies})
+        # Raised after the store commits, so the copies that did upload stay recorded.
+        failed = [f"{c.key}: {c.detail}" for c in copies if c.action is CopyAction.FAILED]
+        if failed:
+            raise dg.Failure("Some files weren't copied:\n" + "\n".join(failed))
+        return copies
+
     @dg.asset_check(asset=upstream_record, name="upstream_reachable", blocking=True)
     def upstream_reachable(upstream_record: Upstream) -> dg.AssetCheckResult:
         return dg.AssetCheckResult(
@@ -186,6 +219,6 @@ def mirror_definitions(
         return dg.AssetCheckResult(passed=passed, metadata={"mode": merge_plan.mode.value})
 
     return (
-        [upstream_record, portal_record, merge_plan, portal_sync],
+        [upstream_record, portal_record, merge_plan, portal_sync, portal_files],
         [upstream_reachable, identity_bound, cold_start_noop],
     )

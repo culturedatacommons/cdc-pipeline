@@ -14,6 +14,7 @@ from typing import Any
 import httpx
 
 from harvester.config import Config, MirrorEntry
+from harvester.data.build import Publication
 from harvester.merge.normalize import Record
 from harvester.merge.plan import Plan
 from harvester.staleness import SourceStatus
@@ -36,6 +37,9 @@ class ReadOnlyStore:
 
     def source_status(self, slug: str) -> SourceStatus | None:
         return self._store.source_status(slug)
+
+    def current_publication(self, slug: str) -> Publication | None:
+        return self._store.current_publication(slug)
 
     def now(self) -> Any:
         return self._store.now()

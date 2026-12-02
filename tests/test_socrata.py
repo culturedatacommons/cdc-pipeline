@@ -40,6 +40,8 @@ def test_mapping_matches_the_old_harvester(four_by_four: str) -> None:
     # The deliberate differences, described in the module docstring.
     expected = {k: v for k, v in golden.items() if k not in {"name", "owner_org", "language"}}
     expected["extras"] = [e for e in golden["extras"] if e["key"] != "Last Harvested At"]
+    if not view.get("columns"):
+        expected["resources"] = [r for r in golden["resources"] if "/rows.csv" not in r["url"]]
 
     assert drop_none(map_view(view, source)) == expected
     # The name used if the record ever has to be created matches the old one.

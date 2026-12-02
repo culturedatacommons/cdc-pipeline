@@ -2,15 +2,12 @@
 
 from __future__ import annotations
 
-import copy
-import itertools
-import json
 from pathlib import Path
 from typing import Any
 
 import httpx
 import pytest
-from fakes import FakeStore, transaction
+from fakes import FakePortal, FakeStore, transaction
 from test_build import CONFIG, INPUT, REPO, ROWS, airtable_row, load_input
 
 from harvester.config import Config, DerivedEntry
@@ -21,86 +18,6 @@ from harvester.steps import Run, StepError, SyncAction
 from harvester.targets.portaljs import PortalError, PortalJS
 
 SLUG = "queens-arts-organizations"
-
-
-class FakePortal:
-    """package_show/create/patch and the upload actions, over records kept in memory."""
-
-    def __init__(self) -> None:
-        self.records: dict[str, dict[str, Any]] = {}
-        self.actions: list[str] = []
-        self.files: dict[str, bytes] = {}  # object key -> uploaded bytes
-        self.failing_puts: set[int] = set()  # which uploads (1st, 2nd, ...) fail
-        self._puts = 0
-        self._ids = (f"id-{n}" for n in itertools.count(1))
-        self._suffixes = itertools.count(0x9BE631)
-
-    def __call__(self, request: httpx.Request) -> httpx.Response:
-        if request.method == "PUT":
-            self._puts += 1
-            if self._puts in self.failing_puts:
-                return httpx.Response(500, text="storage unavailable")
-            self.files[request.url.path.removeprefix("/put/")] = request.content
-            return httpx.Response(200)
-        action = request.url.path.rsplit("/", 1)[-1]
-        if action == "package_show":
-            wanted = request.url.params["id"]
-            found = [r for r in self.records.values() if wanted in (r["id"], r["name"])]
-            if not found:
-                return httpx.Response(
-                    404, json={"success": False, "error": {"message": "Not found"}}
-                )
-            return ok(copy.deepcopy(found[0]))
-        self.actions.append(action)
-        body = json.loads(request.content)
-        if action == "package_create":
-            record: dict[str, Any] = {
-                "resources": [],
-                "extras": [],
-                "groups": [],
-                "tags": [],
-                **body,
-                "id": next(self._ids),
-            }
-            self.records[str(record["id"])] = record
-            return ok(record)
-        if action == "package_patch":
-            self.records[body["id"]].update(body)
-            return ok(self.records[body["id"]])
-        if action == "resource_create":
-            resource = {"id": next(self._ids), "url": "", **body}
-            self.records[body["package_id"]]["resources"].append(resource)
-            return ok(self._presign(resource["id"], body["filename"], result=resource))
-        if action == "resource_upload":
-            return ok(self._presign(body["id"], body["filename"]))
-        if action == "resource_patch":
-            resource = self._resource(body["id"])
-            resource.update(body)
-            return ok(resource)
-        raise AssertionError(f"unexpected action {action}")
-
-    def _presign(
-        self, rid: str, filename: str, result: dict[str, Any] | None = None
-    ) -> dict[str, Any]:
-        stem, ext = filename.rsplit(".", 1)
-        # A new key for every upload, with a six-character suffix as PortalJS makes them.
-        key = f"resources/{rid}/{stem}-{next(self._suffixes):06x}.{ext}"
-        return {
-            **(result or {}),
-            "presigned_url": f"https://r2.example/put/{key}",
-            "object_key": key,
-        }
-
-    def _resource(self, rid: str) -> dict[str, Any]:
-        return next(r for rec in self.records.values() for r in rec["resources"] if r["id"] == rid)
-
-    def only_record(self) -> dict[str, Any]:
-        [record] = self.records.values()
-        return record
-
-
-def ok(result: Any) -> httpx.Response:
-    return httpx.Response(200, json={"success": True, "result": result})
 
 
 def licensed_config(**portal: Any) -> tuple[Config, DerivedEntry]:

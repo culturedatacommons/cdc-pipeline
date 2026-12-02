@@ -16,13 +16,14 @@ from __future__ import annotations
 
 import time
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from enum import StrEnum
 from typing import Any, Protocol, cast
 
 import httpx
 
 from harvester.config import Config, DerivedEntry, MirrorEntry, SocrataSource, WrittenEntry
+from harvester.data.build import Publication
 from harvester.http import HttpError
 from harvester.identity import (
     Bound,
@@ -67,6 +68,7 @@ class StateStore(Protocol):
     def record_decisions(self, slug: str, run_id: str, plan: Plan, *, dry_run: bool) -> int: ...
     def source_status(self, slug: str) -> SourceStatus | None: ...
     def save_source_status(self, slug: str, status: SourceStatus) -> None: ...
+    def current_publication(self, slug: str) -> Publication | None: ...
     def now(self) -> Any: ...
 
 
@@ -96,6 +98,9 @@ class Upstream:
     error: str | None
     theirs: Record | None  # None when the fetch failed
     stale_due: bool  # the source has been gone long enough to mark the record stale
+    # Every file upstream lists, by resource key, at its source URL. The portal's copies
+    # of them are made from these (`harvester.mirror_files`).
+    files: Mapping[str, str] = field(default_factory=dict[str, str])
 
 
 @dataclass(frozen=True)
@@ -178,8 +183,19 @@ def fetch_upstream(
     source_status = next_status(store.source_status(run.slug), status, now)
     store.save_source_status(run.slug, source_status)
 
-    theirs = normalizer(run.config, entry)(socrata.map_view(raw, source)) if raw else None
-    return Upstream(status, error, theirs, source_status.due_for_stale_mark(now))
+    if not raw:
+        return Upstream(status, error, None, source_status.due_for_stale_mark(now))
+    package = socrata.map_view(raw, source)
+    files = {socrata.resource_key(r["url"]): r["url"] for r in package["resources"]}
+    # Each file the portal has copied is upstream's at the copy's URL. Without this, every
+    # run would point the resource back at the source.
+    copies = _copies(store, entry)
+    for resource in package["resources"]:
+        copied = copies.get(socrata.resource_key(resource["url"]))
+        if copied is not None:
+            resource["url"] = copied["url"]
+    theirs = normalizer(run.config, entry)(package)
+    return Upstream(status, error, theirs, source_status.due_for_stale_mark(now), files)
 
 
 def read_portal(run: Run, *, portal: PortalJS, store: StateStore) -> PortalState:
@@ -221,6 +237,15 @@ def plan_sync(
     if isinstance(portal_state.identity, Fail):
         raise StepError(f"identity failed: {portal_state.identity.reason}")
     base = store.latest_snapshot(run.slug)
+    if base is not None:
+        # A snapshot taken before a file was copied keys it by its source URL. Re-keyed to
+        # the copy, the merge still sees curators' edits to the resource as edits.
+        renamed = {
+            source_key: upload_key(copied["url"])
+            for source_key, copied in _copies(store, run.entry).items()
+        }
+        resources = {renamed.get(k, k): r for k, r in base.resources.items()}
+        base = replace(base, resources=resources)
     decisions: SeedDecisions | None = None
     if seed is not None and base is None and portal_state.ours is not None:
         problems = seed.problems(
@@ -327,7 +352,23 @@ def resource_key_for(entry: WrittenEntry) -> Callable[[str], str]:
     """How this entry's resources are matched across runs."""
     if isinstance(entry, DerivedEntry):
         return upload_key  # its resources are files it uploads to the portal
-    return socrata.resource_key if isinstance(entry.source, SocrataSource) else full_url_key
+    if not isinstance(entry.source, SocrataSource):
+        return full_url_key
+
+    def key(url: str) -> str:
+        # Files on the portal are matched by resource id, links to the source by path.
+        uploaded = upload_key(url)
+        return uploaded if uploaded != url else socrata.resource_key(url)
+
+    return key
+
+
+def _copies(store: StateStore, entry: WrittenEntry) -> Mapping[str, Mapping[str, str]]:
+    """A mirror's files copied to the portal, by the source resource key they came from."""
+    if not isinstance(entry, MirrorEntry):
+        return {}
+    copied = store.current_publication(entry.slug)
+    return copied.resources if copied else {}
 
 
 def _portal_record(raw: Mapping[str, Any] | None) -> PortalRecord | None:
