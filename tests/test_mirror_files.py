@@ -151,3 +151,15 @@ def test_an_export_with_no_rows_is_refused(world: World) -> None:
     assert results["rows"].action is CopyAction.FAILED
     assert "no rows" in results["rows"].detail
     assert world.resource(ROWS)["url"].endswith("/rows.csv")
+
+
+def test_a_renamed_attachment_is_uploaded_again_under_its_new_name(world: World) -> None:
+    world.copy()
+    [attachment] = world.view["metadata"]["attachments"]
+    attachment["filename"] = "DCLA-Data-Dictionary-2026.xls"
+    result = world.copy()["dictionary"]
+    assert result.action is CopyAction.UPLOADED
+    assert "/DCLA-Data-Dictionary-2026-" in result.detail
+    world.portal_server.actions.clear()
+    world.sync()
+    assert world.portal_server.actions == []

@@ -104,7 +104,9 @@ def copy_files(
                 # emptied dataset. Replacing real data with it would break every download.
                 raise StepError("the CSV export has no rows")
             sha = hashlib.sha256(content).hexdigest()
-            if earlier and earlier.get("sha256") == sha:
+            # The source URL carries an attachment's file name. A rename with the same bytes
+            # is uploaded again, so the copy's name follows it.
+            if earlier and earlier.get("sha256") == sha and earlier.get("source") == source_url:
                 results.append(FileCopy(source_key, CopyAction.UNCHANGED))
                 continue
             if run.dry_run:

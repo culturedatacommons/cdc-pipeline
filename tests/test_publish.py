@@ -93,7 +93,7 @@ def test_first_publish_creates_the_record_and_uploads_every_file(tmp_path: Path)
 
     record = world.server.only_record()
     assert result.created and result.record_id == record["id"]
-    assert record["name"] == "cultureapolicy--queens-arts-organizations"
+    assert record["name"] == "flushingtownhall--queens-arts-organizations"
     assert record["owner_org"] == "flushingtownhall"
     assert record["private"] is True
     assert (record["title"], record["notes"], record["license_id"]) == (
