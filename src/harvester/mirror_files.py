@@ -1,17 +1,20 @@
-"""Copying a mirror's files onto the portal, so it links to nothing outside. No Dagster here.
+"""Copying a mirror's files onto the portal. The portal then links to nothing outside. No
+Dagster here.
 
 Upstream lists a mirror's files: its CSV export and its attachments, such as data
 dictionaries. Sync first adds each one to the record as a link to the source. After each
-sync, `copy_files` downloads every file and, when its bytes changed since the last copy,
-uploads it in place of that resource. The resource keeps its id, name, and description,
-and gets a new URL. Portal visitors then download the portal's copy, not the source's.
+sync, `copy_files` downloads every file and, when its bytes or file name changed since the
+last copy, uploads it in place of that resource. The resource keeps its id, name, and
+description, and gets a new URL. Portal visitors then download the portal's copy, not the
+source's.
 
 The copies are recorded as a published build with no inputs. Its resources map each file's
-source resource key to `{"id", "url", "sha256", "source"}`. `steps.fetch_upstream` reads
-them back, and later syncs keep each resource pointed at its copy.
+source resource key to `{"id", "url", "sha256", "source", "filename"}`.
+`steps.fetch_upstream` reads them back, and later syncs keep each resource pointed at its
+copy.
 
-A resource a curator deleted stays deleted, and its entry stays recorded, so the merge
-keeps reading it as removed.
+A resource a curator deleted stays deleted. Its entry stays recorded, and the merge keeps
+reading it as removed.
 """
 
 from __future__ import annotations
@@ -104,9 +107,13 @@ def copy_files(
                 # emptied dataset. Replacing real data with it would break every download.
                 raise StepError("the CSV export has no rows")
             sha = hashlib.sha256(content).hexdigest()
-            # The source URL carries an attachment's file name. A rename with the same bytes
-            # is uploaded again, so the copy's name follows it.
-            if earlier and earlier.get("sha256") == sha and earlier.get("source") == source_url:
+            filename = _filename(run.slug, source_url, resource)
+            # A rename with the same bytes is uploaded again, so the copy's name follows it.
+            if (
+                earlier
+                and earlier.get("sha256") == sha
+                and _copied_as(earlier, run.slug, resource) == filename
+            ):
                 results.append(FileCopy(source_key, CopyAction.UNCHANGED))
                 continue
             if run.dry_run:
@@ -115,7 +122,7 @@ def copy_files(
             written = portal.upload(
                 record_id,
                 content,
-                filename=_filename(run.slug, source_url, resource),
+                filename=filename,
                 name=str(resource.get("name") or ""),
                 format=str(resource.get("format") or ""),
                 resource_id=str(resource["id"]),
@@ -130,6 +137,7 @@ def copy_files(
             "url": url,
             "sha256": sha,
             "source": source_url,
+            "filename": filename,
         }
         results.append(FileCopy(source_key, CopyAction.UPLOADED, url))
 
@@ -140,8 +148,16 @@ def copy_files(
     return results
 
 
+def _copied_as(earlier: Mapping[str, str], slug: str, resource: Mapping[str, Any]) -> str:
+    """The file name a copy was uploaded under. Copies recorded before names were kept
+    took theirs from the source URL, which is still recorded."""
+    return earlier.get("filename") or _filename(slug, earlier["source"], resource)
+
+
 def _filename(slug: str, source_url: str, resource: Mapping[str, Any]) -> str:
-    """The CSV export is named after the dataset. An attachment keeps its own file name."""
+    """The CSV export is named after the dataset. An attachment keeps its own file name,
+    from the source URL, or else from the resource's name, which sync keeps in step with
+    upstream unless a curator renamed it."""
     if source_url.endswith("/rows.csv"):
         return f"{slug}.csv"
     named = parse_qs(urlsplit(source_url).query).get("filename")

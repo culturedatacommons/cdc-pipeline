@@ -40,7 +40,7 @@ class World:
         path = request.url.path
         if path.endswith("/rows.csv"):
             return httpx.Response(200, content=self.csv)
-        if "/files/" in path:
+        if "/files/" in path or "/api/assets/" in path:
             content = self.files.get(path.rsplit("/", 1)[-1])
             return httpx.Response(200, content=content) if content else httpx.Response(404)
         return httpx.Response(200, json=self.view)
@@ -163,3 +163,20 @@ def test_a_renamed_attachment_is_uploaded_again_under_its_new_name(world: World)
     world.portal_server.actions.clear()
     world.sync()
     assert world.portal_server.actions == []
+
+
+def test_a_renamed_blob_attachment_is_uploaded_again_under_its_new_name(world: World) -> None:
+    """An attachment with only a blobId has no file name in its URL. Its name comes from
+    the resource, which sync renames when upstream does."""
+    world.view["metadata"]["attachments"] = [
+        {"blobId": "b1", "filename": "dictionary.xls", "name": "dictionary.xls"}
+    ]
+    world.files["b1"] = b"xls bytes"
+    world.sync()  # replaces the asset attachment with the blob one
+    world.copy()
+    world.view["metadata"]["attachments"][0]["name"] = "dictionary-2026.xls"
+    world.sync()
+    result = world.copy()["dictionary"]
+    assert result.action is CopyAction.UPLOADED
+    assert "/dictionary-2026-" in result.detail
+    assert world.copy()["dictionary"].action is CopyAction.UNCHANGED
