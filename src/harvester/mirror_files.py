@@ -112,7 +112,7 @@ def copy_files(
             if (
                 earlier
                 and earlier.get("sha256") == sha
-                and _copied_as(earlier, run.slug, resource) == filename
+                and _copied_as(earlier, run.slug) == filename
             ):
                 results.append(FileCopy(source_key, CopyAction.UNCHANGED))
                 continue
@@ -148,17 +148,26 @@ def copy_files(
     return results
 
 
-def _copied_as(earlier: Mapping[str, str], slug: str, resource: Mapping[str, Any]) -> str:
-    """The file name a copy was uploaded under. Copies recorded before names were kept
-    took theirs from the source URL, which is still recorded."""
-    return earlier.get("filename") or _filename(slug, earlier["source"], resource)
+def _copied_as(earlier: Mapping[str, str], slug: str) -> str | None:
+    """The file name a copy was uploaded under, or None if it can't be known.
+
+    Copies recorded before names were kept took theirs from the source URL when it has
+    one. A blob attachment's came from the resource's name at the time, which may have
+    changed since. None makes it upload once more and record its name.
+    """
+    return earlier.get("filename") or _source_filename(slug, earlier["source"])
 
 
 def _filename(slug: str, source_url: str, resource: Mapping[str, Any]) -> str:
     """The CSV export is named after the dataset. An attachment keeps its own file name,
     from the source URL, or else from the resource's name, which sync keeps in step with
     upstream unless a curator renamed it."""
+    return _source_filename(slug, source_url) or str(resource.get("name") or "attachment")
+
+
+def _source_filename(slug: str, source_url: str) -> str | None:
+    """The file name the source URL gives. A blob attachment's URL gives none."""
     if source_url.endswith("/rows.csv"):
         return f"{slug}.csv"
     named = parse_qs(urlsplit(source_url).query).get("filename")
-    return named[0] if named else str(resource.get("name") or "attachment")
+    return named[0] if named else None

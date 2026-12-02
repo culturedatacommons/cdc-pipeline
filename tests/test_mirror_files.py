@@ -180,3 +180,33 @@ def test_a_renamed_blob_attachment_is_uploaded_again_under_its_new_name(world: W
     assert result.action is CopyAction.UPLOADED
     assert "/dictionary-2026-" in result.detail
     assert world.copy()["dictionary"].action is CopyAction.UNCHANGED
+
+
+def forget_filenames(world: World) -> None:
+    """Make the recorded copies look like ones made before file names were recorded."""
+    for entry in world.store.publications[ENTRY.slug][-1].resources.values():
+        entry.pop("filename", None)
+
+
+def test_copies_recorded_without_a_name_upload_again_only_when_it_cant_be_known(
+    world: World,
+) -> None:
+    world.copy()
+    forget_filenames(world)
+    # The CSV export and an assetId attachment carry their names in the source URL.
+    assert {r.action for r in world.copy().values()} == {CopyAction.UNCHANGED}
+
+    world.view["metadata"]["attachments"] = [
+        {"blobId": "b1", "filename": "dictionary.xls", "name": "dictionary.xls"}
+    ]
+    world.files["b1"] = b"xls bytes"
+    world.sync()
+    world.copy()
+    forget_filenames(world)
+    world.view["metadata"]["attachments"][0]["name"] = "dictionary-2026.xls"
+    world.sync()
+    # A blob attachment's earlier name is unknown, so it uploads once under the current one.
+    result = world.copy()["dictionary"]
+    assert result.action is CopyAction.UPLOADED
+    assert "/dictionary-2026-" in result.detail
+    assert world.copy()["dictionary"].action is CopyAction.UNCHANGED
