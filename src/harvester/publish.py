@@ -35,7 +35,7 @@ from harvester.config import (
     InputEntry,
     SocrataSource,
 )
-from harvester.data.build import Build, Publication, data_dictionary, render
+from harvester.data.build import Build, data_dictionary, render
 from harvester.data.tables import sql_literal
 from harvester.identity import Bound, Create, Fail
 from harvester.steps import (
@@ -60,7 +60,6 @@ DICTIONARY = "dictionary"
 
 
 class PublishStore(StateStore, Protocol):
-    def current_publication(self, slug: str) -> Publication | None: ...
     def mark_published(
         self, slug: str, fingerprint: str, resources: Mapping[str, Mapping[str, str]]
     ) -> None: ...

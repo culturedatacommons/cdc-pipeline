@@ -32,7 +32,7 @@ def test_every_mirror_gets_its_chain_and_blocking_checks() -> None:
     inputs = [e for e in CONFIG.datasets if isinstance(e, InputEntry)]
     derived = [e for e in CONFIG.datasets if isinstance(e, DerivedEntry)]
     licensed = [e for e in derived if not e.unlicensed]
-    assert len(keys) == len(mirrors) * 4 + len(inputs) + len(derived) + len(licensed)
+    assert len(keys) == len(mirrors) * 5 + len(inputs) + len(derived) + len(licensed)
     assert "queens_arts_organizations_airtable/table" in keys
     assert "queens_arts_organizations/build" in keys
     assert "queens_arts_organizations/publish" not in keys  # no license yet
@@ -42,7 +42,13 @@ def test_every_mirror_gets_its_chain_and_blocking_checks() -> None:
     }
     assert {
         f"{GROUP}/{name}"
-        for name in ("upstream_record", "portal_record", "merge_plan", "portal_sync")
+        for name in (
+            "upstream_record",
+            "portal_record",
+            "merge_plan",
+            "portal_sync",
+            "portal_files",
+        )
     } <= keys
 
     checks = {
@@ -75,7 +81,7 @@ def test_dry_run_of_one_dataset_with_fake_services() -> None:
         settings=Settings(dry_run=True),
         services=FakeServices(database_url="unused", portal_api_key="unused"),
     )
-    chain = ("upstream_record", "portal_record", "merge_plan", "portal_sync")
+    chain = ("upstream_record", "portal_record", "merge_plan", "portal_sync", "portal_files")
     result = defs.resolve_implicit_global_asset_job_def().execute_in_process(
         asset_selection=[dg.AssetKey([GROUP, name]) for name in chain]
     )

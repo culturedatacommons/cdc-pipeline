@@ -1,14 +1,16 @@
-"""Socrata source: a view's metadata, mapped to a CKAN package.
+"""Socrata source: a view's metadata, mapped to a CKAN package, and its files.
 
 `map_view` reproduces the old TypeScript harvester's `mapSourceDatasetToTarget`, and
 tests/fixtures/golden holds that code's actual output to check against. It differs on
-purpose in three ways:
+purpose in four ways:
 
 - `language` is not set. The old code hardcoded "EN". Curators set it on the portal.
 - No harvest timestamp. It's added when a write happens, since the mapping runs on every
   check and the timestamp would make every run look like a change.
 - No `name` or `owner_org`. They only matter when creating a record and come from config.
   An existing record's name belongs to curators.
+- No CSV export for a view without columns, such as a map. Its export is only blank
+  lines.
 """
 
 from __future__ import annotations
@@ -20,7 +22,7 @@ from urllib.parse import urlsplit
 import httpx
 
 from harvester.config import SocrataSource
-from harvester.http import get_json
+from harvester.http import get_bytes, get_json
 
 
 def fetch_metadata(
@@ -49,7 +51,7 @@ def map_view(view: Mapping[str, Any], source: SocrataSource) -> dict[str, Any]:
         # The old code used `name ?? filename`: an empty name is kept, a missing one isn't.
         name = attachment.get("name")
         resources.append({"name": attachment.get("filename") if name is None else name, "url": url})
-    if view.get("viewType") == "tabular":
+    if view.get("viewType") == "tabular" and view.get("columns"):
         resources.append({"name": view.get("name"), "url": f"{base}/api/views/{view_id}/rows.csv"})
 
     extras = [{"key": "Source URL", "value": source.source_url}]
@@ -68,6 +70,12 @@ def map_view(view: Mapping[str, Any], source: SocrataSource) -> dict[str, Any]:
     if tags is not None:
         package["tags"] = [{"name": tag} for tag in cast(list[str], tags)]
     return package
+
+
+def fetch_file(client: httpx.Client, url: str, *, app_token: str | None = None) -> bytes:
+    """A file the view links to: its CSV export or an attachment."""
+    headers = {"X-App-Token": app_token} if app_token else {}
+    return get_bytes(client, url, headers=headers)
 
 
 def resource_key(url: str) -> str:
