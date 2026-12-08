@@ -39,6 +39,8 @@ class World:
             return self.portal_server(request)
         path = request.url.path
         if path.endswith("/rows.csv"):
+            return httpx.Response(410)  # the retired export, never downloaded
+        if path == "/api/v3/views/y6fv-k6p7/query.csv" and request.method == "POST":
             return httpx.Response(200, content=self.csv)
         if "/files/" in path or "/api/assets/" in path:
             content = self.files.get(path.rsplit("/", 1)[-1])

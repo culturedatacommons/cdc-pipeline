@@ -34,7 +34,7 @@ def get_json(
 
     Only for reads. Writes are never retried here: a retried create could run twice.
     """
-    return _get(client, url, headers, params, attempts, backoff, sleep).json()
+    return _read(client, "GET", url, headers, params, None, attempts, backoff, sleep).json()
 
 
 def get_bytes(
@@ -47,26 +47,53 @@ def get_bytes(
     sleep: Callable[[float], None] | None = None,
 ) -> bytes:
     """GET a file's bytes, retrying as `get_json` does."""
-    return _get(client, url, headers, None, attempts, backoff, sleep).content
+    return _read(client, "GET", url, headers, None, None, attempts, backoff, sleep).content
 
 
-def _get(
+def query_bytes(
     client: httpx.Client,
+    url: str,
+    *,
+    body: Mapping[str, Any],
+    headers: Mapping[str, str] | None = None,
+    retry_also: Callable[[httpx.Response], bool] | None = None,
+    attempts: int = 3,
+    backoff: float = 1.0,
+    sleep: Callable[[float], None] | None = None,
+) -> bytes:
+    """POST a read-only query and return the response's bytes, retrying as `get_json` does,
+    and also any response `retry_also` accepts.
+
+    Only for APIs that take queries by POST. A query changes nothing, so retrying it is
+    as safe as retrying a GET.
+    """
+    response = _read(client, "POST", url, headers, None, body, attempts, backoff, sleep, retry_also)
+    return response.content
+
+
+def _read(
+    client: httpx.Client,
+    method: str,
     url: str,
     headers: Mapping[str, str] | None,
     params: Mapping[str, str] | None,
+    body: Mapping[str, Any] | None,
     attempts: int,
     backoff: float,
     sleep: Callable[[float], None] | None,
+    retry_also: Callable[[httpx.Response], bool] | None = None,
 ) -> httpx.Response:
     for attempt in range(1, attempts + 1):
         try:
-            response = client.get(url, headers=headers, params=params)
+            response = client.request(method, url, headers=headers, params=params, json=body)
         except httpx.TransportError:
             if attempt == attempts:
                 raise
         else:
-            if response.status_code not in RETRY_STATUSES or attempt == attempts:
+            retryable = response.status_code in RETRY_STATUSES or (
+                retry_also is not None and retry_also(response)
+            )
+            if not retryable or attempt == attempts:
                 if response.is_error:
                     raise HttpError(response.status_code, url, response.text)
                 return response
