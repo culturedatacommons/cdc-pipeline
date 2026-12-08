@@ -9,7 +9,7 @@ import pytest
 
 from harvester.config import MirrorEntry, SocrataSource, load_config
 from harvester.http import HttpError
-from harvester.sources.socrata import fetch_metadata, map_view, resource_key
+from harvester.sources.socrata import fetch_file, fetch_metadata, map_view, resource_key
 
 REPO = Path(__file__).resolve().parents[1]
 FIXTURES = REPO / "tests" / "fixtures"
@@ -111,3 +111,66 @@ def test_fetch_reports_the_status_of_a_removed_dataset() -> None:
         fetch_metadata(client, SOURCE)
     assert raised.value.status == 404
     assert len(seen) == 1  # a 404 isn't retried
+
+
+def test_rows_come_from_the_soda3_query_not_the_retired_export() -> None:
+    requests: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(200, content=b"a,b\n1,2\n")
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    url = "https://data.cityofnewyork.us/api/views/y6fv-k6p7/rows.csv"
+    assert fetch_file(client, url, app_token="tok") == b"a,b\n1,2\n"
+    [request] = requests
+    assert request.method == "POST"
+    assert str(request.url) == "https://data.cityofnewyork.us/api/v3/views/y6fv-k6p7/query.csv"
+    assert json.loads(request.content) == {"query": "SELECT * ORDER BY :id", "includeSystem": False}
+    assert request.headers["X-App-Token"] == "tok"
+
+
+def test_attachments_are_downloaded_as_linked() -> None:
+    requests: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(200, content=b"xls")
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    url = "https://data.cityofnewyork.us/api/views/y6fv-k6p7/files/abc?filename=d.xls"
+    assert fetch_file(client, url) == b"xls"
+    [request] = requests
+    assert (request.method, str(request.url)) == ("GET", url)
+
+
+def test_rows_query_retries_socrata_replica_errors(monkeypatch: pytest.MonkeyPatch) -> None:
+    def no_sleep(_: float) -> None:
+        pass
+
+    monkeypatch.setattr("harvester.http.time.sleep", no_sleep)
+    replica_error = httpx.Response(
+        400, json={"code": "soql.query-coordinator.no-secondaries-for-all-datasets"}
+    )
+    responses = [replica_error, replica_error, httpx.Response(200, content=b"a\n1\n")]
+
+    def handler(_: httpx.Request) -> httpx.Response:
+        return responses.pop(0)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    url = "https://data.cityofnewyork.us/api/views/y6fv-k6p7/rows.csv"
+    assert fetch_file(client, url, app_token="tok") == b"a\n1\n"
+
+
+def test_other_bad_requests_are_not_retried() -> None:
+    calls: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request)
+        return httpx.Response(400, json={"code": "soql.parse-error"})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    url = "https://data.cityofnewyork.us/api/views/y6fv-k6p7/rows.csv"
+    with pytest.raises(HttpError):
+        fetch_file(client, url, app_token="tok")
+    assert len(calls) == 1
