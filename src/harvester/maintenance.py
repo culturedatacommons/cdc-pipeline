@@ -1,10 +1,12 @@
-"""Monthly cleanup that keeps the database within the Supabase Free plan's limits.
+"""Weekly cleanup that keeps the database within the Supabase Free plan's limits.
 
 - Raw Socrata responses are cleared after 90 days, keeping the rows: each daily check
   stores the full response (roughly 100 MB a year uncompressed), and they can't be
   deduplicated because view counts change daily. 90 days is enough to re-map recent
   history after a mapping change. Status and timing history is kept.
-- Dagster's own run history is deleted after 180 days.
+- Dagster's own run history is deleted after 30 days.
+  It grows about 0.13 MB per dataset per run.
+  At about 60 datasets, 180 days would pass the Free plan's 500 MB.
 
 Snapshots and merge decisions are small and kept indefinitely: they are the record of
 every upstream change and every decision made about it.
@@ -18,7 +20,7 @@ from typing import Any
 import psycopg
 
 RAW_PAYLOAD_DAYS = 90
-RUN_HISTORY_DAYS = 180
+RUN_HISTORY_DAYS = 30
 
 
 def clear_old_payloads(conn: psycopg.Connection[Any], days: int = RAW_PAYLOAD_DAYS) -> int:

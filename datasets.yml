@@ -104,6 +104,401 @@ datasets:
     portal:
       name: cultureapolicy--mome-film-permits
 
+  # Department of Cultural Affairs (DCLA)
+  - slug: percent-for-art-projects
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: gzdv-qiga
+    portal:
+      name: cultureapolicy--percent-for-art-projects
+
+  - slug: dcla-cultural-institutions-group-funding
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: ka27-qx5k
+    portal:
+      name: cultureapolicy--dcla-cultural-institutions-group-funding
+
+  - slug: dcla-cultural-organizations
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: u35m-9t32
+    portal:
+      name: cultureapolicy--dcla-cultural-organizations
+
+  - slug: dcla-cultural-organizations-capital-funding
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: 7hgn-sgmk
+    portal:
+      name: cultureapolicy--dcla-cultural-organizations-capital-funding
+
+  - slug: dcla-materials-for-the-arts-donors
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: vhtt-kpwy
+    portal:
+      name: cultureapolicy--dcla-materials-for-the-arts-donors
+
+  # Landmarks Preservation Commission (LPC)
+  - slug: lpc-archaeology-reports
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: fuzb-9jre
+    portal:
+      name: cultureapolicy--lpc-archaeology-reports
+
+  - slug: lpc-designated-and-calendared-buildings-and-sites
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: ncre-qhxs
+    portal:
+      name: cultureapolicy--lpc-designated-and-calendared-buildings-and-sites
+
+  - slug: lpc-grant-applications
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: 97zg-4p9t
+    portal:
+      name: cultureapolicy--lpc-grant-applications
+
+  - slug: lpc-historic-districts
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: skyk-mpzq
+    portal:
+      name: cultureapolicy--lpc-historic-districts
+
+  - slug: lpc-individual-landmark-sites
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: buis-pvji
+    portal:
+      name: cultureapolicy--lpc-individual-landmark-sites
+
+  - slug: lpc-landmark-and-historic-district-buildings
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: gpmc-yuvp
+    portal:
+      name: cultureapolicy--lpc-landmark-and-historic-district-buildings
+
+  - slug: lpc-landmarks-complaints
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: ck4n-5h6x
+    portal:
+      name: cultureapolicy--lpc-landmarks-complaints
+
+  - slug: lpc-landmarks-violations
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: wycc-5aqt
+    portal:
+      name: cultureapolicy--lpc-landmarks-violations
+
+  - slug: lpc-scenic-landmarks
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: qexa-qpj6
+    portal:
+      name: cultureapolicy--lpc-scenic-landmarks
+
+  # Mayor's Office of Ethnic and Community Media (MOECM)
+  - slug: local-law-83-agency-advertising-spend
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: n56u-3hzv
+    portal:
+      name: cultureapolicy--local-law-83-agency-advertising-spend
+
+  - slug: local-law-83-ethnic-community-media-spend-fy2020-2022
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: 9tn4-3mgm
+    portal:
+      name: cultureapolicy--local-law-83-ethnic-community-media-spend-fy2020-2022
+
+  # Public Design Commission (PDC)
+  - slug: pdc-annual-report
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: 5fsv-ze7v
+    portal:
+      name: cultureapolicy--pdc-annual-report
+
+  - slug: pdc-monthly-design-review
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: tfrc-rjtr
+    portal:
+      name: cultureapolicy--pdc-monthly-design-review
+
+  # Queens Library
+  - slug: queens-library-branches
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: kh3d-xhq7
+    portal:
+      name: cultureapolicy--queens-library-branches
+
+  # Department of Education (DOE)
+  - slug: doe-school-locations-2012-2013
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: emnd-d8ba
+    portal:
+      name: cultureapolicy--doe-school-locations-2012-2013
+
+  - slug: doe-arts-report-2013-2014
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: h5j6-bv4u
+    portal:
+      name: cultureapolicy--doe-arts-report-2013-2014
+
+  - slug: doe-school-locations-2013-2014
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: ac4n-c5re
+    portal:
+      name: cultureapolicy--doe-school-locations-2013-2014
+
+  - slug: doe-arts-report-2014-2015
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: exe6-f2vx
+    portal:
+      name: cultureapolicy--doe-arts-report-2014-2015
+
+  - slug: doe-school-locations-2014-2015
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: fxs2-faah
+    portal:
+      name: cultureapolicy--doe-school-locations-2014-2015
+
+  - slug: doe-arts-survey-2014-2015
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: budf-qanm
+    portal:
+      name: cultureapolicy--doe-arts-survey-2014-2015
+
+  - slug: doe-arts-report-2015-2016
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: 69n5-r375
+    portal:
+      name: cultureapolicy--doe-arts-report-2015-2016
+
+  - slug: doe-school-locations-2015-2016
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: i4ni-6qin
+    portal:
+      name: cultureapolicy--doe-school-locations-2015-2016
+
+  - slug: doe-arts-survey-2015-2016
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: c4vk-jvzy
+    portal:
+      name: cultureapolicy--doe-arts-survey-2015-2016
+
+  - slug: doe-arts-survey-2016-2017
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: f33j-ecpr
+    portal:
+      name: cultureapolicy--doe-arts-survey-2016-2017
+
+  - slug: doe-school-locations-2016-2017
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: ahjc-fdu3
+    portal:
+      name: cultureapolicy--doe-school-locations-2016-2017
+
+  - slug: doe-arts-report-2016-2017
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: tybm-5xnx
+    portal:
+      name: cultureapolicy--doe-arts-report-2016-2017
+
+  - slug: doe-school-locations-2017-2018
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: p6h4-mpyy
+    portal:
+      name: cultureapolicy--doe-school-locations-2017-2018
+
+  - slug: doe-school-locations-2018-2019
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: 9ck8-hj3u
+    portal:
+      name: cultureapolicy--doe-school-locations-2018-2019
+
+  - slug: doe-school-locations-2019-2020
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: wg9x-4ke6
+    portal:
+      name: cultureapolicy--doe-school-locations-2019-2020
+
+  - slug: doe-school-point-locations-2019-2020
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: a3nt-yts4
+    portal:
+      name: cultureapolicy--doe-school-point-locations-2019-2020
+
+  - slug: doe-arts-report-2019-2020
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: datr-f3ru
+    portal:
+      name: cultureapolicy--doe-arts-report-2019-2020
+
+  - slug: doe-arts-survey-2019-2020
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: njjd-3gve
+    portal:
+      name: cultureapolicy--doe-arts-survey-2019-2020
+
+  - slug: doe-arts-data-report-2021
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: 9h53-fsqa
+    portal:
+      name: cultureapolicy--doe-arts-data-report-2021
+
+  - slug: doe-upk-school-locations
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: kiyv-ks3f
+    portal:
+      name: cultureapolicy--doe-upk-school-locations
+
+  # Department of Parks and Recreation (DPR)
+  - slug: nyc-parks-volunteer-groups
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: cjw9-h5zw
+    portal:
+      name: cultureapolicy--nyc-parks-volunteer-groups
+
+  - slug: nyc-parks-public-programs-special-events
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: 6v4b-5gp4
+    portal:
+      name: cultureapolicy--nyc-parks-public-programs-special-events
+
+  # Department of Transportation (DOT)
+  - slug: dot-pedestrian-plazas-points
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: 5dck-9m6g
+    portal:
+      name: cultureapolicy--dot-pedestrian-plazas-points
+
+  - slug: dot-pedestrian-plazas-polygons
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: k5k6-6jex
+    portal:
+      name: cultureapolicy--dot-pedestrian-plazas-polygons
+
+  - slug: dot-open-streets-locations
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: uiay-nctu
+    portal:
+      name: cultureapolicy--dot-open-streets-locations
+
+  - slug: dot-temporary-art-program
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: 3r2x-bnmj
+    portal:
+      name: cultureapolicy--dot-temporary-art-program
+
+  # New York City Housing Authority (NYCHA)
+  - slug: nycha-community-facilities
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: crns-fw6u
+    portal:
+      name: cultureapolicy--nycha-community-facilities
+
+  # Department of City Planning (DCP)
+  - slug: dcp-privately-owned-public-spaces
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: rvih-nhyn
+    portal:
+      name: cultureapolicy--dcp-privately-owned-public-spaces
+
+  # Office of Citywide Event Coordination and Management (CECM)
+  - slug: cecm-permitted-events
+    source:
+      type: socrata
+      url: https://data.cityofnewyork.us
+      id: tvpp-9vvx
+    portal:
+      name: cultureapolicy--cecm-permitted-events
+
   # Read only, for the Queens Arts organizations derived dataset below. Only approved
   # records and only the fields listed here are ever fetched. The rest of the table
   # (contact names, internal notes, photos) never leaves Airtable. Needs AIRTABLE_TOKEN.
