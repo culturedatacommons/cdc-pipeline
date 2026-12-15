@@ -8,7 +8,7 @@
     harvester preview                  read-only plan of the next run, as Markdown
     harvester issues dataset --slug SLUG --outcome OUTCOME --run-url URL
     harvester issues sync              issues for conflicts and removed sources
-    harvester maintain                 monthly cleanup
+    harvester maintain                 weekly cleanup
     harvester seed report [--output PATH]     draft migration/seed-decisions.yml
     harvester reset-snapshot SLUG --yes       forget a dataset's upstream history
     harvester find-source URL                 portal records with this Source URL
@@ -70,7 +70,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     dataset_result.add_argument("--run-url", required=True)
     issue_commands.add_parser("sync", help="issues for conflicts and removed sources")
 
-    commands.add_parser("maintain", help="monthly cleanup")
+    commands.add_parser("maintain", help="weekly cleanup")
 
     seed_commands = commands.add_parser("seed", help="the one-time seed").add_subparsers(
         dest="seed_command", required=True

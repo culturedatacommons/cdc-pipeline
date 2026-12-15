@@ -1,10 +1,11 @@
 name: Maintenance
 
-# Monthly cleanup that keeps the database within the Supabase Free plan's limits: clears
-# raw source responses older than 90 days and deletes Dagster run history older than 180.
+# Weekly cleanup that keeps the database within the Supabase Free plan's limits
+# Clears raw source responses older than 90 days
+# Deletes Dagster run history older than 30 days
 on:
   schedule:
-    - cron: "0 7 1 * *" # 07:00 UTC on the 1st of each month
+    - cron: "0 7 * * 1" # 07:00 UTC every Monday
   workflow_dispatch:
 
 # Shares the harvest's group so the two never run at the same time.
